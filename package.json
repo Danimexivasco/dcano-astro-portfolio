@@ -16,6 +16,8 @@
 		"astro": "astro",
 		"format:check": "biome format .",
 		"format:write": "biome format . --write",
+		"check": "biome check .",
+		"check:write": "biome check . --write",
 		"lint": "biome lint ."
 	},
 	"dependencies": {
