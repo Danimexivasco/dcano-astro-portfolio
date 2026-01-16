@@ -1,6 +1,5 @@
 module.exports = {
   branches: ['main'],
-  initialRelease: "0.1.0",
   plugins: [
     '@semantic-release/commit-analyzer',
     '@semantic-release/release-notes-generator',
