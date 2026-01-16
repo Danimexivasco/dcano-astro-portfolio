@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/Danimexivasco/dcano-portfolio-v3/compare/v1.0.0...v1.1.0) (2026-01-16)
+
+
+### Features
+
+* **#2:** implement i18n ([ab9d5e8](https://github.com/Danimexivasco/dcano-portfolio-v3/commit/ab9d5e843790366aa511328a57f4d4c33398076c)), closes [#2](https://github.com/Danimexivasco/dcano-portfolio-v3/issues/2) [#2](https://github.com/Danimexivasco/dcano-portfolio-v3/issues/2)
+
 # 1.0.0 (2026-01-16)
 
 
