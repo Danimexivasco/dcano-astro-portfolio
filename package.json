@@ -40,6 +40,9 @@
 	"lint-staged": {
 		"*.{js,ts,jsx,tsx,astro,json,css,md,mdx}": [
 			"biome check --write"
+		],
+		"ignore": [
+			"CHANGELOG.md"
 		]
 	}
 }
