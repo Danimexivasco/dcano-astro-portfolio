@@ -12,6 +12,7 @@
       "@public/*": ["public/*"],
       "@styles/*": ["src/styles/*"],
       "@types/*": ["src/types/*"]
-    }
+    },
+    "types": ["vitest/globals"]
   }
 }
