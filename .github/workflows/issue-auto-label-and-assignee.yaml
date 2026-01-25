@@ -9,7 +9,7 @@ permissions:
   issues: write
 
 jobs:
-  label:
+  add-label-and-assignee:
     runs-on: ubuntu-latest
     steps:
       - name: Add labels based on issue title and assign
