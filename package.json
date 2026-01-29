@@ -54,7 +54,7 @@
 		"vitest": "^4.0.18"
 	},
 	"lint-staged": {
-		"*.{js,ts,jsx,tsx,astro,json,css,md,mdx}": [
+		"*.{js,ts,jsx,tsx,astro,json,css}": [
 			"biome check --write"
 		],
 		"ignore": [

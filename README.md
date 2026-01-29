@@ -1,43 +1,49 @@
-# Astro Starter Kit: Minimal
+# Astro Portfolio (2026)
+[![CI](https://github.com/Danimexivasco/dcano-portfolio-v3/actions/workflows/ci.yaml/badge.svg)](https://github.com/Danimexivasco/dcano-portfolio-v3/actions/workflows/ci.yaml) [![Release](https://github.com/Danimexivasco/dcano-portfolio-v3/actions/workflows/release.yaml/badge.svg)](https://github.com/Danimexivasco/dcano-portfolio-v3/actions/workflows/release.yaml) [![Semantic Release](https://img.shields.io/badge/Semantic_Release-494949?logo=semantic-release&logoColor=white)](https://semantic-release.gitbook.io) [![Commitlint](https://img.shields.io/badge/Commits-Conventional-fe5196)](https://www.conventionalcommits.org) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+
+
+Personal portfolio website built with **Astro**, focused on performance, maintainability, and modern developer tooling.
+
+This project also serves as a sandbox to experiment with some automation stuff, such as semantic release and also to give it a try to Biome.
+
+---
+
+## 🛠 Tech Stack & Features
+
+- **Astro** – Performance-first static site framework
+- **Tailwind CSS** – Utility-first styling
+- **Internationalization (i18n)** – Fully localized and ready for multiple languages
+- **Semantic Release** – Automated releases using semantic versioning based on commit history
+- **Git Hooks & Commit Standards**
+  - **Husky** – Git hooks
+  - **lint-staged** – Lint only staged files
+  - **Commitlint** – Enforce conventional commits
+- **Biome** – Unified formatter and linter (used here to evaluate it in a real-world project)
+- **PR Title Linting** – Automated validation of pull request titles and descriptions
+- **pnpm Security Hardening**
+  - `minimumReleaseAge` set to **2 days** to mitigate supply-chain attacks
+- **Issue Automation** – GitHub issues can be auto-created with labels and assignees based on keywords
+
+---
+
+## 🚀 Getting Started
+
+#### Prerequisites
+- **Node.js** (LTS recommended)
+- **pnpm**
+
+#### Installation
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+#### Development
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+pnpm dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+#### Open in you browser
+http://localhost:4321
