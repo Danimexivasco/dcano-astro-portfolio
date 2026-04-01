@@ -1,21 +1,40 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import mdx from "@astrojs/mdx";
 
-import tailwindcss from '@tailwindcss/vite';
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig, fontProviders } from "astro/config";
 
-import mdx from '@astrojs/mdx';
+import { DEFAULT_LOCALE, LOCALES } from "./src/features/i18n";
 
 // https://astro.build/config
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
-  },
-  i18n : {
-    locales: ["en", "es"],
-    defaultLocale: "en",
-    routing: {
-        prefixDefaultLocale: false
-    }
-  },
-  integrations: [mdx()]
+	vite: {
+		plugins: [tailwindcss()],
+	},
+	i18n: {
+		locales: [...LOCALES],
+		defaultLocale: DEFAULT_LOCALE,
+		fallback: {
+			es: "en",
+		},
+		routing: {
+			prefixDefaultLocale: false,
+			fallbackType: "rewrite",
+		},
+	},
+	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: "Inter",
+			cssVariable: "--font-inter",
+			display: "swap",
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: "JetBrains Mono",
+			cssVariable: "--font-jetbrains-mono",
+			display: "swap",
+		},
+	],
+	integrations: [mdx()],
 });
