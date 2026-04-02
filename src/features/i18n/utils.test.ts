@@ -21,12 +21,10 @@ describe("getLangFromUrl", () => {
 
 describe("useTranslations", () => {
 	it("returns translated string for given key", () => {
-		console.log("DEFAULT_LOCALE", DEFAULT_LOCALE);
 		const t = useTranslations(DEFAULT_LOCALE);
 		const key = Object.keys(
 			ui[DEFAULT_LOCALE],
 		)[0] as keyof (typeof ui)[typeof DEFAULT_LOCALE];
-		console.log("key", key);
 
 		expect(t(key)).toBeDefined();
 	});
@@ -49,23 +47,19 @@ describe("getRouteFromUrl", () => {
 		expect(getRouteFromUrl(url)).toBe(path);
 	});
 
-	it("returns undefined for unknown route", () => {
-		const url = new URL(`https://dcano.dev/${DEFAULT_LOCALE}/unknown`);
-		expect(getRouteFromUrl(url)).toBeUndefined();
+	it("returns root for base URL", () => {
+		const url = new URL("https://dcano.dev/");
+		expect(getRouteFromUrl(url)).toBe("/");
 	});
-});
 
-describe("useTranslatedPath", () => {
-	it("returns translated path for non-default language", () => {
-		const lang =
-			Object.keys(routes).find((lang) => lang !== DEFAULT_LOCALE) ??
-			DEFAULT_LOCALE;
-		const key = Object.keys(routes[DEFAULT_LOCALE])[0];
+	it("returns root for language base URL", () => {
+		const url = new URL("https://dcano.dev/es");
+		expect(getRouteFromUrl(url)).toBe("/");
+	});
 
-		const translate = useTranslatedPath(lang as Lang);
-		const result = translate(`/${key}`);
-
-		expect(result).toContain(`/${lang}`);
+	it("returns root for unknown default route", () => {
+		const url = new URL(`https://dcano.dev/${DEFAULT_LOCALE}/unknown`);
+		expect(getRouteFromUrl(url)).toBe("/");
 	});
 
 	it("keeps default language behavior when SHOW_DEFAULT_LANGUAGE is false", () => {
@@ -73,5 +67,12 @@ describe("useTranslatedPath", () => {
 		const result = translate("/home");
 
 		expect(result).toContain("/home");
+	});
+
+	it("translates root path for non-default language", () => {
+		const translate = useTranslatedPath("es");
+		const result = translate("/");
+
+		expect(result).toBe("/es/");
 	});
 });

@@ -1,10 +1,13 @@
 ---
-import { getLangFromUrl, useTranslations, languages, defaultLang, showDefaultLang } from "@features/i18n";
+import {
+	getLangFromUrl,
+	getStaticPathsForDynamicRoute,
+	useTranslations,
+} from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
-  const langs = Object.keys(languages).filter(lang => showDefaultLang || lang !== defaultLang);
-  return langs.map(lang => ({ params: { lang } }));
+	return getStaticPathsForDynamicRoute();
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -12,6 +15,6 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout title={t('astro.headline')} >
-	<p>Página de Astro en ESPAÑOL!!!</p>
+	<p class="text-h1 font-sans">Página de Astro en ESPAÑOL!</p>
 </BaseLayout>
 

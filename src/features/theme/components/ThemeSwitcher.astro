@@ -1,0 +1,11 @@
+<ul>
+  <li>
+    <button id="theme-toggle" class="hover:cursor-pointer">Toggle Theme</button>
+  </li>
+</ul>
+
+
+<script>
+	import { toggleTheme } from "../utils";
+	document.querySelector("#theme-toggle")?.addEventListener("click", toggleTheme);
+</script>
