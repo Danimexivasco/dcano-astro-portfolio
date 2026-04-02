@@ -1,23 +1,56 @@
 ---
-import LanguagePicker from "@components/LanguagePicker.astro";
 
-const { lang } = Astro.params;
+import { LanguagePicker } from "@features/i18n/components";
+import { ThemeSwitcher } from "@features/theme/components";
+import "../styles/global.css";
+import { DEFAULT_LOCALE, type Lang, useTranslatedPath } from "@features/i18n";
+import { THEME_KEY, THEME_OPTIONS } from "@features/theme";
+
+const { lang } = Astro.params ?? { lang: DEFAULT_LOCALE };
+const typedLang = (lang ?? DEFAULT_LOCALE) as Lang;
 const { title } = Astro.props;
+const translatePath = useTranslatedPath(typedLang);
 ---
 
-<html lang={lang}>
+<html lang={lang} class="dark">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<title>Dcano Portfolio | {title}</title>
+		<slot name="head" />
+		<script is:inline define:vars={{ THEME_KEY, THEME_OPTIONS }}>
+			const theme = localStorage.getItem(THEME_KEY);
+
+			if (theme === THEME_OPTIONS.dark) {
+				document.documentElement.classList.add(THEME_OPTIONS.dark);
+			} else if (theme === THEME_OPTIONS.light) {
+				document.documentElement.classList.remove(THEME_OPTIONS.dark);
+			} else {
+				if (window.matchMedia("(prefers-color-scheme: THEME_OPTIONS.dark)").matches) {
+					document.documentElement.classList.add(THEME_OPTIONS.dark);
+				}
+			}
+		</script>
 	</head>
-	<body>
-		<main>
+	<body class="min-h-screen flex flex-col bg-surface text-text">
+		<header class="flex items-center justify-end gap-4 bg-bg-subtle px-horizontal py-4">
+			<LanguagePicker />
+			|
+			<ThemeSwitcher />
+			|
+			<div>
+				<ul class="flex items-center gap-4">
+					<li><a href={translatePath("/")}>Home</a></li>
+					<li><a href={translatePath("design-system")}>Design System</a></li>
+				</ul>
+			</div>
+		</header>
+		<main class="flex-1 px-horizontal">
 			<slot />
 		</main>
-		<footer>
-			<LanguagePicker />
+		<footer class="bg-bg-subtle flex justify-center px-horizontal py-4">
+			Footer
 		</footer>
 	</body>
 </html>

@@ -1,0 +1,75 @@
+---
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+export type Props = {
+	children?: any;
+};
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t("design-system.title")} >
+	<meta name="robots" content="noindex" slot="head"/>
+	<section class="container mx-auto">
+		<h1 class="text-hero">{t("design-system.title")}</h1>
+		<p class="text-h1 underline">Headlines:</p>
+		<h1 class="text-h1">This is H1 headline</h1>
+		<h2 class="text-h2">This is H2 headline</h2>
+		<h3 class="text-h3">This is H3 headline</h3>
+
+		<p class="text-h1 underline">Headlines Primary Color:</p>
+		<h1 class="text-h1 text-primary">This is H1 headline</h1>
+		<h2 class="text-h2 text-primary">This is H2 headline</h2>
+		<h3 class="text-xl text-primary">This is H3 headline</h3>
+		
+		<p class="text-h1 underline">Accent Color:</p>
+		<p class="text-accent">This is a text with accent color</p>
+		<p class="text-accent-green">This is a text with green accent color</p>
+		
+		<p class="text-h1 underline">Regular text:</p>
+		<p class="font-mono">Text using JetBrains Mono</p>
+		<p>Text using Inter - Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p>
+		<p class="text-small">Text small</p>		
+		<p class="font-mono text-small">Text small JetBrains Mono</p>		
+		<p class="text-primary">Regular text with primary color: Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p>
+
+		<p class="text-h1 underline">Regular text muted:</p>
+		<p class="font-mono text-muted">Text using JetBrains Mono</p>
+		<p class="text-muted">Text using Inter - Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p>
+		<p class="text-small text-muted">Text small</p>	
+		<p class="font-mono text-small text-muted">Text small JetBrains Mono</p>			
+
+		<p class="text-h1 underline">Button:</p>
+		<div class="space-y-4">
+			<div class="flex gap-4 items-center">
+				<button class="btn-primary font-mono">Initial Button</button>
+				<button class="btn-primary font-mono font-bold">Initial Button Bold</button>
+				<button class="btn-primary font-mono text-small">Initial Button text-small</button>
+				<button class="btn-primary gradient font-mono text-small">Initial Button text-small</button>
+			</div>
+			<div class="flex gap-4 items-center">
+				<button class="btn-primary">Initial Button</button>
+				<button class="btn-primary font-bold">Initial Button Bold</button>
+				<button class="btn-primary text-small">Initial Button text-small</button>
+				<button class="btn-primary gradient text-small">Initial Button text-small</button>
+			</div>
+		</div>
+
+		<p class="text-h1 underline">Card:</p>
+		<div class="card">
+			<h3 class="text-h3">This is a card</h3>
+			<p>Card content goes here.</p>	
+		</div>
+
+		<p class="text-h1 underline">Links:</p>
+		<div class="flex gap-4 items-center">
+			<a href="#" class="link">This is a link</a>
+			<a href="#" class="link muted">This is a muted link</a>
+			<a href="#" class="link primary">This is a primary link</a>
+		</div>
+		<slot />
+	</section>
+</BaseLayout>
+
