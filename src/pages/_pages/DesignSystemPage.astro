@@ -3,7 +3,7 @@ import { getLangFromUrl, useTranslations } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 export type Props = {
-	children?: any;
+	children?: Record<string, unknown>;
 };
 
 const lang = getLangFromUrl(Astro.url);

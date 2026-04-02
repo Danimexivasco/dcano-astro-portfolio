@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, type Lang } from "./constants";
+import { DEFAULT_LOCALE } from "./constants";
 import { routes, ui } from "./ui";
 import {
 	getLangFromUrl,

@@ -27,7 +27,7 @@ const translatePath = useTranslatedPath(typedLang);
 			} else if (theme === THEME_OPTIONS.light) {
 				document.documentElement.classList.remove(THEME_OPTIONS.dark);
 			} else {
-				if (window.matchMedia("(prefers-color-scheme: THEME_OPTIONS.dark)").matches) {
+				if (window.matchMedia(`(prefers-color-scheme: ${THEME_OPTIONS.dark})`).matches) {
 					document.documentElement.classList.add(THEME_OPTIONS.dark);
 				}
 			}
