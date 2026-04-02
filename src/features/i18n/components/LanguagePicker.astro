@@ -9,14 +9,15 @@ import {
 
 const lang = getLangFromUrl(Astro.url);
 const translatePath = useTranslatedPath(lang);
-
 const route = getRouteFromUrl(Astro.url);
+const routePath = route && route !== "/" ? `/${route}` : "/";
+const languageEntries = Object.entries(LANGUAGES) as [Lang, string][];
 ---
 
-<ul>
-  {(Object.entries(LANGUAGES) as [Lang, string][]).map(([lang, label]) => (
+<ul class="flex items-center gap-4">
+  {languageEntries.map(([locale, label]) => (
     <li>
-      <a href={translatePath(`/${route ? route : ''}`, lang)}>{label}</a>
+      <a href={translatePath(routePath, locale)}>{label}</a>
     </li>
   ))}
 </ul>

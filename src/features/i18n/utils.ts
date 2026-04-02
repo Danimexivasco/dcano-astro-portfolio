@@ -29,31 +29,42 @@ export function useTranslations(language: Lang) {
 
 export function getRouteFromUrl(url: URL): string | undefined {
 	const pathname = new URL(url).pathname;
-	const parts = pathname?.split("/");
-	const path = parts.pop() || parts.pop();
+	const parts = pathname.split("/").filter(Boolean);
 
-	if (path === undefined) {
-		return undefined;
+	if (parts.length === 0) {
+		return "/"; // main home route
 	}
 
 	const currentLang = getLangFromUrl(url);
+	if (parts.length === 1 && parts[0] === currentLang) {
+		return "/"; // language home route, e.g. /es
+	}
+
+	const routeSegment = parts.length === 1 ? parts[0] : parts[1];
+
+	if (!routeSegment) {
+		return "/";
+	}
 
 	if (DEFAULT_LOCALE === currentLang) {
 		const route = routes[DEFAULT_LOCALE] as RouteMap;
-		return route[path] !== undefined ? route[path] : undefined;
+		return route[routeSegment] !== undefined ? route[routeSegment] : "/";
 	}
 
 	const getKeyByValue = (obj: RouteMap, value: string): string | undefined => {
 		return Object.keys(obj).find((key) => obj[key] === value);
 	};
 
-	const reversedKey = getKeyByValue(routes[currentLang] as RouteMap, path);
+	const reversedKey = getKeyByValue(
+		routes[currentLang] as RouteMap,
+		routeSegment,
+	);
 
 	if (reversedKey !== undefined) {
 		return reversedKey;
 	}
 
-	return undefined;
+	return "/";
 }
 
 export function useTranslatedPath(language: Lang) {
@@ -61,9 +72,10 @@ export function useTranslatedPath(language: Lang) {
 		path: string | undefined,
 		lang: Lang = language,
 	) {
-		if (!path) return path;
-		console.log("path", path);
-		console.log("lang", lang);
+		if (!path) {
+			path = "/";
+		}
+
 		const pathName = path.replaceAll("/", "");
 		const hasTranslation =
 			DEFAULT_LOCALE !== lang &&
