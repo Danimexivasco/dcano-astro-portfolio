@@ -11,7 +11,8 @@
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab",
-		"formatWithErrors": false
+		"formatWithErrors": false,
+		"lineEnding": "auto"
 	},
 	"linter": {
 		"enabled": true,
