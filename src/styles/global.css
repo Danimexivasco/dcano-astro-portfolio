@@ -33,10 +33,10 @@
 	--color-neutral-950: oklch(15.69% 0 0);
 
 	--color-bg: var(--color-neutral-50);
-	--color-bg-subtle: var(--color-neutral-100);
+	--color-bg-subtle: var(--color-neutral-200);
 	--color-text: var(--color-neutral-900);
 	--color-text-muted: var(--color-neutral-700);
-	--color-border: var(--color-neutral-200);
+	--color-border: var(--color-neutral-300);
 	--color-primary: var(--color-lochmara-700);
 	--color-primary-hover: var(--color-lochmara-800);
 	--color-accent: oklch(51.39% 0.2016 29.08);
@@ -48,7 +48,7 @@
 	--text-h1: clamp(2.5rem, 6vw, 3rem);
 	--text-h2: clamp(1.875rem, 4vw, 2.25rem);
 	--text-h3: clamp(1.5rem, 3vw, 1.75rem);
-	--text-body-lg: 1.25rem;
+	--text-lg: 1.25rem;
 	--text-base: clamp(1rem, 0.95rem + 0.3vw, 1.1rem);
 	--text-small: 0.875rem;
 
@@ -121,47 +121,6 @@ ol {
 	padding: 0;
 }
 
-.btn-primary {
-	transition: all 0.3s var(--ease-standard);
-	background: var(--color-primary);
-	color: var(--color-bg);
-	border-radius: 8px;
-	padding: 4px 12px;
-}
-
-.btn-primary:hover {
-	background: var(--color-primary-hover);
-}
-
-.btn-primary.gradient {
-	position: relative;
-	background: linear-gradient(
-		90deg,
-		var(--color-primary) 0%,
-		var(--color-primary-hover) 100%
-	);
-	overflow: hidden;
-	z-index: 0; /* establish stacking context */
-}
-
-.btn-primary.gradient::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(
-		90deg,
-		var(--color-primary-hover) 0%,
-		var(--color-primary-hover) 100%
-	);
-	opacity: 0;
-	transition: opacity 0.3s var(--ease-standard);
-	z-index: -1; /* 👈 move it behind */
-}
-
-.btn-primary.gradient:hover::before {
-	opacity: 1;
-}
-
 .link {
 	color: var(--color-text);
 	text-underline-offset: 0.15em;
@@ -204,7 +163,7 @@ ol {
 }
 
 @supports (corner-shape: squircle) {
-	.card {
+	.squircle {
 		corner-shape: squircle;
 	}
 }

@@ -1,4 +1,9 @@
 ---
+import {
+	Button,
+	type ButtonSize,
+	type ButtonVariant,
+} from "@components/ui/button";
 import { getLangFromUrl, useTranslations } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
@@ -8,6 +13,16 @@ export type Props = {
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const variants: ButtonVariant[] = [
+	"primary",
+	"secondary",
+	"inverted",
+	"outlined",
+	"outlined-neutral",
+];
+
+const sizes: ButtonSize[] = ["sm", "md", "lg"];
 ---
 
 <BaseLayout title={t("design-system.title")} >
@@ -42,19 +57,73 @@ const t = useTranslations(lang);
 		<p class="font-mono text-small text-muted">Text small JetBrains Mono</p>			
 
 		<p class="text-h1 underline">Button:</p>
-		<div class="space-y-4">
-			<div class="flex gap-4 items-center">
-				<button class="btn-primary font-mono">Initial Button</button>
-				<button class="btn-primary font-mono font-bold">Initial Button Bold</button>
-				<button class="btn-primary font-mono text-small">Initial Button text-small</button>
-				<button class="btn-primary gradient font-mono text-small">Initial Button text-small</button>
-			</div>
-			<div class="flex gap-4 items-center">
-				<button class="btn-primary">Initial Button</button>
-				<button class="btn-primary font-bold">Initial Button Bold</button>
-				<button class="btn-primary text-small">Initial Button text-small</button>
-				<button class="btn-primary gradient text-small">Initial Button text-small</button>
-			</div>
+		<div class="buttons">
+
+				<section>
+				<h2>Variants</h2>
+				<div class="button-grid">
+					{variants.map((variant) => (
+						<div class="button-row">
+							<span class="label">{variant}</span>
+							<Button variant={variant}>{variant}</Button>
+						</div>
+					))}
+				</div>
+			</section>
+			
+			<section>
+				<h2>Sizes</h2>
+				<div class="button-grid">
+					{sizes.map((size) => (
+						<div class="button-row">
+							<span class="label">{size}</span>
+							<Button size={size}>Button</Button>
+						</div>
+					))}
+				</div>
+			</section>
+			
+			<section>
+				<h2>States</h2>
+				<div class="button-grid">
+					<div class="button-row">
+						<span class="label">default</span>
+						<Button>Button</Button>
+					</div>
+					<div class="button-row">
+						<span class="label">hover (hover me)</span>
+						<Button>Button</Button>
+					</div>
+					<div class="button-row">
+						<span class="label">focus (tab to me)</span>
+						<Button>Button</Button>
+					</div>
+					<div class="button-row">
+						<span class="label">disabled</span>
+						<Button disabled>Button</Button>
+					</div>
+				</div>
+			</section>
+			
+			<section>
+				<h2>As Link</h2>
+				<div class="button-grid">
+					<div class="button-row">
+						<span class="label">as="a" href="/"</span>
+						<Button as="a" href="/">Go Home</Button>
+					</div>
+				</div>
+			</section>
+			
+			<section>
+				<h2>With Custom Class</h2>
+				<div class="button-grid">
+					<div class="button-row">
+						<span class="label">class="w-full"</span>
+						<Button class="w-full">Full Width Button</Button>
+					</div>
+				</div>
+			</section>
 		</div>
 
 		<p class="text-h1 underline">Card:</p>
@@ -73,3 +142,39 @@ const t = useTranslations(lang);
 	</section>
 </BaseLayout>
 
+<style>
+	.buttons {
+		h1 {
+			text-align: center;
+			margin-block-end: 3rem;
+		}
+	
+		section {
+			margin-block-end: 2rem;
+		}
+	
+		h2 {
+			font-size: var(--text-h3);
+			margin-block-end: 1rem;
+		}
+	
+		.button-grid {
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+		}
+	
+		.button-row {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+	
+		.label {
+			min-width: 12rem;
+			font-family: var(--font-mono);
+			font-size: var(--text-small);
+			color: var(--color-text-muted);
+			}
+	}
+	</style>
