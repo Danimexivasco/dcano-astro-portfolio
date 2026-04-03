@@ -1,0 +1,19 @@
+---
+import { Moon, Sun } from "@components/icons";
+
+interface Props {
+	name: "moon" | "sun";
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const icons = {
+	moon: Moon,
+	sun: Sun,
+} as const;
+
+const IconComponent = icons[name];
+---
+
+<IconComponent class={className} />
