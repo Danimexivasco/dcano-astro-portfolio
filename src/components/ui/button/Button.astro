@@ -1,0 +1,30 @@
+---
+import type { Props } from "./types";
+import { getButtonClasses } from "./utils";
+
+const {
+	variant = "primary",
+	size = "md",
+	disabled = false,
+	class: className = "",
+	as = "button",
+	href,
+	...rest
+} = Astro.props as Props;
+
+const classes = getButtonClasses(variant, size, className);
+
+const Element = as;
+
+const ariaDisabled = disabled ? true : undefined;
+---
+
+<Element
+	class:list={[classes]}
+	disabled={as === "button" ? disabled : undefined}
+	aria-disabled={ariaDisabled}
+	href={as === "a" ? href : undefined}
+	{...rest}
+>
+	<slot />
+</Element>
