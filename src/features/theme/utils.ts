@@ -26,5 +26,28 @@ export const toggleTheme = () => {
 		current === THEME_OPTIONS.dark ? THEME_OPTIONS.light : THEME_OPTIONS.dark;
 
 	localStorage.setItem(THEME_KEY, next);
-	applyTheme(next);
+
+	if (!document.startViewTransition) {
+		applyTheme(next);
+		return;
+	}
+
+	document.startViewTransition(() => {
+		applyTheme(next);
+	});
+};
+
+export const handleToggle = (e: MouseEvent) => {
+	const rect = (e.target as HTMLElement).getBoundingClientRect();
+	const x = Number(
+		((rect.left + rect.width / 2) / window.innerWidth) * 100,
+	).toFixed(2);
+	const y = Number(
+		((rect.top + rect.height / 2) / window.innerHeight) * 100,
+	).toFixed(2);
+
+	document.documentElement.style.setProperty("--circle-x", `${x}%`);
+	document.documentElement.style.setProperty("--circle-y", `${y}%`);
+
+	toggleTheme();
 };

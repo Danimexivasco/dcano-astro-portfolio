@@ -66,6 +66,13 @@ describe("button utils", () => {
 		});
 
 		describe("sizes", () => {
+			it("applies xs size classes", () => {
+				const classes = getButtonClasses("primary", "xs");
+				expect(classes).toContain("px-1");
+				expect(classes).toContain("py-0.5");
+				expect(classes).toContain("text-xs");
+			});
+
 			it("applies sm size classes", () => {
 				const classes = getButtonClasses("primary", "sm");
 				expect(classes).toContain("px-3");

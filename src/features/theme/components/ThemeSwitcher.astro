@@ -1,11 +1,22 @@
-<ul>
-  <li>
-    <button id="theme-toggle" class="hover:cursor-pointer">Toggle Theme</button>
-  </li>
-</ul>
+---
+import Icon from "@components/icons/Icon.astro";
+import { Button } from "@components/ui";
+---
+
+<Button
+  id="theme-toggle"
+  size="xs"
+  variant="inverted"
+  class="relative rounded-full! p-1!"
+  aria-label="Toggle dark mode"
+>
+  <Icon name="sun" class="hidden dark:block w-3 h-3" />
+  <Icon name="moon" class="block dark:hidden w-3 h-3" />
+</Button>
 
 
 <script>
-	import { toggleTheme } from "../utils";
-	document.querySelector("#theme-toggle")?.addEventListener("click", toggleTheme);
+  import { handleToggle } from "../utils";
+  const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+  themeToggle?.addEventListener("click", handleToggle);
 </script>
