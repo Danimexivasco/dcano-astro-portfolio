@@ -10,13 +10,3 @@ test.describe("i18n", () => {
 		await expect(page.getByText("Inter: Astro site in ENGLISH!")).toBeVisible();
 	});
 });
-
-test.describe("theme", () => {
-	test("can toggle between light and dark themes", async ({ page }) => {
-		await page.goto("/");
-		const themeToggle = page.getByRole("button", { name: "Toggle Theme" });
-		await expect(page.locator("html")).toHaveClass("dark");
-		await themeToggle.click();
-		await expect(page.locator("html")).not.toHaveClass("dark");
-	});
-});

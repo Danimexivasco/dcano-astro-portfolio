@@ -14,4 +14,4 @@ export type ButtonVariant =
 	| "outlined"
 	| "outlined-neutral";
 
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "xs" | "sm" | "md" | "lg";

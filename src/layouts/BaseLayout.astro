@@ -1,15 +1,12 @@
 ---
 
-import { LanguagePicker } from "@features/i18n/components";
-import { ThemeSwitcher } from "@features/theme/components";
+import Header from "@components/Header.astro";
 import "../styles/global.css";
-import { DEFAULT_LOCALE, type Lang, useTranslatedPath } from "@features/i18n";
+import { DEFAULT_LOCALE } from "@features/i18n";
 import { THEME_KEY, THEME_OPTIONS } from "@features/theme";
 
-const { lang } = Astro.params ?? { lang: DEFAULT_LOCALE };
-const typedLang = (lang ?? DEFAULT_LOCALE) as Lang;
 const { title } = Astro.props;
-const translatePath = useTranslatedPath(typedLang);
+const { lang } = Astro.params ?? { lang: DEFAULT_LOCALE };
 ---
 
 <html lang={lang} class="dark">
@@ -34,18 +31,7 @@ const translatePath = useTranslatedPath(typedLang);
 		</script>
 	</head>
 	<body class="min-h-screen flex flex-col bg-surface text-text">
-		<header class="flex items-center justify-end gap-4 bg-bg-subtle px-horizontal py-4">
-			<LanguagePicker />
-			|
-			<ThemeSwitcher />
-			|
-			<div>
-				<ul class="flex items-center gap-4">
-					<li><a href={translatePath("/")}>Home</a></li>
-					<li><a href={translatePath("design-system")}>Design System</a></li>
-				</ul>
-			</div>
-		</header>
+		<Header />
 		<main class="flex-1 px-horizontal">
 			<slot />
 		</main>

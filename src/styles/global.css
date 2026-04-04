@@ -71,6 +71,16 @@
 	--color-accent-green: oklch(75% 0.11 170);
 }
 
+:root {
+	@media (prefers-color-scheme: light) {
+		color-scheme: light;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		color-scheme: dark;
+	}
+}
+
 *,
 *::before,
 *::after {
@@ -162,13 +172,39 @@ ol {
 	width: fit-content;
 }
 
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
 @supports (corner-shape: squircle) {
 	.squircle {
 		corner-shape: squircle;
 	}
 }
 
-:focus-visible {
-	outline: 2px solid var(--color-primary);
-	outline-offset: 2px;
+@keyframes circle-in {
+	from {
+		clip-path: circle(0% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+	to {
+		clip-path: circle(150% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+}
+
+@keyframes circle-out {
+	from {
+		clip-path: circle(150% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+	to {
+		clip-path: circle(0% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+}
+
+::view-transition-old(root) {
+	animation-delay: 700ms;
+}
+
+::view-transition-new(root) {
+	animation: circle-in 700ms;
 }
