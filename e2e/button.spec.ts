@@ -77,7 +77,7 @@ test.describe("Button Component", () => {
 				.locator(".buttons section")
 				.filter({ has: page.locator("h2:text('States')") });
 			const defaultButton = statesSection
-				.locator(".button-row")
+				.locator(".row")
 				.first()
 				.locator("button");
 			await expect(defaultButton).not.toBeDisabled();
@@ -100,10 +100,7 @@ test.describe("Button Component", () => {
 			const focusSection = page
 				.locator(".buttons section")
 				.filter({ has: page.locator("h2:text('States')") });
-			const focusButton = focusSection
-				.locator(".button-row")
-				.nth(2)
-				.locator("button");
+			const focusButton = focusSection.locator(".row").nth(2).locator("button");
 			await focusButton.focus();
 			await expect(focusButton).toBeFocused();
 		});

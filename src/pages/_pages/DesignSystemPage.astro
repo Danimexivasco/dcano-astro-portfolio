@@ -4,6 +4,7 @@ import {
 	type ButtonSize,
 	type ButtonVariant,
 } from "@components/ui/button";
+import { Link, type LinkVariant } from "@components/ui/link";
 import { getLangFromUrl, useTranslations } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
@@ -22,6 +23,12 @@ const variants: ButtonVariant[] = [
 	"outlined-neutral",
 ];
 
+const linkVariants: LinkVariant[] = [
+	"default",
+	"underlined",
+	"muted",
+	"primary",
+];
 const sizes: ButtonSize[] = ["sm", "md", "lg"];
 ---
 
@@ -57,12 +64,12 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 		<p class="font-mono text-small text-muted">Text small JetBrains Mono</p>			
 
 		<p class="text-h1 underline">Button:</p>
-		<div class="buttons">
+		<div class="buttons component-demo">
 			<section>
 				<h2>Variants</h2>
-				<div class="button-grid">
+				<div class="grid">
 					{variants.map((variant) => (
-						<div class="button-row">
+						<div class="row">
 							<span class="label">{variant}</span>
 							<Button variant={variant}>{variant}</Button>
 						</div>
@@ -72,9 +79,9 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 			
 			<section>
 				<h2>Sizes</h2>
-				<div class="button-grid">
+				<div class="grid">
 					{sizes.map((size) => (
-						<div class="button-row">
+						<div class="row">
 							<span class="label">{size}</span>
 							<Button size={size}>Button</Button>
 						</div>
@@ -84,20 +91,20 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 			
 			<section>
 				<h2>States</h2>
-				<div class="button-grid">
-					<div class="button-row">
+				<div class="grid">
+					<div class="row">
 						<span class="label">default</span>
 						<Button>Button</Button>
 					</div>
-					<div class="button-row">
+					<div class="row">
 						<span class="label">hover (hover me)</span>
 						<Button>Button</Button>
 					</div>
-					<div class="button-row">
+					<div class="row">
 						<span class="label">focus (tab to me)</span>
 						<Button>Button</Button>
 					</div>
-					<div class="button-row">
+					<div class="row">
 						<span class="label">disabled</span>
 						<Button disabled>Button</Button>
 					</div>
@@ -106,8 +113,8 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 			
 			<section>
 				<h2>As Link</h2>
-				<div class="button-grid">
-					<div class="button-row">
+				<div class="grid">
+					<div class="row">
 						<span class="label">as="a" href="/"</span>
 						<Button as="a" href="/">Go Home</Button>
 					</div>
@@ -116,7 +123,8 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 			
 			<section>
 				<h2>With Custom Class</h2>
-				<div class="button-grid">
+				<div class="grid">
+					<div class="row">
 					<div class="button-row">
 						<span class="label">class="w-full"</span>
 						<Button class="w-full">Full Width Button</Button>
@@ -132,48 +140,94 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 		</div>
 
 		<p class="text-h1 underline">Links:</p>
-		<div class="flex gap-4 items-center">
-			<a href="#" class="link">This is a link</a>
-			<a href="#" class="link muted">This is a muted link</a>
-			<a href="#" class="link primary">This is a primary link</a>
+		<div class="links component-demo">
+			<section>
+				<h2>Variants</h2>
+				<div class="grid">
+					{linkVariants.map((variant) => (
+						<div class="row">
+							<span class="label">{variant}</span>
+							<Link href="#" variant={variant}>
+								This is a {variant} link
+							</Link>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section>
+				<h2>Features</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">external</span>
+						<Link href="https://example.com" variant="default" external>
+							External Link
+						</Link>
+					</div>
+					<div class="row">
+						<span class="label">primary + external</span>
+						<Link href="https://example.com" variant="primary" external>
+							Primary External
+						</Link>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>No Underline (for nav items)</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">noUnderline</span>
+						<Link href="#" variant="default" noUnderline>
+							Nav Item
+						</Link>
+					</div>
+					<div class="row">
+						<span class="label">muted + noUnderline</span>
+						<Link href="#" variant="muted" noUnderline>
+							Muted Nav Item
+						</Link>
+					</div>
+				</div>
+			</section>
 		</div>
 		<slot />
 	</section>
 </BaseLayout>
 
 <style>
-	.buttons {
-		h1 {
-			text-align: center;
-			margin-block-end: 3rem;
-		}
-	
+	.component-demo {
 		section {
 			margin-block-end: 2rem;
 		}
-	
+
 		h2 {
 			font-size: var(--text-h3);
 			margin-block-end: 1rem;
 		}
-	
-		.button-grid {
-			display: flex;
-			flex-direction: column;
-			gap: 0.75rem;
-		}
-	
-		.button-row {
-			display: flex;
-			align-items: center;
-			gap: 1rem;
-		}
-	
-		.label {
-			min-width: 12rem;
-			font-family: var(--font-mono);
-			font-size: var(--text-small);
-			color: var(--color-text-muted);
-			}
+	}
+
+	.grid {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.label {
+		min-width: 12rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	.buttons h1 {
+		text-align: center;
+		margin-block-end: 3rem;
 	}
 	</style>
