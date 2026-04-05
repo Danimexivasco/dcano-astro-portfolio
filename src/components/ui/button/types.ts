@@ -12,6 +12,7 @@ export type ButtonVariant =
 	| "secondary"
 	| "inverted"
 	| "outlined"
-	| "outlined-neutral";
+	| "outlined-neutral"
+	| "ghost";
 
 export type ButtonSize = "xs" | "sm" | "md" | "lg";

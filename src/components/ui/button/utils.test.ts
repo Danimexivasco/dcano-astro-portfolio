@@ -63,6 +63,11 @@ describe("button utils", () => {
 				expect(classes).toContain("border border-border");
 				expect(classes).toContain("hover:border-text");
 			});
+			it("applies ghost variant classes", () => {
+				const classes = getButtonClasses("ghost");
+				expect(classes).toContain("bg-transparent");
+				expect(classes).toContain("hover:bg-bg-subtle");
+			});
 		});
 
 		describe("sizes", () => {

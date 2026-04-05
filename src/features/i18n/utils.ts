@@ -90,3 +90,57 @@ export function useTranslatedPath(language: Lang) {
 			: `/${lang}${translatedPath}`;
 	};
 }
+
+export function createLanguagePickerHandlers(pickerId: string) {
+	const picker = document.querySelector<HTMLDivElement>(`#${pickerId}`);
+	const button = picker?.querySelector("button");
+	const list = picker?.querySelector("ul");
+
+	function togglePicker() {
+		if (!button || !list) return;
+		const isExpanded = button.getAttribute("aria-expanded") === "true";
+		button.setAttribute("aria-expanded", String(!isExpanded));
+		list.classList.toggle("hidden");
+	}
+
+	function closePicker() {
+		if (!button || !list) return;
+		button.setAttribute("aria-expanded", "false");
+		list.classList.add("hidden");
+	}
+
+	function handleOutsideClick(e: MouseEvent) {
+		const target = e.target as Node;
+		if (picker && !picker.contains(target)) {
+			closePicker();
+		}
+	}
+
+	function handleLinkClick(link: HTMLAnchorElement) {
+		const isSelected = link.getAttribute("data-is-selected") === "true";
+		if (isSelected) {
+			closePicker();
+		}
+	}
+
+	function init() {
+		button?.addEventListener("click", (e) => {
+			e.stopPropagation();
+			togglePicker();
+		});
+
+		document.addEventListener("click", handleOutsideClick);
+
+		list?.querySelectorAll("a").forEach((link) => {
+			link.addEventListener("click", () => handleLinkClick(link));
+		});
+	}
+
+	return {
+		init,
+		togglePicker,
+		closePicker,
+		handleOutsideClick,
+		handleLinkClick,
+	};
+}

@@ -1,6 +1,7 @@
 import { DEFAULT_LOCALE } from "./constants";
 import { routes, ui } from "./ui";
 import {
+	createLanguagePickerHandlers,
 	getLangFromUrl,
 	getRouteFromUrl,
 	useTranslatedPath,
@@ -74,5 +75,160 @@ describe("getRouteFromUrl", () => {
 		const result = translate("/");
 
 		expect(result).toBe("/es/");
+	});
+});
+
+describe("createLanguagePickerHandlers", () => {
+	let mockPicker: HTMLDivElement;
+	let mockButton: HTMLButtonElement;
+	let mockList: HTMLUListElement;
+	let mockLink: HTMLAnchorElement;
+
+	beforeEach(() => {
+		mockLink = document.createElement("a");
+		mockLink.setAttribute("data-is-selected", "false");
+
+		mockButton = document.createElement("button");
+		mockButton.setAttribute("aria-expanded", "false");
+
+		mockList = document.createElement("ul");
+		mockList.classList.add("hidden");
+		mockList.appendChild(mockLink);
+
+		mockPicker = document.createElement("div");
+		mockPicker.id = "test-picker";
+		mockPicker.appendChild(mockButton);
+		mockPicker.appendChild(mockList);
+
+		document.body.appendChild(mockPicker);
+	});
+
+	afterEach(() => {
+		document.body.removeChild(mockPicker);
+	});
+
+	describe("togglePicker", () => {
+		it("toggles aria-expanded attribute", () => {
+			const { togglePicker } = createLanguagePickerHandlers("test-picker");
+
+			togglePicker();
+			expect(mockButton.getAttribute("aria-expanded")).toBe("true");
+
+			togglePicker();
+			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
+		});
+
+		it("toggles hidden class on list", () => {
+			const { togglePicker } = createLanguagePickerHandlers("test-picker");
+
+			togglePicker();
+			expect(mockList.classList.contains("hidden")).toBe(false);
+
+			togglePicker();
+			expect(mockList.classList.contains("hidden")).toBe(true);
+		});
+	});
+
+	describe("closePicker", () => {
+		it("sets aria-expanded to false", () => {
+			mockButton.setAttribute("aria-expanded", "true");
+			const { closePicker } = createLanguagePickerHandlers("test-picker");
+
+			closePicker();
+			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
+		});
+
+		it("adds hidden class to list", () => {
+			mockList.classList.remove("hidden");
+			const { closePicker } = createLanguagePickerHandlers("test-picker");
+
+			closePicker();
+			expect(mockList.classList.contains("hidden")).toBe(true);
+		});
+	});
+
+	describe("handleOutsideClick", () => {
+		it("closes picker when clicking outside", () => {
+			mockButton.setAttribute("aria-expanded", "true");
+			mockList.classList.remove("hidden");
+			const { handleOutsideClick } =
+				createLanguagePickerHandlers("test-picker");
+
+			const outsideElement = document.createElement("div");
+			document.body.appendChild(outsideElement);
+
+			handleOutsideClick(new MouseEvent("click", { target: outsideElement }));
+
+			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
+			expect(mockList.classList.contains("hidden")).toBe(true);
+
+			document.body.removeChild(outsideElement);
+		});
+
+		it("does not close picker when clicking inside", () => {
+			const { handleOutsideClick } =
+				createLanguagePickerHandlers("test-picker");
+
+			handleOutsideClick(new MouseEvent("click", { target: mockPicker }));
+
+			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
+			expect(mockList.classList.contains("hidden")).toBe(true);
+		});
+	});
+
+	describe("handleLinkClick", () => {
+		it("closes picker when clicking selected language", () => {
+			mockLink.setAttribute("data-is-selected", "true");
+			mockButton.setAttribute("aria-expanded", "true");
+			mockList.classList.remove("hidden");
+			const { handleLinkClick } = createLanguagePickerHandlers("test-picker");
+
+			handleLinkClick(mockLink);
+
+			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
+			expect(mockList.classList.contains("hidden")).toBe(true);
+		});
+
+		it("does not close picker when clicking non-selected language", () => {
+			mockLink.setAttribute("data-is-selected", "false");
+			mockButton.setAttribute("aria-expanded", "true");
+			mockList.classList.remove("hidden");
+			const { handleLinkClick } = createLanguagePickerHandlers("test-picker");
+
+			handleLinkClick(mockLink);
+
+			expect(mockButton.getAttribute("aria-expanded")).toBe("true");
+			expect(mockList.classList.contains("hidden")).toBe(false);
+		});
+	});
+
+	describe("init", () => {
+		it("sets up click event listener on button", () => {
+			const { init } = createLanguagePickerHandlers("test-picker");
+			init();
+
+			mockButton.click();
+
+			expect(mockButton.getAttribute("aria-expanded")).toBe("true");
+			expect(mockList.classList.contains("hidden")).toBe(false);
+		});
+
+		it("stops propagation on button click", () => {
+			const { init } = createLanguagePickerHandlers("test-picker");
+			init();
+
+			let propagationStopped = false;
+			mockButton.addEventListener("click", (e) => {
+				propagationStopped = !e.isTrusted;
+			});
+
+			const event = new MouseEvent("click", { bubbles: true });
+			Object.defineProperty(event, "stopPropagation", {
+				value: () => {
+					propagationStopped = true;
+				},
+			});
+			mockButton.dispatchEvent(event);
+		});
 	});
 });

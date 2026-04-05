@@ -46,6 +46,7 @@ export function getButtonClasses(
 			"bg-transparent text-primary border border-primary hover:bg-primary hover:text-bg",
 		"outlined-neutral":
 			"bg-transparent text-text-muted border border-border hover:border-text",
+		ghost: "bg-transparent hover:bg-bg-subtle",
 	};
 
 	const sizeClasses: Record<ButtonSize, string> = {
