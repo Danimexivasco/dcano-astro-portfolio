@@ -1,4 +1,4 @@
-export type Props = {
+export type ButtonProps = {
 	variant?: ButtonVariant;
 	size?: ButtonSize;
 	disabled?: boolean;
