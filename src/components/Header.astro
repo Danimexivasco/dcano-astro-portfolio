@@ -6,21 +6,25 @@ import {
 	useTranslatedPath,
 } from "@features/i18n";
 import { ThemeSwitcher } from "@features/theme";
+import { Logo } from "./icons";
 
 const { lang } = Astro.params ?? { lang: DEFAULT_LOCALE };
 const typedLang = (lang ?? DEFAULT_LOCALE) as Lang;
 const translatePath = useTranslatedPath(typedLang);
 ---
 
-<header class="flex items-center justify-end gap-4  px-horizontal py-4">
+<header class="flex items-center justify-between gap-4 mx-auto py-4 container">
+  <a href={translatePath("/")} aria-label="Dcano Portfolio Home">
+    <Logo class="w-18 h-auto" />
+  </a>
   <div>
     <ul class="flex items-center gap-4">
-      <li><a href={translatePath("/")}>Home</a></li>
-      <li><a href={translatePath("design-system")}>Design System</a></li>
+      <li><a href={translatePath("/")} class="hover:text-text-muted">Home</a></li>
+      <li><a href={translatePath("design-system")} class="hover:text-text-muted">Design System</a></li>
     </ul>
   </div>
-  -
-  <LanguagePicker />
-  -
-  <ThemeSwitcher />
+  <div class="flex items-center gap-2">
+    <LanguagePicker />
+    <ThemeSwitcher />
+  </div>
 </header>
