@@ -34,6 +34,7 @@
 
 	--color-bg: var(--color-neutral-50);
 	--color-bg-subtle: var(--color-neutral-200);
+	--color-subtle-hover: var(--color-neutral-300);
 	--color-text: var(--color-neutral-900);
 	--color-text-muted: var(--color-neutral-700);
 	--color-border: var(--color-neutral-300);
@@ -62,6 +63,7 @@
 @variant dark {
 	--color-bg: var(--color-neutral-900);
 	--color-bg-subtle: var(--color-neutral-800);
+	--color-subtle-hover: var(--color-neutral-700);
 	--color-text: var(--color-neutral-50);
 	--color-text-muted: var(--color-neutral-400);
 	--color-border: var(--color-neutral-700);
