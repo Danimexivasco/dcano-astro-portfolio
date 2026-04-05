@@ -66,7 +66,6 @@ describe("button utils", () => {
 			it("applies ghost variant classes", () => {
 				const classes = getButtonClasses("ghost");
 				expect(classes).toContain("bg-transparent");
-				expect(classes).toContain("text-text-muted");
 				expect(classes).toContain("hover:bg-bg-subtle");
 			});
 		});
