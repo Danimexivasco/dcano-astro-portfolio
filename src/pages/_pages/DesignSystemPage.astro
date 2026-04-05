@@ -36,32 +36,53 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 	<meta name="robots" content="noindex" slot="head"/>
 	<section class="container mx-auto">
 		<h1 class="text-hero">{t("design-system.title")}</h1>
-		<p class="text-h1 underline">Headlines:</p>
-		<h1 class="text-h1">This is H1 headline</h1>
-		<h2 class="text-h2">This is H2 headline</h2>
-		<h3 class="text-h3">This is H3 headline</h3>
-
-		<p class="text-h1 underline">Headlines Primary Color:</p>
-		<h1 class="text-h1 text-primary">This is H1 headline</h1>
-		<h2 class="text-h2 text-primary">This is H2 headline</h2>
-		<h3 class="text-xl text-primary">This is H3 headline</h3>
 		
-		<p class="text-h1 underline">Accent Color:</p>
-		<p class="text-accent">This is a text with accent color</p>
-		<p class="text-accent-green">This is a text with green accent color</p>
-		
-		<p class="text-h1 underline">Regular text:</p>
-		<p class="font-mono">Text using JetBrains Mono</p>
-		<p>Text using Inter - Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p>
-		<p class="text-small">Text small</p>		
-		<p class="font-mono text-small">Text small JetBrains Mono</p>		
-		<p class="text-primary">Regular text with primary color: Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p>
+		<section>
+			<p class="text-h1 underline">Headlines:</p>
+			<div class="grid">
+				<div class="row"><span class="label">text-h1</span><h1 class="text-h1">This is H1 headline</h1></div>
+				<div class="row"><span class="label">text-h2</span><h2 class="text-h2">This is H2 headline</h2></div>
+				<div class="row"><span class="label">text-h3</span><h3 class="text-h3">This is H3 headline</h3></div>
+			</div>
+		</section>
 
-		<p class="text-h1 underline">Regular text muted:</p>
-		<p class="font-mono text-muted">Text using JetBrains Mono</p>
-		<p class="text-muted">Text using Inter - Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p>
-		<p class="text-small text-muted">Text small</p>	
-		<p class="font-mono text-small text-muted">Text small JetBrains Mono</p>			
+		<section>
+			<p class="text-h1 underline">Headlines Primary Color:</p>
+			<div class="grid">
+				<div class="row"><span class="label">text-h1 text-primary</span><h1 class="text-h1 text-primary">This is H1 headline</h1></div>
+				<div class="row"><span class="label">text-h2 text-primary</span><h2 class="text-h2 text-primary">This is H2 headline</h2></div>
+				<div class="row"><span class="label">text-h3 text-primary</span><h3 class="text-h3 text-primary">This is H3 headline</h3></div>
+			</div>
+		</section>
+		
+		<section>
+			<p class="text-h1 underline">Accent Color:</p>
+			<div class="grid">
+				<div class="row"><span class="label">text-accent</span><p class="text-accent">This is a text with accent color</p></div>
+				<div class="row"><span class="label">text-accent-green</span><p class="text-accent-green">This is a text with green accent color</p></div>
+			</div>
+		</section>
+		
+		<section>
+			<p class="text-h1 underline">Regular text:</p>
+			<div class="grid">
+				<div class="row"><span class="label">font-mono</span><p class="font-mono">Text using JetBrains Mono</p></div>
+				<div class="row"><span class="label">default (Inter)</span><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p></div>
+				<div class="row"><span class="label">text-small</span><p class="text-small">Text small</p></div>
+				<div class="row"><span class="label">font-mono text-small</span><p class="font-mono text-small">Text small JetBrains Mono</p></div>
+				<div class="row"><span class="label">text-primary</span><p class="text-primary">Regular text with primary color: Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p></div>
+			</div>
+		</section>
+
+		<section>
+			<p class="text-h1 underline">Regular text muted:</p>
+			<div class="grid">
+				<div class="row"><span class="label">font-mono text-muted</span><p class="font-mono text-muted">Text using JetBrains Mono</p></div>
+				<div class="row"><span class="label">text-muted (Inter)</span><p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p></div>
+				<div class="row"><span class="label">text-small text-muted</span><p class="text-small text-muted">Text small</p></div>
+				<div class="row"><span class="label">font-mono text-small text-muted</span><p class="font-mono text-small text-muted">Text small JetBrains Mono</p></div>
+			</div>
+		</section>			
 
 		<p class="text-h1 underline">Button:</p>
 		<div class="buttons component-demo">
@@ -125,7 +146,6 @@ const sizes: ButtonSize[] = ["sm", "md", "lg"];
 				<h2>With Custom Class</h2>
 				<div class="grid">
 					<div class="row">
-					<div class="button-row">
 						<span class="label">class="w-full"</span>
 						<Button class="w-full">Full Width Button</Button>
 					</div>
