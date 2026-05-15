@@ -1,0 +1,78 @@
+# AGENTS.md
+
+## Stack
+
+- Astro 6 + Tailwind CSS v4 + MDX
+- pnpm (locked at 10.28.0), Node >= 24
+- Biome for linting and formatting (not ESLint/Prettier)
+- Vitest (happy-dom) for unit tests, Playwright for e2e
+- Husky + lint-staged + commitlint (conventional commits)
+- Semantic Release on `main` (no npm publish, just GitHub release + CHANGELOG)
+
+## Commands
+
+```sh
+pnpm dev              # Dev server at localhost:4321
+pnpm build            # Production build
+pnpm preview          # Preview built site
+pnpm test:unit        # Run unit tests (vitest run)
+pnpm test:e2e         # Run e2e tests (starts server automatically)
+pnpm test:ci          # Unit + e2e sequentially
+pnpm check            # Biome check (lint + format)
+pnpm check:write      # Biome check with auto-fix
+pnpm lint             # Biome lint only
+pnpm format:check     # Biome format check
+pnpm format:write     # Biome format with auto-fix
+```
+
+## Code style
+
+- Biome enforces: **tabs**, **double quotes**, Tailwind CSS directive support
+- `*.astro` files: Biome relaxes `useConst`, `useImportType`, `noUnusedVariables`, `noUnusedImports`
+- Pre-commit hook runs `biome check --write` on staged `*.{js,ts,jsx,tsx,astro,json,css}`
+- Commit messages must be conventional (`feat:`, `fix:`, `chore:`, etc.) — enforced by commitlint
+
+## Project structure
+
+- `src/components/ui/` — reusable UI primitives (button, link), each in its own folder with `types.ts`, `utils.ts`, and co-located tests
+- `src/features/i18n/` — i18n system: `constants.ts` (locales), `ui.ts` (translations + route maps), `utils.ts` (runtime helpers), `components/LanguagePicker.astro`
+- `src/features/theme/` — dark/light theme toggle
+- `src/pages/[lang]/` — language-prefixed routes (e.g. `/es/sistema-de-diseno`)
+- `src/pages/index.astro` — root page (default locale, no prefix)
+- `src/pages/_pages/` — page-level Astro components extracted from routes
+- `src/layouts/BaseLayout.astro` — single layout
+- `e2e/` — Playwright specs (button, i18n, theme-switcher)
+
+## i18n
+
+- Locales: `en` (default), `es`
+- Default locale has no URL prefix; `es` routes prefixed with `/es/`
+- Fallback type: `rewrite` (missing `es` page rewrites to `en` version)
+- Add translations in `src/features/i18n/ui.ts` and route maps in the `routes` object
+- `Lang` type is derived from the `LANGUAGES` constant
+
+## Path aliases (tsconfig)
+
+```
+@components/*  -> src/components/*
+@features/*    -> src/features/*
+@layouts/*     -> src/layouts/*
+@pages/*       -> src/pages/*
+@public/*      -> public/*
+@styles/*      -> src/styles/*
+@types/*       -> src/types/*
+```
+
+## Testing
+
+- Unit tests use `happy-dom` with `globals: true` (no imports needed for `describe`/`it`/`expect`)
+- `@testing-library/jest-dom/vitest` is loaded in `src/vitest-setup.ts` for DOM matchers
+- E2e tests need Playwright browsers installed: `pnpm exec playwright install --with-deps`
+- E2e uses `webServer.command: "pnpm run start"` (builds then previews)
+- CI order: install → build → unit tests → e2e tests
+
+## CI
+
+- Runs on push to `main` and PRs to `main`/`development`
+- PR titles must be conventional (enforced by `action-semantic-pull-request`)
+- Releases only trigger when `github.repository_owner == github.actor`
