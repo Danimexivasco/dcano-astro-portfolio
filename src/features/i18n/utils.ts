@@ -1,12 +1,18 @@
+import { routes } from "@features/navigation";
+import type { Params } from "astro";
 import {
 	DEFAULT_LOCALE,
 	LANGUAGES,
 	type Lang,
 	SHOW_DEFAULT_LANGUAGE,
 } from "./constants";
-import { routes, ui } from "./ui";
+import { ui } from "./ui";
 
 type RouteMap = Record<string, string>;
+
+type TranslatePathFn = (path: string | undefined, lang?: Lang) => string;
+
+type TranslationFn = (key: keyof (typeof ui)[Lang]) => string;
 
 export function getStaticPathsForDynamicRoute() {
 	const langs = Object.keys(LANGUAGES).filter(
@@ -21,7 +27,12 @@ export function getLangFromUrl(url: URL): Lang {
 	return DEFAULT_LOCALE as Lang;
 }
 
-export function useTranslations(language: Lang) {
+function resolveLang(params: Params): Lang {
+	return (params.lang ?? DEFAULT_LOCALE) as Lang;
+}
+
+export function useTranslations(params: Params): TranslationFn {
+	const language = resolveLang(params);
 	return function t(key: keyof (typeof ui)[Lang]) {
 		return ui[language][key] || ui[DEFAULT_LOCALE][key];
 	};
@@ -67,7 +78,8 @@ export function getRouteFromUrl(url: URL): string | undefined {
 	return "/";
 }
 
-export function useTranslatedPath(language: Lang) {
+export function useTranslatedPath(params: Params): TranslatePathFn {
+	const language = resolveLang(params);
 	return function translatePath(
 		path: string | undefined,
 		lang: Lang = language,

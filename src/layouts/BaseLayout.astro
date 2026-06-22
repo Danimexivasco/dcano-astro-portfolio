@@ -6,7 +6,7 @@ import { DEFAULT_LOCALE } from "@features/i18n";
 import { THEME_KEY, THEME_OPTIONS } from "@features/theme";
 
 const { title } = Astro.props;
-const { lang } = Astro.params ?? { lang: DEFAULT_LOCALE };
+const lang = Astro.params?.lang ?? DEFAULT_LOCALE;
 ---
 
 <html lang={lang} class="dark">

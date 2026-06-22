@@ -10,7 +10,7 @@ import {
 } from "@features/i18n";
 
 const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
+const translatePath = useTranslatedPath({ lang });
 const route = getRouteFromUrl(Astro.url);
 const routePath = route && route !== "/" ? `/${route}` : "/";
 const languageEntries = Object.entries(LANGUAGES) as [Lang, string][];

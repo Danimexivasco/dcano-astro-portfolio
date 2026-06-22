@@ -1,17 +1,12 @@
 ---
-import {
-	getLangFromUrl,
-	getStaticPathsForDynamicRoute,
-	useTranslations,
-} from "@features/i18n";
+import { getStaticPathsForDynamicRoute, useTranslations } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
 	return getStaticPathsForDynamicRoute();
 }
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const t = useTranslations(Astro.params);
 ---
 
 <BaseLayout title={t('astro.headline')} >

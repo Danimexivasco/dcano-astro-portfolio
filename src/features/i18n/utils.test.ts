@@ -1,5 +1,6 @@
+import { routes } from "@features/navigation";
 import { DEFAULT_LOCALE } from "./constants";
-import { routes, ui } from "./ui";
+import { ui } from "./ui";
 import {
 	createLanguagePickerHandlers,
 	getLangFromUrl,
@@ -22,7 +23,7 @@ describe("getLangFromUrl", () => {
 
 describe("useTranslations", () => {
 	it("returns translated string for given key", () => {
-		const t = useTranslations(DEFAULT_LOCALE);
+		const t = useTranslations({ lang: DEFAULT_LOCALE });
 		const key = Object.keys(
 			ui[DEFAULT_LOCALE],
 		)[0] as keyof (typeof ui)[typeof DEFAULT_LOCALE];
@@ -31,7 +32,7 @@ describe("useTranslations", () => {
 	});
 
 	it("falls back to default language if key is missing", () => {
-		const t = useTranslations(DEFAULT_LOCALE);
+		const t = useTranslations({ lang: DEFAULT_LOCALE });
 		// @ts-expect-error Not existing key
 		expect(t("nonExistingKey")).toBeUndefined();
 	});
@@ -64,14 +65,14 @@ describe("getRouteFromUrl", () => {
 	});
 
 	it("keeps default language behavior when SHOW_DEFAULT_LANGUAGE is false", () => {
-		const translate = useTranslatedPath(DEFAULT_LOCALE);
+		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
 		const result = translate("/home");
 
 		expect(result).toContain("/home");
 	});
 
 	it("translates root path for non-default language", () => {
-		const translate = useTranslatedPath("es");
+		const translate = useTranslatedPath({ lang: "es" });
 		const result = translate("/");
 
 		expect(result).toBe("/es/");

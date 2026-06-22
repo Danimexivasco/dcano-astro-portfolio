@@ -1,17 +1,10 @@
 ---
-import {
-	getLangFromUrl,
-	getStaticPathsForDynamicRoute,
-	useTranslations,
-} from "@features/i18n";
+import { getStaticPathsForDynamicRoute } from "@features/i18n";
 import DesignSystemPage from "@pages/_pages/DesignSystemPage.astro";
 
 export async function getStaticPaths() {
 	return getStaticPathsForDynamicRoute();
 }
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 ---
 
 <DesignSystemPage />
