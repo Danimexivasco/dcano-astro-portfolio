@@ -1,28 +1,27 @@
 ---
 import {
-	DEFAULT_LOCALE,
-	type Lang,
 	LanguagePicker,
 	useTranslatedPath,
+	useTranslations,
 } from "@features/i18n";
+import { NAV_ITEMS } from "@features/navigation";
 import { ThemeSwitcher } from "@features/theme";
 import { Logo } from "./icons";
+import NavItem from "./NavItem.astro";
 
-const { lang } = Astro.params ?? { lang: DEFAULT_LOCALE };
-const typedLang = (lang ?? DEFAULT_LOCALE) as Lang;
-const translatePath = useTranslatedPath(typedLang);
+const translatePath = useTranslatedPath(Astro.params);
+const t = useTranslations(Astro.params);
 ---
 
 <header class="flex items-center justify-between gap-4 mx-auto py-4 container">
   <a href={translatePath("/")} aria-label="Dcano Portfolio Home">
     <Logo class="w-18 h-auto" />
   </a>
-  <div>
+  <nav aria-label={t("nav.main")}>
     <ul class="flex items-center gap-4">
-      <li><a href={translatePath("/")} class="hover:text-text-muted">Home</a></li>
-      <li><a href={translatePath("design-system")} class="hover:text-text-muted">Design System</a></li>
+      {NAV_ITEMS.filter(item => item.showInNav).map(({ path, labelKey }) => <NavItem route={path} label={t(labelKey)} />)}
     </ul>
-  </div>
+  </nav>
   <div class="flex items-center gap-2">
     <LanguagePicker />
     <ThemeSwitcher />
