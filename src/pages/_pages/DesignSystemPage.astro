@@ -13,7 +13,7 @@ export type Props = {
 };
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const t = useTranslations({ lang });
 
 const variants: ButtonVariant[] = [
 	"primary",

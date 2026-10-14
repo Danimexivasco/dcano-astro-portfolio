@@ -157,6 +157,37 @@ ol {
 	}
 }
 
+/* Sticky header scroll state */
+#site-header {
+	transition:
+		background-color 300ms var(--ease-standard),
+		border-radius 300ms var(--ease-standard),
+		backdrop-filter 300ms var(--ease-standard),
+		box-shadow 300ms var(--ease-standard);
+}
+
+#site-header[data-scrolled="true"] {
+	background-color: color-mix(
+		in oklch,
+		var(--color-bg-subtle) 80%,
+		transparent
+	);
+	border-radius: 1rem;
+	box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+	#site-header[data-scrolled="true"] {
+		backdrop-filter: blur(12px);
+	}
+}
+
+@supports (corner-shape: squircle) {
+	#site-header[data-scrolled="true"] {
+		corner-shape: squircle;
+	}
+}
+
 @keyframes circle-in {
 	from {
 		clip-path: circle(0% at var(--circle-x, 50%) var(--circle-y, 50%));
