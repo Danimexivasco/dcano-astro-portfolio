@@ -103,10 +103,13 @@ export function useTranslatedPath(params: Params): TranslatePathFn {
 	};
 }
 
-export function createLanguagePickerHandlers(pickerId: string) {
-	const picker = document.querySelector<HTMLDivElement>(`#${pickerId}`);
-	const button = picker?.querySelector("button");
-	const list = picker?.querySelector("ul");
+export function createLanguagePickerHandlers(picker: Element | string) {
+	const pickerEl =
+		typeof picker === "string"
+			? document.querySelector<HTMLDivElement>(`#${picker}`)
+			: (picker as HTMLDivElement);
+	const button = pickerEl?.querySelector("button");
+	const list = pickerEl?.querySelector("ul");
 
 	function togglePicker() {
 		if (!button || !list) return;
@@ -123,7 +126,7 @@ export function createLanguagePickerHandlers(pickerId: string) {
 
 	function handleOutsideClick(e: MouseEvent) {
 		const target = e.target as Node;
-		if (picker && !picker.contains(target)) {
+		if (pickerEl && !pickerEl.contains(target)) {
 			closePicker();
 		}
 	}
