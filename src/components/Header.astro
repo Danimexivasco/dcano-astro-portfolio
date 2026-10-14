@@ -1,5 +1,6 @@
 ---
 import {
+	getLangFromUrl,
 	LanguagePicker,
 	useTranslatedPath,
 	useTranslations,
@@ -9,8 +10,9 @@ import { ThemeSwitcher } from "@features/theme";
 import { Close, Hamburger, Logo } from "./icons";
 import NavItem from "./NavItem.astro";
 
-const translatePath = useTranslatedPath(Astro.params);
-const t = useTranslations(Astro.params);
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath({ lang });
+const t = useTranslations({ lang });
 ---
 
 <div class="sticky top-0 z-50 px-horizontal py-4">
@@ -61,7 +63,7 @@ const t = useTranslations(Astro.params);
 >
 	<button
 		type="button"
-		class="absolute top-4 right-[var(--spacing-horizontal)] inline-flex items-center justify-center p-1 rounded-lg transition-colors hover:bg-subtle-hover"
+		class="absolute top-4 right-horizontal inline-flex items-center justify-center p-1 rounded-lg transition-colors hover:bg-subtle-hover"
 		aria-label="Close menu"
 		id="menu-close"
 	>

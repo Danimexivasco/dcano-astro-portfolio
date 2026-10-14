@@ -1,6 +1,5 @@
 export const ui = {
 	en: {
-		"astro.headline": "Astro English",
 		"nav.home": "Home",
 		"nav.about": "About",
 		"nav.design-system": "Design System",
@@ -9,7 +8,6 @@ export const ui = {
 		"design-system.title": "Design System",
 	},
 	es: {
-		"astro.headline": "Astro en español",
 		"nav.home": "Inicio",
 		"nav.about": "Sobre mí",
 		"nav.design-system": "Sistema de Diseño",
