@@ -158,7 +158,9 @@ describe("createLanguagePickerHandlers", () => {
 			const outsideElement = document.createElement("div");
 			document.body.appendChild(outsideElement);
 
-			handleOutsideClick(new MouseEvent("click", { target: outsideElement }));
+			handleOutsideClick(
+				new MouseEvent("click", { relatedTarget: outsideElement }),
+			);
 
 			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
 			expect(mockList.classList.contains("hidden")).toBe(true);
@@ -170,7 +172,9 @@ describe("createLanguagePickerHandlers", () => {
 			const { handleOutsideClick } =
 				createLanguagePickerHandlers("test-picker");
 
-			handleOutsideClick(new MouseEvent("click", { target: mockPicker }));
+			handleOutsideClick(
+				new MouseEvent("click", { relatedTarget: mockPicker }),
+			);
 
 			expect(mockButton.getAttribute("aria-expanded")).toBe("false");
 			expect(mockList.classList.contains("hidden")).toBe(true);
@@ -218,18 +222,12 @@ describe("createLanguagePickerHandlers", () => {
 			const { init } = createLanguagePickerHandlers("test-picker");
 			init();
 
-			let propagationStopped = false;
-			mockButton.addEventListener("click", (e) => {
-				propagationStopped = !e.isTrusted;
-			});
-
 			const event = new MouseEvent("click", { bubbles: true });
-			Object.defineProperty(event, "stopPropagation", {
-				value: () => {
-					propagationStopped = true;
-				},
-			});
+			const stopPropagationSpy = vi.spyOn(event, "stopPropagation");
+
 			mockButton.dispatchEvent(event);
+
+			expect(stopPropagationSpy).toHaveBeenCalled();
 		});
 	});
 });
