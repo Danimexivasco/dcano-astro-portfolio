@@ -1,0 +1,65 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import type { MarqueeItemData, MarqueeRow } from "@components/ui/marquee";
+import { Marquee } from "@components/ui/marquee";
+
+export type Props = {
+	align?: "left" | "right";
+	class?: string;
+};
+
+const { align = "left", class: className = "" } = Astro.props;
+
+const makeItems = (labels: string[]): MarqueeItemData[] =>
+	labels.map((label) => ({ label }));
+
+// TODO: Change random strings with real project logos/names and add links to the project detail pages when they are ready. For now, we are using placeholder text to demonstrate the marquee effect.
+const rows: MarqueeRow[] = [
+	{
+		items: makeItems([
+			"Panattio",
+			"Bago Burguer",
+			"Superfachudos",
+			"Vinchos Warpas",
+			"Kimero",
+			"Estadio 70-30",
+			"Home & Co",
+		]),
+		direction: "left",
+		speed: 20,
+	},
+	{
+		items: makeItems([
+			"Casa Nube",
+			"Hazmak",
+			"Three Words",
+			"EdeLab",
+			"Hidro-Noa",
+			"Mamma Gaucha",
+			"Studio Kal",
+		]),
+		direction: "right",
+		speed: 20,
+	},
+	{
+		items: makeItems([
+			"Gaz Studio",
+			"Check",
+			"Tahu",
+			"De Mata Guemes",
+			"Volten",
+			"Norte Digital",
+			"Aurea",
+		]),
+		direction: "right",
+		speed: 35,
+	},
+];
+---
+
+<section class:list={["flex flex-col gap-8 py-8 md:gap-12 md:py-12", className]}>
+	<SectionHeading align={align}>
+		<slot />
+	</SectionHeading>
+	<Marquee rows={rows} />
+</section>
