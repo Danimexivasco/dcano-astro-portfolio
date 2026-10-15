@@ -1,7 +1,12 @@
 ---
-import { getRouteFromUrl, useTranslatedPath } from "@features/i18n";
+import {
+	getLangFromUrl,
+	getRouteFromUrl,
+	useTranslatedPath,
+} from "@features/i18n";
 
-const translatePath = useTranslatedPath(Astro.params);
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath({ lang });
 const currentRoute = getRouteFromUrl(Astro.url);
 
 const { route, label } = Astro.props;

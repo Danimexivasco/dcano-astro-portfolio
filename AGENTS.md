@@ -34,12 +34,13 @@ pnpm format:write     # Biome format with auto-fix
 
 ## Project structure
 
-- `src/components/ui/` — reusable UI primitives (button, link), each in its own folder with `types.ts`, `utils.ts`, and co-located tests
+- `src/components/ui/` — reusable UI primitives (badge, button, link), each in its own folder with `types.ts`, `utils.ts`, and co-located tests
 - `src/features/i18n/` — i18n system: `constants.ts` (locales), `ui.ts` (translations + route maps), `utils.ts` (runtime helpers), `components/LanguagePicker.astro`
 - `src/features/theme/` — dark/light theme toggle
-- `src/pages/[lang]/` — language-prefixed routes (e.g. `/es/sistema-de-diseno`)
-- `src/pages/index.astro` — root page (default locale, no prefix)
+- `src/pages/es/` — locale-prefixed routes (e.g. `/es/sistema-de-diseno`); localized pages are MDX route files (e.g. `src/pages/es/index.mdx`)
+- `src/pages/index.mdx` — root page (default locale, no prefix)
 - `src/pages/_pages/` — page-level Astro components extracted from routes
+- `src/content/` — content collections for repeated content (e.g. future projects; none yet)
 - `src/layouts/BaseLayout.astro` — single layout
 - `e2e/` — Playwright specs (button, i18n, theme-switcher)
 
@@ -47,8 +48,9 @@ pnpm format:write     # Biome format with auto-fix
 
 - Locales: `en` (default), `es`
 - Default locale has no URL prefix; `es` routes prefixed with `/es/`
-- Fallback type: `rewrite` (missing `es` page rewrites to `en` version)
-- Add translations in `src/features/i18n/ui.ts` and route maps in the `routes` object
+- UI chrome and short labels live in `src/features/i18n/ui.ts`; route maps in the `routes` object
+- Page copy and rich text live in MDX route files (`src/pages/index.mdx`, `src/pages/es/index.mdx`); repeated content uses collections under `src/content/`
+- Resolve the current language with `getLangFromUrl(Astro.url)` (concrete locale routes have no `Astro.params.lang`)
 - `Lang` type is derived from the `LANGUAGES` constant
 
 ## Path aliases (tsconfig)

@@ -14,12 +14,8 @@ export default defineConfig({
 	i18n: {
 		locales: [...LOCALES],
 		defaultLocale: DEFAULT_LOCALE,
-		fallback: {
-			es: "en",
-		},
 		routing: {
 			prefixDefaultLocale: false,
-			fallbackType: "rewrite",
 		},
 	},
 	fonts: [

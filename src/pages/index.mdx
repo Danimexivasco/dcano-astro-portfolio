@@ -1,0 +1,18 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: Engineering Pixel Precision.
+---
+
+import Hero from "@components/Hero.astro";
+
+{/* TODO: localize CTA hrefs through useTranslatedPath once #work / #specs become real routes. */}
+
+<Hero
+  badge="Senior Frontend Developer"
+  titleLine1="Engineering"
+  titleLine2="Pixel Precision."
+  primaryCta={{ label: "View Case Studies", href: "#work" }}
+  secondaryCta={{ label: "Architecture Specs", href: "#specs" }}
+>
+  I build scalable, high-performance web architectures with meticulous attention to detail, clean and maintainable code, and pixel-perfect interfaces.
+</Hero>

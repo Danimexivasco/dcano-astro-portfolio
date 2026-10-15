@@ -1,25 +1,14 @@
 import { routes } from "@features/navigation";
-import type { Params } from "astro";
-import {
-	DEFAULT_LOCALE,
-	LANGUAGES,
-	type Lang,
-	SHOW_DEFAULT_LANGUAGE,
-} from "./constants";
+import { DEFAULT_LOCALE, type Lang, SHOW_DEFAULT_LANGUAGE } from "./constants";
 import { ui } from "./ui";
 
 type RouteMap = Record<string, string>;
 
+type LangOptions = { lang?: Lang };
+
 type TranslatePathFn = (path: string | undefined, lang?: Lang) => string;
 
 type TranslationFn = (key: keyof (typeof ui)[Lang]) => string;
-
-export function getStaticPathsForDynamicRoute() {
-	const langs = Object.keys(LANGUAGES).filter(
-		(lang) => SHOW_DEFAULT_LANGUAGE || lang !== DEFAULT_LOCALE,
-	);
-	return langs.map((lang) => ({ params: { lang } }));
-}
 
 export function getLangFromUrl(url: URL): Lang {
 	const [, lang] = url.pathname.split("/");
@@ -27,12 +16,8 @@ export function getLangFromUrl(url: URL): Lang {
 	return DEFAULT_LOCALE as Lang;
 }
 
-function resolveLang(params: Params): Lang {
-	return (params.lang ?? DEFAULT_LOCALE) as Lang;
-}
-
-export function useTranslations(params: Params): TranslationFn {
-	const language = resolveLang(params);
+export function useTranslations({ lang }: LangOptions): TranslationFn {
+	const language = lang ?? DEFAULT_LOCALE;
 	return function t(key: keyof (typeof ui)[Lang]) {
 		return ui[language][key] || ui[DEFAULT_LOCALE][key];
 	};
@@ -78,11 +63,11 @@ export function getRouteFromUrl(url: URL): string | undefined {
 	return "/";
 }
 
-export function useTranslatedPath(params: Params): TranslatePathFn {
-	const language = resolveLang(params);
+export function useTranslatedPath({ lang }: LangOptions): TranslatePathFn {
+	const language = lang ?? DEFAULT_LOCALE;
 	return function translatePath(
 		path: string | undefined,
-		lang: Lang = language,
+		targetLang: Lang = language,
 	) {
 		if (!path) {
 			path = "/";
@@ -90,16 +75,16 @@ export function useTranslatedPath(params: Params): TranslatePathFn {
 
 		const pathName = path.replaceAll("/", "");
 		const hasTranslation =
-			DEFAULT_LOCALE !== lang &&
-			routes[lang] !== undefined &&
-			(routes[lang] as RouteMap)[pathName] !== undefined;
+			DEFAULT_LOCALE !== targetLang &&
+			routes[targetLang] !== undefined &&
+			(routes[targetLang] as RouteMap)[pathName] !== undefined;
 		const translatedPath = hasTranslation
-			? `/${(routes[lang] as RouteMap)[pathName]}`
+			? `/${(routes[targetLang] as RouteMap)[pathName]}`
 			: path;
 
-		return !SHOW_DEFAULT_LANGUAGE && lang === DEFAULT_LOCALE
+		return !SHOW_DEFAULT_LANGUAGE && targetLang === DEFAULT_LOCALE
 			? translatedPath
-			: `/${lang}${translatedPath}`;
+			: `/${targetLang}${translatedPath}`;
 	};
 }
 
