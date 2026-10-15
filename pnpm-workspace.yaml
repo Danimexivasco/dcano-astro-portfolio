@@ -1,0 +1,5 @@
+minimumReleaseAge: 2880 # 2 days in minutes
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+# ignoreScripts: true # skips root lifecycle scripts too (husky `prepare` won't auto-install)
+# node-options: "--permission"
