@@ -4,6 +4,8 @@ const enBio =
 	"Senior Frontend Developer with more than 6 years of experience building scalable architectures";
 const esBio =
 	"Desarrollador Frontend Senior con más de 6 años de experiencia en la construcción de arquitecturas escalables";
+const enHeading = "Hi, I'm Daniel";
+const esHeading = "Hola, soy Daniel";
 
 async function expectDistinctBackground(intro: Locator) {
 	const colors = await intro.evaluate((el) => ({
@@ -18,7 +20,7 @@ async function openResumeMenu(intro: Locator) {
 	const menuButton = intro.getByRole("button", {
 		name: /Download resume|Descargar CV/,
 	});
-	const spanishResume = intro.getByRole("link", { name: "Español" });
+	const spanishResume = intro.getByRole("menuitem", { name: "Español" });
 	await expect(async () => {
 		await menuButton.click();
 		await expect(spanishResume).toBeVisible({ timeout: 1000 });
@@ -35,7 +37,7 @@ test.describe("intro section", () => {
 		const intro = page.locator("#intro");
 
 		await expect(
-			intro.getByRole("heading", { level: 2, name: "Hi there!" }),
+			intro.getByRole("heading", { level: 2, name: enHeading }),
 		).toBeVisible();
 		await expect(intro.getByText(enBio)).toBeVisible();
 
@@ -68,15 +70,21 @@ test.describe("intro section", () => {
 			"href",
 			"/resumes/daniel-cano-es-cv.pdf",
 		);
-		await expect(spanishResume).toHaveAttribute("download", "cv-es.pdf");
-		const englishResume = intro.getByRole("link", { name: "English" });
+		await expect(spanishResume).toHaveAttribute(
+			"download",
+			"daniel-cano-es-cv.pdf",
+		);
+		const englishResume = intro.getByRole("menuitem", { name: "English" });
 		await expect(englishResume).toHaveAttribute(
 			"href",
 			"/resumes/daniel-cano-en-cv.pdf",
 		);
-		await expect(englishResume).toHaveAttribute("download", "cv-en.pdf");
+		await expect(englishResume).toHaveAttribute(
+			"download",
+			"daniel-cano-en-cv.pdf",
+		);
 
-		await intro.getByRole("heading", { name: "Hi there!" }).click();
+		await intro.getByRole("heading", { name: enHeading }).click();
 		await expect(spanishResume).toBeHidden();
 		await expect(menuButton).toHaveAttribute("aria-expanded", "false");
 
@@ -99,7 +107,7 @@ test.describe("intro section", () => {
 		const intro = page.locator("#intro");
 
 		await expect(
-			intro.getByRole("heading", { level: 2, name: "¡Hola!" }),
+			intro.getByRole("heading", { level: 2, name: esHeading }),
 		).toBeVisible();
 		await expect(intro.getByText(esBio)).toBeVisible();
 		await expect(intro.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(

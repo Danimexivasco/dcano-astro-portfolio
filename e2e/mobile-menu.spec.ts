@@ -84,7 +84,22 @@ test.describe("Mobile menu", () => {
 		// Wait for the 300ms fade-in so the nav is hit-testable.
 		await expect(overlay).toHaveCSS("opacity", "1");
 
-		await overlay.locator("nav").click();
+		// The nav's center lands on a link, which intentionally closes the menu
+		// and navigates. Click the <ul> beside the first (centered) item instead:
+		// the event target is the ul, not the overlay, so the menu must stay open.
+		const ul = overlay.locator("nav ul");
+		const firstItem = overlay.locator("nav li").first();
+		const [ulBox, itemBox] = await Promise.all([
+			ul.boundingBox(),
+			firstItem.boundingBox(),
+		]);
+		if (!ulBox || !itemBox) throw new Error("mobile nav layout not found");
+		await ul.click({
+			position: {
+				x: (itemBox.x - ulBox.x) / 2,
+				y: itemBox.y - ulBox.y + itemBox.height / 2,
+			},
+		});
 		await expect(overlay).toHaveAttribute("data-open", "true");
 	});
 });
