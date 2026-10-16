@@ -83,6 +83,26 @@ test.describe("technologies section", () => {
 		await expect(unlock).toBeFocused();
 	});
 
+	test("traps keyboard focus inside the modal", async ({ page }) => {
+		await page.goto("/");
+		const unlock = page.getByRole("button", { name: "See all" });
+		const modal = page.locator("#technologies-modal");
+		const closeButton = modal.getByRole("button", { name: "Close" });
+		const filter = modal.locator("[data-modal-filter]");
+
+		await unlock.click();
+		await expect(closeButton).toBeFocused();
+
+		await page.keyboard.press("Tab");
+		await expect(filter).toBeFocused();
+
+		await page.keyboard.press("Tab");
+		await expect(closeButton).toBeFocused();
+
+		await page.keyboard.press("Shift+Tab");
+		await expect(filter).toBeFocused();
+	});
+
 	test("filters technologies by text and resets the filter on close", async ({
 		page,
 	}) => {

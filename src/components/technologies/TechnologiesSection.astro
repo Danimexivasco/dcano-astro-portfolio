@@ -22,7 +22,12 @@ const t = useTranslations({ lang });
 			))}
 		</div>
 		<div class="flex justify-center md:justify-end">
-			<Button id="technologies-unlock" type="button" variant="outlined-neutral">
+			<Button
+				id="technologies-unlock"
+				type="button"
+				variant="outlined-neutral"
+				aria-expanded="false"
+			>
 				{t("technologies.seeAll")}
 			</Button>
 		</div>

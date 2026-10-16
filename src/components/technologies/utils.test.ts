@@ -164,6 +164,49 @@ describe("createTechnologiesModalHandlers", () => {
 		expect(document.activeElement).not.toBe(trigger);
 	});
 
+	it("traps Tab focus inside the panel when open", () => {
+		const { open, handleKeydown } = createTechnologiesModalHandlers(
+			"tech-modal",
+			"unlock-trigger",
+		);
+		open();
+		filterInput.focus();
+
+		const forward = new KeyboardEvent("keydown", {
+			key: "Tab",
+			cancelable: true,
+		});
+		handleKeydown(forward);
+		expect(forward.defaultPrevented).toBe(true);
+		expect(document.activeElement).toBe(closeButton);
+
+		const backward = new KeyboardEvent("keydown", {
+			key: "Tab",
+			shiftKey: true,
+			cancelable: true,
+		});
+		handleKeydown(backward);
+		expect(backward.defaultPrevented).toBe(true);
+		expect(document.activeElement).toBe(filterInput);
+	});
+
+	it("ignores Tab when the modal is closed", () => {
+		const { handleKeydown } = createTechnologiesModalHandlers(
+			"tech-modal",
+			"unlock-trigger",
+		);
+
+		const event = new KeyboardEvent("keydown", {
+			key: "Tab",
+			cancelable: true,
+		});
+		handleKeydown(event);
+
+		expect(event.defaultPrevented).toBe(false);
+		expect(document.activeElement).not.toBe(closeButton);
+		expect(document.activeElement).not.toBe(filterInput);
+	});
+
 	it("wires trigger, close button, overlay and Escape through init", () => {
 		const { init, destroy } = createTechnologiesModalHandlers(
 			"tech-modal",

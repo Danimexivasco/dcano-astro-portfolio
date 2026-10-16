@@ -1,3 +1,4 @@
+import { trapFocusTab } from "src/utils/focusTrap";
 import type { TechnologiesRowData, TechnologyItem } from "./types";
 
 // TODO: swap these colored icons for monocolor versions from a dedicated folder (this section only).
@@ -116,7 +117,6 @@ export type TechnologiesModalHandlers = {
 	destroy: () => void;
 	open: () => void;
 	close: () => void;
-	toggle: () => void;
 	handleOutsideClick: (event: MouseEvent) => void;
 	handleKeydown: (event: KeyboardEvent) => void;
 	handleFilterInput: () => void;
@@ -125,7 +125,8 @@ export type TechnologiesModalHandlers = {
 
 /**
  * Wires a modal dialog to its trigger button.
- * Closes on overlay click, close button click and Escape; returns focus to the trigger.
+ * Closes on overlay click, close button click and Escape; traps Tab focus
+ * inside the panel while open; returns focus to the trigger on close.
  */
 export function createTechnologiesModalHandlers(
 	modal: HTMLElement | string,
@@ -174,14 +175,6 @@ export function createTechnologiesModalHandlers(
 		triggerEl?.focus();
 	}
 
-	function toggle() {
-		if (isOpen()) {
-			close();
-			return;
-		}
-		open();
-	}
-
 	function handleOutsideClick(event: MouseEvent) {
 		const target = event.target as Node | null;
 		if (!isOpen() || !target || !panel) return;
@@ -191,9 +184,15 @@ export function createTechnologiesModalHandlers(
 	}
 
 	function handleKeydown(event: KeyboardEvent) {
-		if (event.key !== "Escape" || !isOpen()) return;
-		event.preventDefault();
-		close();
+		if (!isOpen()) return;
+		if (event.key === "Escape") {
+			event.preventDefault();
+			close();
+			return;
+		}
+		if (panel) {
+			trapFocusTab(event, panel);
+		}
 	}
 
 	function applyFilter(query: string) {
@@ -245,7 +244,6 @@ export function createTechnologiesModalHandlers(
 		destroy,
 		open,
 		close,
-		toggle,
 		handleOutsideClick,
 		handleKeydown,
 		handleFilterInput,
