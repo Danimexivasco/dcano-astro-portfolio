@@ -130,10 +130,12 @@ picture {
 	max-width: 100%;
 }
 
-ul,
-ol {
-	list-style: none;
-	padding: 0;
+@layer base {
+	ul,
+	ol {
+		list-style: none;
+		padding: 0;
+	}
 }
 
 .card {
