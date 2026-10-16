@@ -26,12 +26,12 @@ describe("intro urls", () => {
 	it("points resume options at the public PDFs", () => {
 		expect(GITHUB_URL).toBe("https://github.com/Danimexivasco/");
 		expect(RESUMES.es).toEqual({
-			href: "/resumesdaniel-cano-es-cv.pdf",
-			filename: "cv-es.pdf",
+			href: "/resumes/daniel-cano-es-cv.pdf",
+			filename: "daniel-cano-es-cv.pdf",
 		});
 		expect(RESUMES.en).toEqual({
-			href: "/resumesdaniel-cano-en-cv.pdf",
-			filename: "cv-en.pdf",
+			href: "/resumes/daniel-cano-en-cv.pdf",
+			filename: "daniel-cano-en-cv.pdf",
 		});
 	});
 });

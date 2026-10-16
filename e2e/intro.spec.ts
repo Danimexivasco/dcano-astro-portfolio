@@ -66,13 +66,13 @@ test.describe("intro section", () => {
 		const { menuButton, spanishResume } = await openResumeMenu(intro);
 		await expect(spanishResume).toHaveAttribute(
 			"href",
-			"/resumesdaniel-cano-es-cv.pdf",
+			"/resumes/daniel-cano-es-cv.pdf",
 		);
 		await expect(spanishResume).toHaveAttribute("download", "cv-es.pdf");
 		const englishResume = intro.getByRole("link", { name: "English" });
 		await expect(englishResume).toHaveAttribute(
 			"href",
-			"/resumesdaniel-cano-en-cv.pdf",
+			"/resumes/daniel-cano-en-cv.pdf",
 		);
 		await expect(englishResume).toHaveAttribute("download", "cv-en.pdf");
 
