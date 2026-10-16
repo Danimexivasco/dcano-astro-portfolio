@@ -1,0 +1,17 @@
+---
+import { Container } from "@components/ui/container";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+---
+
+<BaseLayout title={t("nav.about")}>
+	<section class="py-8 md:py-24">
+		<Container class="flex flex-col items-start gap-4">
+			<h1 class="text-h2 text-text">{t("nav.about")}</h1>
+			<p class="max-w-[60ch] text-base text-muted">{t("about.placeholder")}</p>
+		</Container>
+	</section>
+</BaseLayout>

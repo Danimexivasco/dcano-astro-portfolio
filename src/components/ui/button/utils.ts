@@ -45,7 +45,7 @@ export function getButtonClasses(
 		outlined:
 			"bg-transparent text-primary border border-primary hover:bg-primary hover:text-bg",
 		"outlined-neutral":
-			"bg-transparent text-text-muted border border-border hover:border-text",
+			"bg-transparent text-text-muted border border-border hover:border-text hover:text-text",
 		ghost: "bg-transparent hover:bg-bg-subtle",
 	};
 

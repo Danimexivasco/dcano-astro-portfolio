@@ -19,13 +19,13 @@ const t = useTranslations({ lang });
 	<header
 		id="site-header"
 		data-scrolled="false"
-		class="flex items-center justify-between gap-4 mx-auto px-4 py-4 container"
+		class="flex items-center justify-between gap-4 px-4 py-4 mx-auto max-w-xl"
 	>
 		<a href={translatePath("/")} aria-label="Dcano Portfolio Home">
 			<Logo class="w-18 h-auto" />
 		</a>
 		<nav aria-label={t("nav.main")} class="hidden md:block">
-			<ul class="flex items-center gap-4">
+			<ul class="flex items-center gap-6">
 				{NAV_ITEMS.filter((item) => item.showInNav).map(({ path, labelKey }) => (
 					<NavItem route={path} label={t(labelKey)} />
 				))}

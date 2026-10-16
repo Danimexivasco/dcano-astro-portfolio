@@ -1,11 +1,18 @@
 export const ui = {
 	en: {
 		"nav.home": "Home",
-		"nav.about": "About",
+		"nav.about": "About me",
 		"nav.design-system": "Design System",
 		"nav.main": "Main navigation",
 		"nav.mobile": "Mobile navigation",
 		"design-system.title": "Design System",
+		"intro.downloadResume": "Download resume",
+		"intro.aboutCta": "About me",
+		"intro.avatarAlt": "Portrait of Daniel Cano",
+		"intro.linkedin": "LinkedIn",
+		"intro.github": "GitHub",
+		"intro.email": "Email",
+		"about.placeholder": "This page is coming soon.",
 	},
 	es: {
 		"nav.home": "Inicio",
@@ -14,5 +21,12 @@ export const ui = {
 		"nav.main": "Navegación principal",
 		"nav.mobile": "Navegación móvil",
 		"design-system.title": "Sistema de Diseño",
+		"intro.downloadResume": "Descargar CV",
+		"intro.aboutCta": "Sobre mí",
+		"intro.avatarAlt": "Retrato de Daniel Cano",
+		"intro.linkedin": "LinkedIn",
+		"intro.github": "GitHub",
+		"intro.email": "Correo electrónico",
+		"about.placeholder": "Esta página estará disponible pronto.",
 	},
 } as const;

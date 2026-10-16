@@ -8,14 +8,17 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
 	{ path: "/", labelKey: "nav.home", showInNav: true },
+	{ path: "about", labelKey: "nav.about", showInNav: true },
 	{ path: "design-system", labelKey: "design-system.title", showInNav: true },
 ];
 
 export const routes = {
 	en: {
 		"design-system": "design-system",
+		about: "about",
 	},
 	es: {
 		"design-system": "sistema-de-diseno",
+		about: "sobre-mi",
 	},
 };

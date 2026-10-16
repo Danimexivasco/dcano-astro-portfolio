@@ -1,9 +1,14 @@
+export { default as ArrowRight } from "./ArrowRight.astro";
 export { default as Check } from "./Check.astro";
 export { default as Close } from "./Close.astro";
+export { default as Download } from "./Download.astro";
 export { default as External } from "./External.astro";
+export { default as GitHub } from "./GitHub.astro";
 export { default as Hamburger } from "./Hamburger.astro";
 export { default as Icon } from "./Icon.astro";
 export { default as Languages } from "./Languages.astro";
+export { default as LinkedIn } from "./LinkedIn.astro";
 export { default as Logo } from "./Logo.astro";
+export { default as Mail } from "./Mail.astro";
 export { default as Moon } from "./Moon.astro";
 export { default as Sun } from "./Sun.astro";

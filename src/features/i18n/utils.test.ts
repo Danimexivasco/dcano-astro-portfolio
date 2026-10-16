@@ -77,6 +77,13 @@ describe("getRouteFromUrl", () => {
 
 		expect(result).toBe("/es/");
 	});
+
+	it("translates the about route", () => {
+		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
+
+		expect(translate("/about", "es")).toBe("/es/sobre-mi");
+		expect(translate("/about")).toBe("/about");
+	});
 });
 
 describe("createLanguagePickerHandlers", () => {

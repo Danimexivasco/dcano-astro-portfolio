@@ -1,4 +1,5 @@
 export * from "./badge";
 export * from "./button";
+export * from "./container";
 export * from "./link";
 export * from "./marquee";
