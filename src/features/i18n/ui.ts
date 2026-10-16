@@ -22,6 +22,10 @@ export const ui = {
 		"technologies.modalTitle": "All technologies",
 		"technologies.modalClose": "Close",
 		"technologies.modalFilterPlaceholder": "Filter technologies...",
+		"trajectory.heading": "Professional Trajectory",
+		"trajectory.present": "Present",
+		"trajectory.viewTasks": "Main tasks",
+		"trajectory.modalClose": "Close",
 	},
 	es: {
 		"nav.home": "Inicio",
@@ -46,5 +50,9 @@ export const ui = {
 		"technologies.modalTitle": "Todas las tecnologías",
 		"technologies.modalClose": "Cerrar",
 		"technologies.modalFilterPlaceholder": "Filtrar tecnologías...",
+		"trajectory.heading": "Trayectoria profesional",
+		"trajectory.present": "Actualidad",
+		"trajectory.viewTasks": "Tareas principales",
+		"trajectory.modalClose": "Cerrar",
 	},
 } as const;

@@ -1,0 +1,68 @@
+---
+import { Close } from "@components/icons";
+import { type Lang, useTranslations } from "@features/i18n";
+import type { TrajectoryItem } from "./types";
+import { localize } from "./utils";
+
+export type Props = {
+	item: TrajectoryItem;
+	lang: Lang;
+};
+
+const { item, lang } = Astro.props;
+const t = useTranslations({ lang });
+const modalId = `trajectory-modal-${item.id}`;
+const triggerId = `trajectory-trigger-${item.id}`;
+const titleId = `${modalId}-title`;
+---
+
+<script>
+	import { createModalHandlers } from "src/utils/modal";
+
+	document.querySelectorAll<HTMLElement>("[data-trajectory-modal]").forEach((modal) => {
+		const trigger = modal.dataset.trajectoryTrigger;
+		if (trigger) {
+			createModalHandlers(modal, trigger).init();
+		}
+	});
+</script>
+
+<div
+	id={modalId}
+	data-trajectory-modal
+	data-trajectory-trigger={triggerId}
+	class="fixed inset-0 z-50 hidden items-center justify-center p-4 squircle"
+	data-open="false"
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby={titleId}
+>
+	<div class="absolute inset-0 bg-black/60"></div>
+	<div
+		data-modal-panel
+		class="relative flex max-h-[80vh] w-full max-w-2xl flex-col gap-6 overflow-hidden rounded-2xl border border-border bg-bg p-6"
+	>
+		<div class="flex items-start justify-between gap-4">
+			<div class="flex flex-col gap-1">
+				<h3 id={titleId} class="text-h3 text-text">{localize(item.role, lang)}</h3>
+				<p class="text-base text-muted">{item.company}</p>
+				<p class="font-mono text-small uppercase tracking-wide text-muted">
+					{item.startYear} — {item.endYear ?? t("trajectory.present")}
+				</p>
+			</div>
+			<button
+				type="button"
+				data-modal-close
+				aria-label={t("trajectory.modalClose")}
+				class="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-text hover:bg-bg-subtle"
+			>
+				<Close class="size-5" />
+			</button>
+		</div>
+		<ul class="flex flex-col gap-3 overflow-y-auto list-disc pl-5 text-base text-muted marker:text-primary">
+			{
+				item.tasks.map((task) => <li>{localize(task, lang)}</li>)
+			}
+		</ul>
+	</div>
+</div>

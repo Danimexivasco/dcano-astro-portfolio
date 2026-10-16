@@ -1,0 +1,51 @@
+---
+import { type Lang, useTranslations } from "@features/i18n";
+import TrajectoryModal from "./TrajectoryModal.astro";
+import type { TrajectoryItem as TrajectoryItemData } from "./types";
+import { formatPeriod, localize } from "./utils";
+
+export type Props = {
+	item: TrajectoryItemData;
+	lang: Lang;
+};
+
+const { item, lang } = Astro.props;
+const t = useTranslations({ lang });
+const isCurrent = item.endYear === null;
+const triggerId = `trajectory-trigger-${item.id}`;
+const modalId = `trajectory-modal-${item.id}`;
+---
+
+<li class="relative flex flex-col gap-3 pl-8 lg:pl-0 lg:pt-10">
+	<span
+		aria-hidden="true"
+		class:list={[
+			"absolute left-0 top-1.5 size-3 rounded-full ring-4 ring-bg-subtle lg:left-0 lg:top-0",
+			isCurrent ? "bg-accent-green animate-bounce" : "bg-lochmara-400",
+		]}
+	></span>
+	<p
+		class:list={[
+			"font-mono text-small uppercase tracking-wide",
+			isCurrent ? "text-accent-green" : "text-muted",
+		]}
+	>
+		{formatPeriod(item, t("trajectory.present"))}
+	</p>
+	<div class="grid gap-1">
+		<h3 class="text-lg font-bold font-mono text-text">{localize(item.role, lang)}</h3>
+		<p class="text-small text-muted">{item.company}</p>
+	</div>
+	<p class="text-small text-muted">{localize(item.summary, lang)}</p>
+	<button
+		type="button"
+		id={triggerId}
+		aria-haspopup="dialog"
+		aria-controls={modalId}
+		aria-expanded="false"
+		class="self-start text-small text-primary underline underline-offset-4 hover:text-primary-hover hover:cursor-pointer"
+	>
+		{t("trajectory.viewTasks")}
+	</button>
+	<TrajectoryModal item={item} lang={lang} />
+</li>

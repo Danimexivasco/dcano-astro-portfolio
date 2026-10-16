@@ -2,9 +2,10 @@
 export type Props = {
 	align?: "left" | "right";
 	class?: string;
+	headingId?: string;
 };
 
-const { align = "left", class: className = "" } = Astro.props;
+const { align = "left", class: className = "", headingId } = Astro.props;
 
 const isRight = align === "right";
 ---
@@ -16,7 +17,7 @@ const isRight = align === "right";
 			isRight ? "items-end text-right" : "items-start text-left",
 		]}
 	>
-		<h2 class="text-h3 text-text md:text-h2 [&_strong]:text-primary [&_strong]:font-normal [&_strong]:font-mono">
+		<h2 id={headingId} class="text-h3 text-text md:text-h2 [&_strong]:text-primary [&_strong]:font-normal [&_strong]:font-mono">
 			<slot />
 		</h2>
 	</div>

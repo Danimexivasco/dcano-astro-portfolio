@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("trajectory section", () => {
+	test("renders the four roles in order with the current one marked", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const section = page.locator("#trajectory");
+
+		await expect(
+			section.getByRole("heading", { name: "Professional Trajectory" }),
+		).toBeVisible();
+		const items = section.locator("ol > li");
+		await expect(items).toHaveCount(4);
+		await expect(items.nth(0)).toContainText("2019 — 2020");
+		await expect(items.nth(3)).toContainText("2026 — Present");
+	});
+
+	test("renders Spanish copy on the es page", async ({ page }) => {
+		await page.goto("/es");
+		const section = page.locator("#trajectory");
+
+		await expect(
+			section.getByRole("heading", { name: "Trayectoria profesional" }),
+		).toBeVisible();
+		await expect(section.locator("ol > li").nth(3)).toContainText(
+			"2026 — Actualidad",
+		);
+	});
+
+	test("opens a role's main tasks modal and closes it via X, overlay and Escape", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const trigger = page.locator("#trajectory-trigger-santander-indra");
+		const modal = page.locator("#trajectory-modal-santander-indra");
+
+		await expect(modal).toBeHidden();
+
+		await trigger.click();
+		await expect(modal).toBeVisible();
+		await expect(modal).toHaveAttribute("aria-modal", "true");
+		await expect(modal.locator("li")).toHaveCount(8);
+		await expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+		await modal.getByRole("button", { name: "Close" }).click();
+		await expect(modal).toBeHidden();
+		await expect(trigger).toBeFocused();
+
+		await trigger.click();
+		await page.mouse.click(5, 5);
+		await expect(modal).toBeHidden();
+
+		await trigger.click();
+		await page.keyboard.press("Escape");
+		await expect(modal).toBeHidden();
+		await expect(trigger).toBeFocused();
+	});
+
+	test("traps keyboard focus inside the open modal", async ({ page }) => {
+		await page.goto("/");
+		const trigger = page.locator("#trajectory-trigger-lawyou");
+		const modal = page.locator("#trajectory-modal-lawyou");
+		const closeButton = modal.getByRole("button", { name: "Close" });
+
+		await trigger.click();
+		await expect(closeButton).toBeFocused();
+
+		await page.keyboard.press("Shift+Tab");
+		await expect(closeButton).toBeFocused();
+
+		await page.keyboard.press("Tab");
+		await expect(closeButton).toBeFocused();
+	});
+});
