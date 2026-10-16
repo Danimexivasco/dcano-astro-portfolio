@@ -112,10 +112,6 @@ p {
 	line-height: 1.5;
 }
 
-.container {
-	max-width: 72ch;
-}
-
 .text-muted {
 	color: var(--color-text-muted);
 }

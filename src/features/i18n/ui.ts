@@ -1,7 +1,7 @@
 export const ui = {
 	en: {
 		"nav.home": "Home",
-		"nav.about": "About",
+		"nav.about": "About me",
 		"nav.design-system": "Design System",
 		"nav.main": "Main navigation",
 		"nav.mobile": "Mobile navigation",

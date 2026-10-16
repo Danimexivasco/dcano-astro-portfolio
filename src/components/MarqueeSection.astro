@@ -1,5 +1,6 @@
 ---
 import SectionHeading from "@components/SectionHeading.astro";
+import { Container } from "@components/ui/container";
 import type { MarqueeItemData, MarqueeRow } from "@components/ui/marquee";
 import { Marquee } from "@components/ui/marquee";
 
@@ -57,9 +58,11 @@ const rows: MarqueeRow[] = [
 ];
 ---
 
-<section class:list={["flex flex-col gap-8 py-8 md:gap-12 md:py-12", className]}>
-	<SectionHeading align={align}>
-		<slot />
-	</SectionHeading>
-	<Marquee rows={rows} />
+<section class:list={["py-8 md:py-12", className]}>
+	<Container class="flex flex-col gap-8 md:gap-12">
+		<SectionHeading align={align}>
+			<slot />
+		</SectionHeading>
+		<Marquee rows={rows} />
+	</Container>
 </section>
