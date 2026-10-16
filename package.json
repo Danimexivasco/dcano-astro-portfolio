@@ -12,7 +12,7 @@
 		"prepare": "husky",
 		"commitlint": "commitlint",
 		"astro": "astro",
-		"dev": "astro dev",
+		"dev": "astro dev --open",
 		"build": "astro build",
 		"preview": "astro preview",
 		"start": "pnpm build && pnpm preview",
