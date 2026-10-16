@@ -83,6 +83,8 @@ const t = useTranslations({ lang });
 </div>
 
 <script>
+	import { trapFocusTab } from "src/utils/focusTrap";
+
 	const header = document.getElementById("site-header");
 	const overlay = document.getElementById("mobile-overlay");
 	const menuToggle = document.getElementById("menu-toggle");
@@ -147,9 +149,12 @@ const t = useTranslations({ lang });
 	});
 
 	document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape" && isOpen()) {
+		if (!isOpen() || !overlay) return;
+		if (event.key === "Escape") {
 			closeMenu();
+			return;
 		}
+		trapFocusTab(event, overlay);
 	});
 
 	window.addEventListener("resize", () => {

@@ -1,0 +1,134 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("technologies section", () => {
+	test("renders 4 rows of 6 icons with English labels", async ({ page }) => {
+		await page.goto("/");
+		const section = page.locator("#technologies");
+
+		await expect(
+			section.getByText("Mainly working with", { exact: true }),
+		).toBeVisible();
+		await expect(
+			section.getByText("And also managing", { exact: true }),
+		).toBeVisible();
+
+		const rows = section.locator("ul.grid");
+		await expect(rows).toHaveCount(4);
+		for (let i = 0; i < 4; i++) {
+			await expect(rows.nth(i).locator("img")).toHaveCount(6);
+		}
+	});
+
+	test("shows the tech name as a tooltip on hover", async ({ page }) => {
+		await page.goto("/");
+		const reactIcon = page.locator('#technologies img[alt="React"]').first();
+		await reactIcon.hover();
+
+		const tooltip = reactIcon
+			.locator("xpath=..")
+			.locator("span[aria-hidden='true']");
+		await expect(tooltip).toHaveText("React");
+		await expect(tooltip).toHaveClass(/group-hover:opacity-100/);
+	});
+
+	test("renders Spanish labels on the es page", async ({ page }) => {
+		await page.goto("/es");
+		const section = page.locator("#technologies");
+
+		await expect(
+			section.getByText("Con lo que más trabajo", { exact: true }),
+		).toBeVisible();
+		await expect(
+			section.getByRole("button", { name: "Ver todas" }),
+		).toBeVisible();
+	});
+
+	test("unlock all opens the modal and closes via X and overlay", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const unlock = page.getByRole("button", { name: "See all" });
+		const modal = page.locator("#technologies-modal");
+
+		await expect(modal).toBeHidden();
+
+		await unlock.click();
+		await expect(modal).toBeVisible();
+		await expect(modal).toHaveAttribute("aria-modal", "true");
+		await expect(modal.locator("li")).toHaveCount(45);
+		await expect(
+			modal.locator("li", { hasText: "TanStack Query" }),
+		).toBeVisible();
+
+		await modal.getByRole("button", { name: "Close" }).click();
+		await expect(modal).toBeHidden();
+
+		await unlock.click();
+		await expect(modal).toBeVisible();
+		await page.mouse.click(5, 5);
+		await expect(modal).toBeHidden();
+	});
+
+	test("Escape closes the modal and returns focus to the trigger", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const unlock = page.getByRole("button", { name: "See all" });
+		const modal = page.locator("#technologies-modal");
+
+		await unlock.click();
+		await page.keyboard.press("Escape");
+
+		await expect(modal).toBeHidden();
+		await expect(unlock).toBeFocused();
+	});
+
+	test("traps keyboard focus inside the modal", async ({ page }) => {
+		await page.goto("/");
+		const unlock = page.getByRole("button", { name: "See all" });
+		const modal = page.locator("#technologies-modal");
+		const closeButton = modal.getByRole("button", { name: "Close" });
+		const filter = modal.locator("[data-modal-filter]");
+
+		await unlock.click();
+		await expect(closeButton).toBeFocused();
+
+		await page.keyboard.press("Tab");
+		await expect(filter).toBeFocused();
+
+		await page.keyboard.press("Tab");
+		await expect(closeButton).toBeFocused();
+
+		await page.keyboard.press("Shift+Tab");
+		await expect(filter).toBeFocused();
+	});
+
+	test("filters technologies by text and resets the filter on close", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const unlock = page.getByRole("button", { name: "See all" });
+		const modal = page.locator("#technologies-modal");
+		const filter = modal.locator("[data-modal-filter]");
+
+		await unlock.click();
+		await expect(modal.locator("li")).toHaveCount(45);
+
+		await filter.fill("zod");
+		await expect(modal.locator("li:visible")).toHaveCount(1);
+		await expect(modal.locator("li", { hasText: "Zod" })).toBeVisible();
+
+		await filter.fill("");
+		await expect(modal.locator("li:visible")).toHaveCount(45);
+
+		await filter.fill("no-match-xyz");
+		await expect(modal.locator("li:visible")).toHaveCount(0);
+
+		await modal.getByRole("button", { name: "Close" }).click();
+		await expect(modal).toBeHidden();
+
+		await unlock.click();
+		await expect(filter).toHaveValue("");
+		await expect(modal.locator("li:visible")).toHaveCount(45);
+	});
+});
