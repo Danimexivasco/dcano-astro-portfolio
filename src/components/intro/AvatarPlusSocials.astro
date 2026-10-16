@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import { GitHub, LinkedIn, Mail } from "@components/icons";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import avatar from "../../assets/avatar.webp";
+import { GITHUB_URL, INTRO_EMAIL, linkedInUrl, mailtoUrl } from "./utils";
+
+export type Props = {
+	class?: string;
+};
+
+const { class: className } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+
+const socialLinks = [
+	{
+		href: linkedInUrl(lang),
+		label: t("intro.linkedin"),
+		external: true,
+		icon: LinkedIn,
+	},
+	{
+		href: GITHUB_URL,
+		label: t("intro.github"),
+		external: true,
+		icon: GitHub,
+	},
+	{
+		href: mailtoUrl(INTRO_EMAIL),
+		label: t("intro.email"),
+		external: false,
+		icon: Mail,
+	},
+];
+---
+
+<div class:list={["flex flex-col gap-3", className]}>
+	<Image
+		src={avatar}
+		alt={t("intro.avatarAlt")}
+		width={160}
+		height={160}
+		class="size-40 rounded-full object-cover"
+	/>
+	<ul class="flex items-center gap-1 md:justify-center">
+		{
+			socialLinks.map(({ href, label, external, icon: Icon }) => (
+				<li>
+					<a
+						href={href}
+						aria-label={label}
+						target={external ? "_blank" : undefined}
+						rel={external ? "noopener noreferrer" : undefined}
+						class="inline-flex size-11 items-center justify-center rounded-lg text-text hover:text-primary"
+					>
+						<Icon class="size-5" />
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
