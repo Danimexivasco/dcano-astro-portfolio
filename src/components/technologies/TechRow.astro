@@ -1,0 +1,24 @@
+---
+import { type Lang, useTranslations } from "@features/i18n";
+import TechIcon from "./TechIcon.astro";
+import type { TechnologiesRowData } from "./types";
+
+export type Props = {
+	row: TechnologiesRowData;
+	lang: Lang;
+};
+
+const { row, lang } = Astro.props;
+const t = useTranslations({ lang });
+---
+
+<div class="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-8">
+	<p class="text-2xl text-center md:flex-1 md:text-right">{t(row.labelKey)}</p>
+	<ul class="grid w-full grid-cols-6 items-center justify-items-center gap-3 md:w-auto md:gap-6">
+		{row.items.map((item) => (
+			<li>
+				<TechIcon name={item.name} icon={item.icon} />
+			</li>
+		))}
+	</ul>
+</div>
