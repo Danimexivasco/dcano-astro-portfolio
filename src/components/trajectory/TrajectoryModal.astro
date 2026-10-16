@@ -59,7 +59,7 @@ const titleId = `${modalId}-title`;
 				<Close class="size-5" />
 			</button>
 		</div>
-		<ul class="flex flex-col gap-3 overflow-y-auto list-disc pl-5 text-base text-muted marker:text-primary">
+		<ul class="flex flex-col gap-3 overflow-y-auto overscroll-contain list-disc pl-5 text-base text-muted marker:text-primary">
 			{
 				item.tasks.map((task) => <li>{localize(task, lang)}</li>)
 			}

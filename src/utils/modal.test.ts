@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createModalHandlers } from "./modal";
+import { isScrollLocked, unlockScroll } from "./scrollLock";
 
 describe("createModalHandlers", () => {
 	let modal: HTMLDivElement;
@@ -32,7 +33,7 @@ describe("createModalHandlers", () => {
 	afterEach(() => {
 		modal.remove();
 		trigger.remove();
-		document.body.classList.remove("overflow-hidden");
+		while (isScrollLocked()) unlockScroll();
 	});
 
 	it("opens from the trigger and syncs aria-expanded and body scroll lock", () => {
@@ -44,7 +45,7 @@ describe("createModalHandlers", () => {
 		expect(handlers.isOpen()).toBe(true);
 		expect(modal.classList.contains("flex")).toBe(true);
 		expect(trigger.getAttribute("aria-expanded")).toBe("true");
-		expect(document.body.classList.contains("overflow-hidden")).toBe(true);
+		expect(isScrollLocked()).toBe(true);
 		expect(document.activeElement).toBe(closeButton);
 		handlers.destroy();
 	});

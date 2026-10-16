@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { isScrollLocked, unlockScroll } from "../../utils/scrollLock";
 import {
 	ALL_TECHNOLOGIES,
 	createTechnologiesModalHandlers,
@@ -92,7 +93,7 @@ describe("createTechnologiesModalHandlers", () => {
 
 	afterEach(() => {
 		document.body.replaceChildren();
-		document.body.classList.remove("overflow-hidden");
+		while (isScrollLocked()) unlockScroll();
 	});
 
 	it("opens and closes, syncing aria-expanded and the hidden class", () => {
@@ -105,13 +106,13 @@ describe("createTechnologiesModalHandlers", () => {
 		expect(modal.classList.contains("hidden")).toBe(false);
 		expect(modal.classList.contains("flex")).toBe(true);
 		expect(trigger.getAttribute("aria-expanded")).toBe("true");
-		expect(document.body.classList.contains("overflow-hidden")).toBe(true);
+		expect(isScrollLocked()).toBe(true);
 
 		close();
 		expect(modal.classList.contains("hidden")).toBe(true);
 		expect(modal.classList.contains("flex")).toBe(false);
 		expect(trigger.getAttribute("aria-expanded")).toBe("false");
-		expect(document.body.classList.contains("overflow-hidden")).toBe(false);
+		expect(isScrollLocked()).toBe(false);
 	});
 
 	it("closes when the click lands outside the panel", () => {

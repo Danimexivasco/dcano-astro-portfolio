@@ -84,6 +84,11 @@ const t = useTranslations({ lang });
 
 <script>
 	import { trapFocusTab } from "src/utils/focusTrap";
+	import {
+		isScrollLocked,
+		lockScroll,
+		unlockScroll,
+	} from "src/utils/scrollLock";
 
 	const header = document.getElementById("site-header");
 	const overlay = document.getElementById("mobile-overlay");
@@ -95,7 +100,9 @@ const t = useTranslations({ lang });
 	function onScroll() {
 		if (!ticking) {
 			requestAnimationFrame(() => {
-				if (header) {
+				// While scroll is locked the page is fixed and scrollY reads 0,
+				// so skip the update to keep the header style stable.
+				if (header && !isScrollLocked()) {
 					header.dataset.scrolled = window.scrollY > 50 ? "true" : "false";
 				}
 				ticking = false;
@@ -111,20 +118,20 @@ const t = useTranslations({ lang });
 	// Safari does not focus buttons on mouse click, so document.activeElement
 	// cannot be trusted to hold it.
 	function openMenu() {
-		if (!overlay || !menuClose) return;
+		if (!overlay || !menuClose || isOpen()) return;
 		overlay.dataset.open = "true";
 		overlay.removeAttribute("inert");
 		menuToggle?.setAttribute("aria-expanded", "true");
-		document.body.style.overflow = "hidden";
+		lockScroll();
 		menuClose.focus();
 	}
 
 	function closeMenu() {
-		if (!overlay) return;
+		if (!overlay || !isOpen()) return;
 		overlay.dataset.open = "false";
 		overlay.setAttribute("inert", "");
 		menuToggle?.setAttribute("aria-expanded", "false");
-		document.body.style.overflow = "";
+		unlockScroll();
 		menuToggle?.focus();
 	}
 

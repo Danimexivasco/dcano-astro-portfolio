@@ -1,4 +1,5 @@
 import { trapFocusTab } from "./focusTrap";
+import { lockScroll, unlockScroll } from "./scrollLock";
 
 export type ModalHandlers = {
 	init: () => void;
@@ -48,7 +49,7 @@ export function createModalHandlers(
 		modalEl.classList.remove("hidden");
 		modalEl.classList.add("flex");
 		triggerEl?.setAttribute("aria-expanded", "true");
-		document.body.classList.add("overflow-hidden");
+		lockScroll();
 		closeButtons[0]?.focus();
 	}
 
@@ -58,7 +59,7 @@ export function createModalHandlers(
 		modalEl.classList.remove("flex");
 		modalEl.classList.add("hidden");
 		triggerEl?.setAttribute("aria-expanded", "false");
-		document.body.classList.remove("overflow-hidden");
+		unlockScroll();
 		options.onClose?.();
 		triggerEl?.focus();
 	}
