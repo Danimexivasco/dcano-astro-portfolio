@@ -21,13 +21,13 @@ const modalId = `trajectory-modal-${item.id}`;
 		aria-hidden="true"
 		class:list={[
 			"absolute left-0 top-1.5 size-3 rounded-full ring-4 ring-bg-subtle lg:left-0 lg:top-0",
-			isCurrent ? "bg-accent-green animate-bounce" : "bg-primary",
+			isCurrent ? "bg-accent dark:bg-accent-green animate-bounce" : "bg-primary",
 		]}
 	></span>
 	<p
 		class:list={[
 			"font-mono text-small uppercase tracking-wide",
-			isCurrent ? "text-accent-green" : "text-muted",
+			isCurrent ? "text-accent dark:text-accent-green" : "text-muted",
 		]}
 	>
 		{formatPeriod(item, t("trajectory.present"))}
