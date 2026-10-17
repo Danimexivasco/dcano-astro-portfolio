@@ -79,8 +79,7 @@ export function createResumeMenuHandlers(menu: Element | string) {
 		closeMenu();
 	}
 
-	function onButtonClick(event: MouseEvent) {
-		event.stopPropagation();
+	function onButtonClick() {
 		toggleMenu();
 	}
 

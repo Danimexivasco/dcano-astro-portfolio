@@ -21,8 +21,8 @@ const cardClasses = getCtaCardClasses(className);
 	<Container class="flex justify-center">
 		<div class={cardClasses}>
 			<h2 id="contact-heading" class="text-h2 md:text-h1 font-bold">
-				{titleLine1 && <span class="block text-text">{titleLine1}</span>}
-				{titleLine2 && <span class="block text-primary">{titleLine2}</span>}
+				<span class="block text-text">{titleLine1}</span>
+				<span class="block text-primary">{titleLine2}</span>
 			</h2>
 			{
 				Astro.slots.has("default") && (
@@ -43,7 +43,7 @@ const cardClasses = getCtaCardClasses(className);
 				</Button>
 				<ResumeDownloadMenu
 					id="cta-resume-menu"
-					label={t("intro.downloadResume")}
+					label={t("actions.downloadResume")}
 				/>
 			</div>
 		</div>

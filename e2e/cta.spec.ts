@@ -1,4 +1,5 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { expectResumeLinks, openResumeMenu } from "./resume-menu";
 
 const enHeadingLine1 = "Ready to architect your next";
 const enHeadingLine2 = "breakthrough?";
@@ -10,19 +11,6 @@ const esHeadingLine2 = "gran avance?";
 const esBody =
 	"Actualmente acepto proyectos de consultoría selectos y oportunidades de alto impacto a tiempo completo.";
 const esScheduleLabel = "Agenda una consulta";
-
-async function openResumeMenu(cta: Locator) {
-	const menuButton = cta.getByRole("button", {
-		name: /download resume|descargar cv/i,
-	});
-	const spanishResume = cta.getByRole("menuitem", { name: "Español" });
-	await expect(async () => {
-		await menuButton.click();
-		await expect(spanishResume).toBeVisible({ timeout: 1000 });
-	}).toPass();
-	await expect(menuButton).toHaveAttribute("aria-expanded", "true");
-	return { menuButton, spanishResume };
-}
 
 test.describe("cta section", () => {
 	test("renders the English CTA card with the Calendly link and resume menu", async ({
@@ -46,24 +34,7 @@ test.describe("cta section", () => {
 		await expect(scheduleLink).toHaveAttribute("target", "_blank");
 		await expect(scheduleLink).toHaveAttribute("rel", "noopener noreferrer");
 
-		const { menuButton, spanishResume } = await openResumeMenu(cta);
-		await expect(spanishResume).toHaveAttribute(
-			"href",
-			"/resumes/daniel-cano-es-cv.pdf",
-		);
-		await expect(spanishResume).toHaveAttribute(
-			"download",
-			"daniel-cano-es-cv.pdf",
-		);
-		const englishResume = cta.getByRole("menuitem", { name: "English" });
-		await expect(englishResume).toHaveAttribute(
-			"href",
-			"/resumes/daniel-cano-en-cv.pdf",
-		);
-		await expect(englishResume).toHaveAttribute(
-			"download",
-			"daniel-cano-en-cv.pdf",
-		);
+		const { menuButton, spanishResume } = await expectResumeLinks(cta);
 
 		await page.keyboard.press("Escape");
 		await expect(spanishResume).toBeHidden();
@@ -80,6 +51,26 @@ test.describe("cta section", () => {
 		await expect(page.locator("#cta-resume-menu")).toHaveCount(1);
 		await expect(page.locator("#resume-menu-list")).toHaveCount(1);
 		await expect(page.locator("#cta-resume-menu-list")).toHaveCount(1);
+	});
+
+	test("clicking one resume trigger closes the other open menu", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const intro = page.locator("#intro");
+		const cta = page.locator("#contact");
+
+		const { menuButton: ctaButton, spanishResume: ctaSpanish } =
+			await openResumeMenu(cta);
+
+		const introButton = intro.getByRole("button", {
+			name: /download resume|descargar cv/i,
+		});
+		await introButton.click();
+
+		await expect(ctaSpanish).toBeHidden();
+		await expect(ctaButton).toHaveAttribute("aria-expanded", "false");
+		await expect(introButton).toHaveAttribute("aria-expanded", "true");
 	});
 
 	test("renders the Spanish CTA card", async ({ page }) => {
