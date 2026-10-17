@@ -102,4 +102,38 @@ test.describe("Mobile menu", () => {
 		});
 		await expect(overlay).toHaveAttribute("data-open", "true");
 	});
+
+	test("locks page scroll while open and restores position on close", async ({
+		page,
+	}) => {
+		const overlay = page.locator("#mobile-overlay");
+		const toggle = page.locator("#menu-toggle");
+		const close = page.locator("#menu-close");
+
+		await page.evaluate(() => {
+			document.documentElement.style.scrollBehavior = "auto";
+			window.scrollTo(0, 400);
+		});
+		const before = await page.evaluate(() => window.scrollY);
+		expect(before).toBeGreaterThan(0);
+
+		await toggle.click();
+		await expect(overlay).toHaveAttribute("data-open", "true");
+		const body = page.locator("body");
+		await expect(body).toHaveCSS("position", "fixed");
+
+		// While locked the body is pinned at -scrollY, so the visible content
+		// stays where it was. A wheel gesture must not move it.
+		const topBefore = await body.evaluate(
+			(el) => el.getBoundingClientRect().top,
+		);
+		await page.mouse.wheel(0, 300);
+		expect(await body.evaluate((el) => el.getBoundingClientRect().top)).toBe(
+			topBefore,
+		);
+
+		await close.click();
+		await expect(body).not.toHaveCSS("position", "fixed");
+		await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
+	});
 });

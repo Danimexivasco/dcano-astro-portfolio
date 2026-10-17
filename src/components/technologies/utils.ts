@@ -1,4 +1,4 @@
-import { trapFocusTab } from "src/utils/focusTrap";
+import { createModalHandlers } from "src/utils/modal";
 import type { TechnologiesRowData, TechnologyItem } from "./types";
 
 // TODO: swap these colored icons for monocolor versions from a dedicated folder (this section only).
@@ -124,9 +124,9 @@ export type TechnologiesModalHandlers = {
 };
 
 /**
- * Wires a modal dialog to its trigger button.
- * Closes on overlay click, close button click and Escape; traps Tab focus
- * inside the panel while open; returns focus to the trigger on close.
+ * Wires the "All technologies" modal to its trigger button.
+ * Generic dialog behaviour (open/close, Escape, overlay click, focus trap and
+ * focus return) comes from `createModalHandlers`; this adds the text filter.
  */
 export function createTechnologiesModalHandlers(
 	modal: HTMLElement | string,
@@ -136,64 +136,11 @@ export function createTechnologiesModalHandlers(
 		typeof modal === "string"
 			? document.querySelector<HTMLElement>(`#${modal}`)
 			: modal;
-	const triggerEl =
-		typeof trigger === "string"
-			? document.querySelector<HTMLElement>(`#${trigger}`)
-			: trigger;
-	const panel = modalEl?.querySelector<HTMLElement>("[data-modal-panel]");
-	const closeButtons =
-		modalEl?.querySelectorAll<HTMLElement>("[data-modal-close]") ?? [];
 	const filterInput = modalEl?.querySelector<HTMLInputElement>(
 		"[data-modal-filter]",
 	);
 	const techItems =
 		modalEl?.querySelectorAll<HTMLElement>("[data-tech-name]") ?? [];
-
-	function isOpen() {
-		return modalEl?.getAttribute("data-open") === "true";
-	}
-
-	function open() {
-		if (!modalEl) return;
-		modalEl.setAttribute("data-open", "true");
-		modalEl.classList.remove("hidden");
-		modalEl.classList.add("flex");
-		triggerEl?.setAttribute("aria-expanded", "true");
-		document.body.classList.add("overflow-hidden");
-		const firstClose = closeButtons[0];
-		firstClose?.focus();
-	}
-
-	function close() {
-		if (!modalEl || !isOpen()) return;
-		modalEl.setAttribute("data-open", "false");
-		modalEl.classList.remove("flex");
-		modalEl.classList.add("hidden");
-		triggerEl?.setAttribute("aria-expanded", "false");
-		document.body.classList.remove("overflow-hidden");
-		resetFilter();
-		triggerEl?.focus();
-	}
-
-	function handleOutsideClick(event: MouseEvent) {
-		const target = event.target as Node | null;
-		if (!isOpen() || !target || !panel) return;
-		if (!panel.contains(target)) {
-			close();
-		}
-	}
-
-	function handleKeydown(event: KeyboardEvent) {
-		if (!isOpen()) return;
-		if (event.key === "Escape") {
-			event.preventDefault();
-			close();
-			return;
-		}
-		if (panel) {
-			trapFocusTab(event, panel);
-		}
-	}
 
 	function applyFilter(query: string) {
 		for (const item of techItems) {
@@ -202,50 +149,40 @@ export function createTechnologiesModalHandlers(
 		}
 	}
 
-	function handleFilterInput() {
-		applyFilter(filterInput?.value ?? "");
-	}
-
 	function resetFilter() {
 		if (filterInput) filterInput.value = "";
 		applyFilter("");
 	}
 
-	function onTriggerClick() {
-		open();
+	function handleFilterInput() {
+		applyFilter(filterInput?.value ?? "");
 	}
 
-	function onCloseClick() {
-		close();
-	}
+	const base = createModalHandlers(
+		modalEl ?? document.createElement("div"),
+		trigger,
+		{
+			onClose: resetFilter,
+		},
+	);
 
 	function init() {
-		triggerEl?.addEventListener("click", onTriggerClick);
-		modalEl?.addEventListener("click", handleOutsideClick);
-		document.addEventListener("keydown", handleKeydown);
+		base.init();
 		filterInput?.addEventListener("input", handleFilterInput);
-		closeButtons.forEach((button) => {
-			button.addEventListener("click", onCloseClick);
-		});
 	}
 
 	function destroy() {
-		triggerEl?.removeEventListener("click", onTriggerClick);
-		modalEl?.removeEventListener("click", handleOutsideClick);
-		document.removeEventListener("keydown", handleKeydown);
+		base.destroy();
 		filterInput?.removeEventListener("input", handleFilterInput);
-		closeButtons.forEach((button) => {
-			button.removeEventListener("click", onCloseClick);
-		});
 	}
 
 	return {
 		init,
 		destroy,
-		open,
-		close,
-		handleOutsideClick,
-		handleKeydown,
+		open: base.open,
+		close: base.close,
+		handleOutsideClick: base.handleOutsideClick,
+		handleKeydown: base.handleKeydown,
 		handleFilterInput,
 		resetFilter,
 	};

@@ -1,0 +1,39 @@
+---
+import { Container } from "@components/ui";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import TrajectoryItem from "./TrajectoryItem.astro";
+import { TRAJECTORY_ITEMS } from "./utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const headingId = "trajectory-heading";
+---
+
+<section
+	id="trajectory"
+	aria-labelledby={headingId}
+	class="bg-bg-subtle py-12 md:py-16"
+>
+	<Container class="flex flex-col gap-10">
+		<h2 id={headingId} class="text-h2 text-center">{t("trajectory.heading")}</h2>
+		<div class="relative">
+			<!-- Vertical rail (below lg) -->
+			<span
+				aria-hidden="true"
+				class="absolute bottom-0 left-1.25 top-0 w-px bg-border lg:hidden"
+			></span>
+			<!-- Horizontal rail (lg and up), aligned with the dots -->
+			<span
+				aria-hidden="true"
+				class="absolute left-0 right-0 top-1.5 hidden h-px bg-border lg:block"
+			></span>
+			<ol class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+				{
+					TRAJECTORY_ITEMS.map((item) => (
+						<TrajectoryItem item={item} lang={lang} />
+					))
+				}
+			</ol>
+		</div>
+	</Container>
+</section>

@@ -94,6 +94,11 @@ html {
 	scrollbar-gutter: stable;
 }
 
+/* Set by scrollLock.ts while an overlay or modal is open. */
+html.scroll-locked {
+	overscroll-behavior: none;
+}
+
 body {
 	margin: 0;
 	min-height: 100vh;
@@ -125,10 +130,12 @@ picture {
 	max-width: 100%;
 }
 
-ul,
-ol {
-	list-style: none;
-	padding: 0;
+@layer base {
+	ul,
+	ol {
+		list-style: none;
+		padding: 0;
+	}
 }
 
 .card {
