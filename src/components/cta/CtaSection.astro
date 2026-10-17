@@ -1,0 +1,51 @@
+---
+import ResumeDownloadMenu from "@components/intro/ResumeDownloadMenu.astro";
+import { Button, Container } from "@components/ui";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import type { CtaSectionProps } from "./types";
+import { CALENDLY_URL, getCtaCardClasses } from "./utils";
+
+const {
+	titleLine1,
+	titleLine2,
+	scheduleLabel,
+	class: className = "",
+} = Astro.props as CtaSectionProps;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const cardClasses = getCtaCardClasses(className);
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="bg-bg py-12 md:py-16">
+	<Container class="flex justify-center">
+		<div class={cardClasses}>
+			<h2 id="contact-heading" class="text-h2 md:text-h1 font-bold">
+				{titleLine1 && <span class="block text-text">{titleLine1}</span>}
+				{titleLine2 && <span class="block text-primary">{titleLine2}</span>}
+			</h2>
+			{
+				Astro.slots.has("default") && (
+					<div class="max-w-prose text-md md:text-lg text-muted [&_p+p]:mt-4">
+						<slot />
+					</div>
+				)
+			}
+			<div class="flex flex-wrap items-center justify-center gap-4 mt-6">
+				<Button
+					as="a"
+					variant="primary"
+					href={CALENDLY_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{scheduleLabel}
+				</Button>
+				<ResumeDownloadMenu
+					id="cta-resume-menu"
+					label={t("intro.downloadResume")}
+				/>
+			</div>
+		</div>
+	</Container>
+</section>
