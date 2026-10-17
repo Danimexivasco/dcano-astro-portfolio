@@ -1,5 +1,6 @@
 export const ui = {
 	en: {
+		"common.close": "Close",
 		"nav.home": "Home",
 		"nav.about": "About me",
 		"nav.design-system": "Design System",
@@ -20,14 +21,13 @@ export const ui = {
 		"technologies.label.managing": "And also managing",
 		"technologies.seeAll": "See all",
 		"technologies.modalTitle": "All technologies",
-		"technologies.modalClose": "Close",
 		"technologies.modalFilterPlaceholder": "Filter technologies...",
 		"trajectory.heading": "Professional Trajectory",
 		"trajectory.present": "Present",
 		"trajectory.viewTasks": "Main tasks",
-		"trajectory.modalClose": "Close",
 	},
 	es: {
+		"common.close": "Cerrar",
 		"nav.home": "Inicio",
 		"nav.about": "Sobre mí",
 		"nav.design-system": "Sistema de Diseño",
@@ -48,11 +48,9 @@ export const ui = {
 		"technologies.label.managing": "Y también manejo",
 		"technologies.seeAll": "Ver todas",
 		"technologies.modalTitle": "Todas las tecnologías",
-		"technologies.modalClose": "Cerrar",
 		"technologies.modalFilterPlaceholder": "Filtrar tecnologías...",
 		"trajectory.heading": "Trayectoria profesional",
 		"trajectory.present": "Actualidad",
 		"trajectory.viewTasks": "Tareas principales",
-		"trajectory.modalClose": "Cerrar",
 	},
 } as const;

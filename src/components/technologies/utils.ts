@@ -1,4 +1,4 @@
-﻿import { createModalHandlers } from "src/utils/modal";
+import { createModalHandlers } from "src/utils/modal";
 import type { TechnologiesRowData, TechnologyItem } from "./types";
 
 // TODO: swap these colored icons for monocolor versions from a dedicated folder (this section only).

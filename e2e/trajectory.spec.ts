@@ -62,14 +62,39 @@ test.describe("trajectory section", () => {
 		const trigger = page.locator("#trajectory-trigger-lawyou");
 		const modal = page.locator("#trajectory-modal-lawyou");
 		const closeButton = modal.getByRole("button", { name: "Close" });
+		const taskList = modal.locator("ul");
 
 		await trigger.click();
 		await expect(closeButton).toBeFocused();
 
+		// Shift+Tab wraps to the last focusable element: the scrollable list.
 		await page.keyboard.press("Shift+Tab");
-		await expect(closeButton).toBeFocused();
+		await expect(taskList).toBeFocused();
 
 		await page.keyboard.press("Tab");
 		await expect(closeButton).toBeFocused();
+	});
+
+	test("lets keyboard users focus and scroll the task list", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 640 });
+		await page.goto("/");
+		const trigger = page.locator("#trajectory-trigger-santander-indra");
+		const modal = page.locator("#trajectory-modal-santander-indra");
+		const taskList = modal.locator("ul");
+
+		await expect(taskList).toHaveAttribute("tabindex", "0");
+
+		await trigger.click();
+		await taskList.focus();
+		await expect(taskList).toBeFocused();
+
+		for (let i = 0; i < 10; i++) {
+			await page.keyboard.press("ArrowDown");
+		}
+		await expect
+			.poll(() => taskList.evaluate((el) => el.scrollTop))
+			.toBeGreaterThan(0);
 	});
 });
