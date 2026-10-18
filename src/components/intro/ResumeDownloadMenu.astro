@@ -1,14 +1,26 @@
 ---
 import { Download } from "@components/icons";
-import { Button } from "@components/ui";
+import { Button, type ButtonSize, type ButtonVariant } from "@components/ui";
 import { LANGUAGES, type Lang } from "@features/i18n";
 import { RESUMES } from "./utils";
 
 export type Props = {
 	label: string;
+	id?: string;
+	triggerVariant?: ButtonVariant;
+	triggerSize?: ButtonSize;
+	triggerClass?: string;
 };
 
-const { label } = Astro.props;
+const {
+	label,
+	id = "resume-menu",
+	triggerVariant = "outlined-neutral",
+	triggerSize = "md",
+	triggerClass = "",
+} = Astro.props;
+
+const listId = `${id}-list`;
 
 const resumeLocales = ["es", "en"] as const satisfies readonly Lang[];
 const resumeOptions = resumeLocales.map((locale) => ({
@@ -17,19 +29,21 @@ const resumeOptions = resumeLocales.map((locale) => ({
 }));
 ---
 
-<div class="relative resume-menu" id="resume-menu">
+<div class="relative resume-menu" id={id}>
 	<Button
 		type="button"
-		variant="outlined-neutral"
+		variant={triggerVariant}
+		size={triggerSize}
+		class={triggerClass}
 		aria-expanded="false"
 		aria-haspopup="menu"
-		aria-controls="resume-menu-list"
+		aria-controls={listId}
 	>
 		{label}
 		<Download class="size-4" />
 	</Button>
 	<ul
-		id="resume-menu-list"
+		id={listId}
 		role="menu"
 		class="absolute left-0 z-50 mt-1 hidden min-w-40 overflow-hidden rounded-lg border border-border bg-bg shadow-lg squircle top-full md:left-auto md:right-0"
 	>

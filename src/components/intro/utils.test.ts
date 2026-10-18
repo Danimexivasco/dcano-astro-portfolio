@@ -149,7 +149,7 @@ describe("createResumeMenuHandlers", () => {
 	});
 
 	describe("init", () => {
-		it("toggles from the trigger and stops propagation", () => {
+		it("toggles from the trigger without stopping propagation", () => {
 			const { init, destroy } = createResumeMenuHandlers("resume-menu");
 			init();
 
@@ -157,10 +157,40 @@ describe("createResumeMenuHandlers", () => {
 			const stopPropagationSpy = vi.spyOn(event, "stopPropagation");
 			mockButton.dispatchEvent(event);
 
-			expect(stopPropagationSpy).toHaveBeenCalled();
+			expect(stopPropagationSpy).not.toHaveBeenCalled();
 			expect(mockButton.getAttribute("aria-expanded")).toBe("true");
 			expect(mockList.classList.contains("hidden")).toBe(false);
 			destroy();
+		});
+
+		it("closes another menu instance when this trigger is clicked", () => {
+			const otherButton = document.createElement("button");
+			otherButton.setAttribute("aria-expanded", "false");
+			const otherList = document.createElement("ul");
+			otherList.classList.add("hidden");
+			const otherMenu = document.createElement("div");
+			otherMenu.id = "other-menu";
+			otherMenu.appendChild(otherButton);
+			otherMenu.appendChild(otherList);
+			document.body.appendChild(otherMenu);
+
+			const first = createResumeMenuHandlers("resume-menu");
+			const second = createResumeMenuHandlers("other-menu");
+			first.init();
+			second.init();
+			second.openMenu();
+
+			expect(otherButton.getAttribute("aria-expanded")).toBe("true");
+
+			mockButton.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+			expect(mockButton.getAttribute("aria-expanded")).toBe("true");
+			expect(otherButton.getAttribute("aria-expanded")).toBe("false");
+			expect(otherList.classList.contains("hidden")).toBe(true);
+
+			first.destroy();
+			second.destroy();
+			document.body.removeChild(otherMenu);
 		});
 
 		it("closes on Escape after init", () => {

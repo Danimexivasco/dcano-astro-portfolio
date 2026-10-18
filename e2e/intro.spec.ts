@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { expectResumeLinks } from "./resume-menu";
 
 const enBio =
 	"Senior Frontend Developer with more than 6 years of experience building scalable architectures";
@@ -14,19 +15,6 @@ async function expectDistinctBackground(intro: Locator) {
 	}));
 	expect(colors.section).not.toBe(colors.body);
 	expect(colors.section).not.toBe("rgba(0, 0, 0, 0)");
-}
-
-async function openResumeMenu(intro: Locator) {
-	const menuButton = intro.getByRole("button", {
-		name: /Download resume|Descargar CV/,
-	});
-	const spanishResume = intro.getByRole("menuitem", { name: "Español" });
-	await expect(async () => {
-		await menuButton.click();
-		await expect(spanishResume).toBeVisible({ timeout: 1000 });
-	}).toPass();
-	await expect(menuButton).toHaveAttribute("aria-expanded", "true");
-	return { menuButton, spanishResume };
 }
 
 test.describe("intro section", () => {
@@ -65,24 +53,7 @@ test.describe("intro section", () => {
 		);
 		await expectDistinctBackground(intro);
 
-		const { menuButton, spanishResume } = await openResumeMenu(intro);
-		await expect(spanishResume).toHaveAttribute(
-			"href",
-			"/resumes/daniel-cano-es-cv.pdf",
-		);
-		await expect(spanishResume).toHaveAttribute(
-			"download",
-			"daniel-cano-es-cv.pdf",
-		);
-		const englishResume = intro.getByRole("menuitem", { name: "English" });
-		await expect(englishResume).toHaveAttribute(
-			"href",
-			"/resumes/daniel-cano-en-cv.pdf",
-		);
-		await expect(englishResume).toHaveAttribute(
-			"download",
-			"daniel-cano-en-cv.pdf",
-		);
+		const { menuButton, spanishResume } = await expectResumeLinks(intro);
 
 		await intro.getByRole("heading", { name: enHeading }).click();
 		await expect(spanishResume).toBeHidden();
