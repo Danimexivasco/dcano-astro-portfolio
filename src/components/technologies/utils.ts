@@ -1,9 +1,7 @@
 import { createModalHandlers } from "src/utils/modal";
 import type { TechnologiesRowData, TechnologyItem } from "./types";
 
-// TODO: swap these colored icons for monocolor versions from a dedicated folder (this section only).
-
-export const TECH_ICON_BASE_PATH = "/icons";
+export type TechIconVariant = "light" | "dark";
 
 export const TECHNOLOGIES_ROWS: TechnologiesRowData[] = [
 	{
@@ -101,8 +99,8 @@ export const ALL_TECHNOLOGIES: TechnologyItem[] = [
 	{ name: "Azure DevOps", icon: "azure" },
 ];
 
-export function techIconSrc(icon: string): string {
-	return `${TECH_ICON_BASE_PATH}/${icon}.svg`;
+export function techIconSrc(icon: string, variant: TechIconVariant): string {
+	return `/icons/mono/${variant}/${icon}.svg`;
 }
 
 /** Case-insensitive substring match; empty or whitespace-only queries match everything. */

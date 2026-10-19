@@ -15,13 +15,13 @@ test.describe("technologies section", () => {
 		const rows = section.locator("ul.grid");
 		await expect(rows).toHaveCount(4);
 		for (let i = 0; i < 4; i++) {
-			await expect(rows.nth(i).locator("img")).toHaveCount(6);
+			await expect(rows.nth(i).locator("img:visible")).toHaveCount(6);
 		}
 	});
 
 	test("shows the tech name as a tooltip on hover", async ({ page }) => {
 		await page.goto("/");
-		const reactIcon = page.locator('#technologies img[alt="React"]').first();
+		const reactIcon = page.locator('#technologies img[alt="React"]:visible');
 		await reactIcon.hover();
 
 		const tooltip = reactIcon

@@ -25,9 +25,12 @@ describe("technology data", () => {
 		}
 	});
 
-	it("builds icon paths under /icons", () => {
-		expect(techIconSrc("react")).toBe("/icons/react.svg");
-		expect(techIconSrc("react_query")).toBe("/icons/react_query.svg");
+	it("builds theme-aware icon paths under /icons/mono", () => {
+		expect(techIconSrc("react", "light")).toBe("/icons/mono/light/react.svg");
+		expect(techIconSrc("react", "dark")).toBe("/icons/mono/dark/react.svg");
+		expect(techIconSrc("react_query", "light")).toBe(
+			"/icons/mono/light/react_query.svg",
+		);
 	});
 });
 

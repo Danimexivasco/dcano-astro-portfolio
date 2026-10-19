@@ -12,13 +12,22 @@ const { name, icon, class: className = "" } = Astro.props;
 
 <span class:list={["group relative block", className]}>
 	<img
-		src={techIconSrc(icon)}
+		src={techIconSrc(icon, "light")}
 		alt={name}
 		width="44"
 		height="44"
 		loading="lazy"
 		decoding="async"
-		class="size-8 md:size-11 object-contain"
+		class="size-8 object-contain opacity-[0.85] transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:hidden md:size-11"
+	/>
+	<img
+		src={techIconSrc(icon, "dark")}
+		alt={name}
+		width="44"
+		height="44"
+		loading="lazy"
+		decoding="async"
+		class="hidden size-8 object-contain opacity-60 transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:block md:size-11"
 	/>
 	<span
 		aria-hidden="true"
