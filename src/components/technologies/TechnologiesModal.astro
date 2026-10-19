@@ -64,12 +64,20 @@ const titleId = "technologies-modal-title";
 					<li data-tech-name={tech.name.toLowerCase()}>
 						<Badge size="md" class="gap-2">
 							<img
-								src={techIconSrc(tech.icon)}
+								src={techIconSrc(tech.icon, "light")}
 								alt=""
 								width="16"
 								height="16"
 								loading="lazy"
-								class="size-4 object-contain"
+								class="size-4 object-contain dark:hidden"
+							/>
+							<img
+								src={techIconSrc(tech.icon, "dark")}
+								alt=""
+								width="16"
+								height="16"
+								loading="lazy"
+								class="hidden size-4 object-contain dark:block"
 							/>
 							{tech.name}
 						</Badge>

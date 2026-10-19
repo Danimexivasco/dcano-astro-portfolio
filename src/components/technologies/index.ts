@@ -3,6 +3,7 @@ export type {
 	TechnologiesRowData,
 	TechnologyItem,
 } from "./types";
+export type { TechIconVariant } from "./utils";
 export {
 	ALL_TECHNOLOGIES,
 	createTechnologiesModalHandlers,
