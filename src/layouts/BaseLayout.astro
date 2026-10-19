@@ -2,6 +2,7 @@
 
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
+import { Toast } from "@components/ui";
 import "../styles/global.css";
 import { getLangFromUrl } from "@features/i18n";
 import { THEME_KEY, THEME_OPTIONS } from "@features/theme";
@@ -38,5 +39,6 @@ const lang = getLangFromUrl(Astro.url);
 			<slot />
 		</main>
 		<Footer />
+		<Toast />
 	</body>
 </html>

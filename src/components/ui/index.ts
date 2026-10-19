@@ -3,3 +3,5 @@ export * from "./button";
 export * from "./container";
 export * from "./link";
 export * from "./marquee";
+export * from "./toast";
+export * from "./tooltip";

@@ -42,10 +42,9 @@ test.describe("intro section", () => {
 			"href",
 			"https://github.com/Danimexivasco/",
 		);
-		await expect(intro.getByRole("link", { name: "Email" })).toHaveAttribute(
-			"href",
-			"mailto:",
-		);
+		await expect(
+			intro.getByRole("button", { name: "Copy email" }),
+		).toBeVisible();
 
 		await expectDistinctBackground(intro);
 		await page.evaluate(() =>
@@ -97,6 +96,51 @@ test.describe("intro section", () => {
 		await expect(
 			page.getByText("Esta página estará disponible pronto."),
 		).toBeVisible();
+	});
+
+	test("copy email button copies the address and shows a toast", async ({
+		page,
+		browserName,
+	}) => {
+		if (browserName === "chromium") {
+			await page
+				.context()
+				.grantPermissions(["clipboard-read", "clipboard-write"]);
+		}
+		await page.goto("/");
+		const intro = page.locator("#intro");
+		const toast = page.locator("[data-toast]");
+
+		await expect(toast).toHaveAttribute("data-visible", "false");
+		await intro.getByRole("button", { name: "Copy email" }).click();
+
+		await expect(toast).toHaveAttribute("data-visible", "true");
+		await expect(toast).toHaveText("test@example.com copied to clipboard");
+		if (browserName === "chromium") {
+			const copied = await page.evaluate(() => navigator.clipboard.readText());
+			expect(copied).toBe("test@example.com");
+		}
+		await expect(toast).toHaveAttribute("data-visible", "false", {
+			timeout: 5000,
+		});
+	});
+
+	test("shows the copy email tooltip on hover", async ({ page }) => {
+		await page.goto("/");
+		const copyButton = page
+			.locator("#intro")
+			.getByRole("button", { name: "Copy email" });
+		await copyButton.hover();
+
+		const tooltip = copyButton.locator("span[aria-hidden='true']");
+		await expect(tooltip).toHaveText("Copy email");
+		await expect(tooltip).toHaveClass(/group-hover:opacity-100/);
+	});
+
+	test("keeps the address out of the raw HTML", async ({ page }) => {
+		const response = await page.request.get("/");
+		const html = await response.text();
+		expect(html).not.toContain("test@example.com");
 	});
 
 	test("language picker keeps the about route", async ({ page }) => {

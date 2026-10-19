@@ -76,5 +76,7 @@ export default defineConfig({
 		command: process.env.PW_SERVER_COMMAND ?? "pnpm run start",
 		url: "http://localhost:4321",
 		reuseExistingServer: !process.env.CI,
+		// Fixed address so the built site used by e2e is deterministic.
+		env: { PUBLIC_CONTACT_EMAIL: "test@example.com" },
 	},
 });

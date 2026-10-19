@@ -1,8 +1,10 @@
 ---
 import { GitHub, LinkedIn, Mail } from "@components/icons";
+import { Tooltip } from "@components/ui/tooltip";
 import { getLangFromUrl, useTranslations } from "@features/i18n";
+import { CONTACT_EMAIL } from "./email";
 import type { SocialLink, SocialLinksProps } from "./types";
-import { CONTACT_EMAIL, GITHUB_URL, linkedInUrl, mailtoUrl } from "./utils";
+import { GITHUB_URL, linkedInUrl } from "./utils";
 
 const { class: className } = Astro.props as SocialLinksProps;
 const lang = getLangFromUrl(Astro.url);
@@ -21,13 +23,10 @@ const socialLinks: SocialLink[] = [
 		external: true,
 		icon: GitHub,
 	},
-	{
-		href: mailtoUrl(CONTACT_EMAIL),
-		label: t("social.email"),
-		external: false,
-		icon: Mail,
-	},
 ];
+
+const iconLinkClass =
+	"group relative inline-flex size-11 items-center justify-center rounded-lg text-text hover:text-primary";
 ---
 
 <ul class:list={[["flex items-center gap-1", className]]}>
@@ -39,11 +38,38 @@ const socialLinks: SocialLink[] = [
 					aria-label={label}
 					target={external ? "_blank" : undefined}
 					rel={external ? "noopener noreferrer" : undefined}
-					class="inline-flex size-11 items-center justify-center rounded-lg text-text hover:text-primary"
+					class={iconLinkClass}
 				>
 					<Icon class="size-5" />
+					<Tooltip text={label} class="hidden md:block" />
 				</a>
 			</li>
 		))
 	}
+	<li>
+		<button
+			type="button"
+			aria-label={t("social.copyEmail")}
+			data-copied-message={t("social.emailCopied")}
+			data-error-message={t("social.emailCopyError")}
+			class:list={[["copy-email hover:cursor-pointer", iconLinkClass]]}
+		>
+			<Mail class="size-5" />
+			<span class="copy-email-value sr-only" data-obfuscation
+				>{CONTACT_EMAIL}</span
+			>
+			<Tooltip text={t("social.copyEmail")} class="hidden md:block" />
+		</button>
+	</li>
 </ul>
+
+<script>
+	import { createToastHandlers } from "../ui/toast/utils";
+	import { createCopyEmailHandlers } from "./utils";
+
+	const toastEl = document.querySelector<HTMLElement>("[data-toast]");
+	if (toastEl) {
+		const toast = createToastHandlers(toastEl);
+		createCopyEmailHandlers(document, toast).init();
+	}
+</script>
