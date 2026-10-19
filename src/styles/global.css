@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/correctness/noUnknownProperty: it was creating noise because corner-shape which it's not harmful */
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
