@@ -15,8 +15,63 @@ const year = new Date().getFullYear() ?? 2026;
 	>
 		<div class="flex items-center gap-1 text-small text-muted">
 			<p>© {year} @danimexivasco. {t("footer.madeWith")}</p>
-			<Heart class="inline-block size-4 align-middle text-primary fill-primary md:fill-none hover:fill-primary" />
+			<button
+				type="button"
+				class="like-btn inline-flex cursor-pointer items-center p-0"
+				data-liked="false"
+				aria-pressed="false"
+				aria-label={t("footer.heartLabel")}
+			>
+				<Heart class="inline-block size-4 align-middle text-primary fill-none" />
+			</button>
 		</div>
 		<SocialLinks />
 	</Container>
 </footer>
+
+<style>
+	.like-btn[data-liked="true"] :global(svg) {
+		fill: var(--color-primary);
+	}
+
+	.like-btn :global(.like-animation) {
+		animation: like 0.45s ease-in-out both;
+	}
+
+	@keyframes like {
+		0% {
+			transform: scale(1);
+		}
+		25% {
+			transform: scale(1.2);
+		}
+		50% {
+			transform: scale(0.95);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.like-btn :global(.like-animation) {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>(".like-btn").forEach((likeBtn) => {
+		likeBtn.addEventListener("click", () => {
+			const liked = likeBtn.dataset.liked === "true";
+			likeBtn.dataset.liked = String(!liked);
+			likeBtn.setAttribute("aria-pressed", String(!liked));
+
+			const icon = likeBtn.querySelector("svg");
+			if (!icon) return;
+			icon.classList.remove("like-animation");
+			void icon.getBoundingClientRect().width;
+			icon.classList.add("like-animation");
+		});
+	});
+</script>

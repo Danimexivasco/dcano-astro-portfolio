@@ -53,4 +53,25 @@ test.describe("footer", () => {
 			footer.getByRole("link", { name: "Correo electrónico" }),
 		).toHaveAttribute("href", "mailto:");
 	});
+
+	test("toggles the like heart animation on click", async ({ page }) => {
+		await page.goto("/");
+		const footer = page.locator("footer");
+		const likeButton = footer.getByRole("button", { name: "Like" });
+		const heart = likeButton.locator("svg.lucide-heart");
+
+		await expect(likeButton).toBeVisible();
+		await expect(likeButton).toHaveAttribute("aria-pressed", "false");
+		await expect(likeButton).toHaveAttribute("data-liked", "false");
+		await expect(heart).toHaveClass(/fill-none/);
+
+		await likeButton.click();
+		await expect(likeButton).toHaveAttribute("aria-pressed", "true");
+		await expect(likeButton).toHaveAttribute("data-liked", "true");
+		await expect(heart).toHaveClass(/like-animation/);
+
+		await likeButton.click();
+		await expect(likeButton).toHaveAttribute("aria-pressed", "false");
+		await expect(likeButton).toHaveAttribute("data-liked", "false");
+	});
 });
