@@ -1,30 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-	createResumeMenuHandlers,
-	GITHUB_URL,
-	INTRO_EMAIL,
-	linkedInUrl,
-	mailtoUrl,
-	RESUMES,
-} from "./utils";
+import { createResumeMenuHandlers, RESUMES } from "./utils";
 
-describe("intro urls", () => {
-	it("returns the locale-specific LinkedIn URL", () => {
-		expect(linkedInUrl("en")).toBe(
-			"https://www.linkedin.com/in/daniel-cano-bernal/?locale=en-US",
-		);
-		expect(linkedInUrl("es")).toBe(
-			"https://www.linkedin.com/in/daniel-cano-bernal/",
-		);
-	});
-
-	it("builds a mailto URL from the address", () => {
-		expect(mailtoUrl("daniel@example.com")).toBe("mailto:daniel@example.com");
-		expect(mailtoUrl(INTRO_EMAIL)).toBe("mailto:");
-	});
-
+describe("resume urls", () => {
 	it("points resume options at the public PDFs", () => {
-		expect(GITHUB_URL).toBe("https://github.com/Danimexivasco/");
 		expect(RESUMES.es).toEqual({
 			href: "/resumes/daniel-cano-es-cv.pdf",
 			filename: "daniel-cano-es-cv.pdf",

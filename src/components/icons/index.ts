@@ -5,6 +5,7 @@ export { default as Download } from "./Download.astro";
 export { default as External } from "./External.astro";
 export { default as GitHub } from "./GitHub.astro";
 export { default as Hamburger } from "./Hamburger.astro";
+export { default as Heart } from "./Heart.astro";
 export { default as Icon } from "./Icon.astro";
 export { default as Languages } from "./Languages.astro";
 export { default as LinkedIn } from "./LinkedIn.astro";

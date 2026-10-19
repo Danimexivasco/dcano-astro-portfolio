@@ -1,0 +1,56 @@
+---
+import { GitHub, LinkedIn, Mail } from "@components/icons";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import type { SocialLink, SocialLinksProps } from "./types";
+import { CONTACT_EMAIL, GITHUB_URL, linkedInUrl, mailtoUrl } from "./utils";
+
+const { class: className, variant = "plain" } = Astro.props as SocialLinksProps;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+
+const socialLinks: SocialLink[] = [
+	{
+		href: linkedInUrl(lang),
+		label: t("intro.linkedin"),
+		external: true,
+		icon: LinkedIn,
+	},
+	{
+		href: GITHUB_URL,
+		label: t("intro.github"),
+		external: true,
+		icon: GitHub,
+	},
+	{
+		href: mailtoUrl(CONTACT_EMAIL),
+		label: t("intro.email"),
+		external: false,
+		icon: Mail,
+	},
+];
+
+const linkClasses =
+	variant === "chip"
+		? "inline-flex size-9 items-center justify-center rounded-md bg-bg text-text hover:text-primary"
+		: "inline-flex size-11 items-center justify-center rounded-lg text-text hover:text-primary";
+
+const iconClass = variant === "chip" ? "size-4" : "size-5";
+---
+
+<ul class:list={[["flex items-center gap-1", className]]}>
+	{
+		socialLinks.map(({ href, label, external, icon: Icon }) => (
+			<li>
+				<a
+					href={href}
+					aria-label={label}
+					target={external ? "_blank" : undefined}
+					rel={external ? "noopener noreferrer" : undefined}
+					class={linkClasses}
+				>
+					<Icon class={iconClass} />
+				</a>
+			</li>
+		))
+	}
+</ul>

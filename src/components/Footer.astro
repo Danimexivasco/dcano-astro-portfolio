@@ -1,0 +1,22 @@
+---
+import { Heart } from "@components/icons";
+import { SocialLinks } from "@components/social";
+import { Container } from "@components/ui";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const year = new Date().getFullYear() ?? "2026";
+---
+
+<footer class="bg-bg-subtle py-4">
+	<Container
+		class="flex flex-col items-center gap-3 md:flex-row md:justify-between"
+	>
+		<div class="flex items-center gap-1 text-small text-muted">
+			<p>© {year} @danimexivasco. {t("footer.madeWith")}</p>
+			<Heart class="inline-block size-4 align-middle text-primary fill-primary md:fill-none hover:fill-primary" />
+		</div>
+		<SocialLinks />
+	</Container>
+</footer>
