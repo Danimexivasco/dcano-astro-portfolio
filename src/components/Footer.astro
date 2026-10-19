@@ -6,7 +6,7 @@ import { getLangFromUrl, useTranslations } from "@features/i18n";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations({ lang });
-const year = new Date().getFullYear() ?? "2026";
+const year = new Date().getFullYear() ?? 2026;
 ---
 
 <footer class="bg-bg-subtle py-4">

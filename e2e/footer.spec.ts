@@ -45,6 +45,10 @@ test.describe("footer", () => {
 			"href",
 			"https://www.linkedin.com/in/daniel-cano-bernal/",
 		);
+		await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+			"href",
+			"https://github.com/Danimexivasco/",
+		);
 		await expect(
 			footer.getByRole("link", { name: "Correo electrónico" }),
 		).toHaveAttribute("href", "mailto:");

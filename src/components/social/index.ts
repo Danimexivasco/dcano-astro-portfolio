@@ -1,5 +1,5 @@
 export { default as SocialLinks } from "./SocialLinks.astro";
-export type { SocialLink, SocialLinksProps, SocialLinksVariant } from "./types";
+export type { SocialLink, SocialLinksProps } from "./types";
 export {
 	CONTACT_EMAIL,
 	GITHUB_URL,
