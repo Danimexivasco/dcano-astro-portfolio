@@ -4,6 +4,12 @@ const SAMPLE_MS = 300;
 const BOOST_WAIT_MS = 300;
 const SETTLE_WAIT_MS = 1600;
 const BOOST_FACTOR_MIN = 2;
+const REVERSE_DIRECTION_WAIT_MS = 150;
+const REVERSE_DIRECTION_SAMPLE_MS = 300;
+const SUSTAINED_WINDOWS = 8;
+const SUSTAINED_WINDOW_MS = 500;
+const SUSTAINED_REVERSE_WAIT_MS = 4000;
+const MIN_MOTION_PX_S = 5;
 
 /**
  * Mimics dragging the native scrollbar: stepped scroll-position changes that
@@ -21,7 +27,7 @@ async function dragScroll(page: Page, deltaY: number): Promise<void> {
 	}, deltaY);
 }
 
-async function measureRowSpeed(page: Page, sampleMs: number): Promise<number> {
+async function sampleRowMotion(page: Page, sampleMs: number): Promise<number> {
 	return page.evaluate(async (ms) => {
 		const track = document.querySelector("[data-marquee-row]");
 		const set = track?.querySelector("[data-marquee-set]");
@@ -43,8 +49,8 @@ async function measureRowSpeed(page: Page, sampleMs: number): Promise<number> {
 		await new Promise<void>((resolve) => {
 			const tick = () => {
 				const next = readX();
-				const delta = Math.abs(next - prev);
-				if (delta < wrapThreshold) distance += delta;
+				const delta = next - prev;
+				if (Math.abs(delta) < wrapThreshold) distance += delta;
 				prev = next;
 				if (performance.now() - start < ms) requestAnimationFrame(tick);
 				else resolve();
@@ -55,6 +61,10 @@ async function measureRowSpeed(page: Page, sampleMs: number): Promise<number> {
 		const elapsed = performance.now() - start;
 		return elapsed > 0 ? (distance / elapsed) * 1000 : 0;
 	}, sampleMs);
+}
+
+async function measureRowSpeed(page: Page, sampleMs: number): Promise<number> {
+	return Math.abs(await sampleRowMotion(page, sampleMs));
 }
 
 test.describe("Marquee Section", () => {
@@ -153,6 +163,36 @@ test.describe("Marquee Section", () => {
 			const boosted = await measureRowSpeed(page, SAMPLE_MS);
 
 			expect(boosted).toBeGreaterThan(baseline * BOOST_FACTOR_MIN);
+
+			await page.waitForTimeout(SUSTAINED_REVERSE_WAIT_MS);
+			const sustained = await sampleRowMotion(page, SUSTAINED_WINDOW_MS);
+			expect(sustained).toBeGreaterThan(MIN_MOTION_PX_S);
+		});
+
+		test("keeps moving when scrolled up on a freshly loaded page", async ({
+			page,
+		}) => {
+			const restingMotion = await sampleRowMotion(page, SAMPLE_MS);
+			expect(restingMotion).toBeLessThan(0);
+
+			await page.mouse.move(400, 300);
+			await page.mouse.wheel(0, -400);
+			expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+			await page.waitForTimeout(REVERSE_DIRECTION_WAIT_MS);
+			const reversedMotion = await sampleRowMotion(
+				page,
+				REVERSE_DIRECTION_SAMPLE_MS,
+			);
+			expect(reversedMotion).toBeGreaterThan(MIN_MOTION_PX_S);
+
+			for (let window = 1; window <= SUSTAINED_WINDOWS; window++) {
+				const motion = await sampleRowMotion(page, SUSTAINED_WINDOW_MS);
+				expect(
+					motion,
+					`marquee froze during sustained window ${window}`,
+				).toBeGreaterThan(MIN_MOTION_PX_S);
+			}
 		});
 	});
 });

@@ -73,7 +73,7 @@ const setClasses = getMarqueeSetClasses();
 			xPercent: movingRight ? 0 : -50,
 			duration: set.getBoundingClientRect().width / speed,
 			ease: "none",
-			repeat: -1,
+			repeat: Infinity,
 		});
 
 		return { tween, track, set, speed };
