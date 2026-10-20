@@ -4,12 +4,15 @@ import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
 import { Toast } from "@components/ui";
 import "../styles/global.css";
-import { getLangFromUrl } from "@features/i18n";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
 import { THEME_KEY, THEME_OPTIONS } from "@features/theme";
 
-const { title, frontmatter } = Astro.props;
+const { title, description, frontmatter } = Astro.props;
 const pageTitle = title ?? frontmatter?.title;
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const pageDescription =
+	description ?? frontmatter?.description ?? t("meta.defaultDescription");
 ---
 
 <html lang={lang} class="dark">
@@ -18,6 +21,7 @@ const lang = getLangFromUrl(Astro.url);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<title>Dcano | {pageTitle}</title>
+		<meta name="description" content={pageDescription} />
 		<slot name="head" />
 		<script is:inline define:vars={{ THEME_KEY, THEME_OPTIONS }}>
 			const theme = localStorage.getItem(THEME_KEY);

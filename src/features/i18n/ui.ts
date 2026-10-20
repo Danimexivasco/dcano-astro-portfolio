@@ -29,6 +29,10 @@ export const ui = {
 		"trajectory.heading": "Professional Trajectory",
 		"trajectory.present": "Present",
 		"trajectory.viewTasks": "Main tasks",
+		"meta.defaultDescription":
+			"Senior Frontend Developer building scalable web architectures, clean code, and pixel-perfect interfaces.",
+		"meta.aboutDescription":
+			"About Daniel Cano — Senior Frontend Developer with 6+ years of experience building scalable architectures and great user experiences.",
 	},
 	es: {
 		"common.close": "Cerrar",
@@ -60,5 +64,9 @@ export const ui = {
 		"trajectory.heading": "Trayectoria profesional",
 		"trajectory.present": "Actualidad",
 		"trajectory.viewTasks": "Tareas principales",
+		"meta.defaultDescription":
+			"Desarrollador Frontend Senior creando arquitecturas web escalables, código limpio e interfaces con precisión de píxel.",
+		"meta.aboutDescription":
+			"Sobre Daniel Cano — Desarrollador Frontend Senior con más de 6 años de experiencia en arquitecturas escalables y experiencias de usuario.",
 	},
 } as const;
