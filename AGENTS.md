@@ -79,3 +79,10 @@ pnpm format:write     # Biome format with auto-fix
 - Runs on push to `main` and PRs to `main`/`development`
 - PR titles must be conventional (enforced by `action-semantic-pull-request`)
 - Releases only trigger when `github.repository_owner == github.actor`
+
+## Task completion checklist
+
+When all requested tasks/todos are done, before ending the reply:
+
+1. **Memory** — consider whether the work is important enough to persist in Engram (bug fix, decision, architecture, discovery, convention, config change). If yes, save it with `mem_save` using the What/Why/Where/Learned format. Skip trivial or obvious changes.
+2. **Commit message** — run the `/git-commit-message` command and show the user the suggested conventional commit message. Skip this step if `git status --porcelain` is empty (no changes to commit).
