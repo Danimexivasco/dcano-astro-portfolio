@@ -41,7 +41,7 @@ const iconLinkClass =
 					class={iconLinkClass}
 				>
 					<Icon class="size-5" />
-					<Tooltip text={label} class="hidden md:block" />
+					<Tooltip text={label} />
 				</a>
 			</li>
 		))
@@ -58,7 +58,7 @@ const iconLinkClass =
 			<span class="copy-email-value sr-only" data-obfuscation
 				>{CONTACT_EMAIL}</span
 			>
-			<Tooltip text={t("social.copyEmail")} class="hidden md:block" />
+			<Tooltip text={t("social.copyEmail")} />
 		</button>
 	</li>
 </ul>
