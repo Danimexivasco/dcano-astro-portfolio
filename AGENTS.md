@@ -71,7 +71,8 @@ pnpm format:write     # Biome format with auto-fix
 - `@testing-library/jest-dom/vitest` is loaded in `src/vitest-setup.ts` for DOM matchers
 - E2e tests need Playwright browsers installed: `pnpm exec playwright install --with-deps`
 - E2e uses `webServer.command: "pnpm run start"` (builds then previews)
-- CI order: install → build → unit tests → e2e tests
+- Port 4321 must be free when running e2e — `reuseExistingServer` is `false`, so a running `pnpm dev` makes the run fail instead of silently testing the wrong build
+- CI order: install → build → unit tests → e2e tests (the build job bakes `test@example.com` into the `dist` artifact that e2e previews)
 
 ## CI
 
