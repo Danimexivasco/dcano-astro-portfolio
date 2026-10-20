@@ -3,3 +3,5 @@ blockExoticSubdeps: true
 trustPolicy: no-downgrade
 # ignoreScripts: true # skips root lifecycle scripts too (husky `prepare` won't auto-install)
 # node-options: "--permission"
+overrides:
+  "undici@<7.29.1": "7.30.1"

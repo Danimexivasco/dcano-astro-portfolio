@@ -1,4 +1,5 @@
 ---
+import { Tooltip } from "@components/ui/tooltip";
 import { techIconSrc } from "./utils";
 
 export type Props = {
@@ -29,10 +30,5 @@ const { name, icon, class: className = "" } = Astro.props;
 		decoding="async"
 		class="hidden size-8 object-contain opacity-60 transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:block md:size-11"
 	/>
-	<span
-		aria-hidden="true"
-		class="font-mono pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-1.5 text-small text-white opacity-0 shadow-lg transition duration-200 ease-standard group-hover:translate-y-0 group-hover:opacity-100 dark:bg-neutral-100 dark:text-neutral-900"
-	>
-		{name}
-	</span>
+	<Tooltip text={name} />
 </span>

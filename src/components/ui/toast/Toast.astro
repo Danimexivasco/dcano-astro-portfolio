@@ -1,0 +1,19 @@
+---
+import type { ToastProps } from "./types";
+
+const { class: className = "" }: ToastProps = Astro.props;
+---
+
+<div
+	role="status"
+	aria-live="polite"
+	aria-atomic="true"
+	data-toast
+	data-visible="false"
+	class:list={[
+		"pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-lg bg-neutral-900 px-4 py-2 font-mono text-small text-white opacity-0 shadow-lg transition duration-200 ease-standard data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 dark:bg-neutral-100 dark:text-neutral-900",
+		className,
+	]}
+>
+	<span data-toast-message></span>
+</div>

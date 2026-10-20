@@ -1,8 +1,8 @@
 // @ts-check
 import mdx from "@astrojs/mdx";
-
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import mailObfuscation from "astro-mail-obfuscation";
 
 import { DEFAULT_LOCALE, LOCALES } from "./src/features/i18n/constants";
 
@@ -32,5 +32,5 @@ export default defineConfig({
 			display: "swap",
 		},
 	],
-	integrations: [mdx()],
+	integrations: [mdx(), mailObfuscation()],
 });

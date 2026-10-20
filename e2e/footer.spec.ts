@@ -25,10 +25,9 @@ test.describe("footer", () => {
 			"href",
 			"https://github.com/Danimexivasco/",
 		);
-		await expect(footer.getByRole("link", { name: "Email" })).toHaveAttribute(
-			"href",
-			"mailto:",
-		);
+		await expect(
+			footer.getByRole("button", { name: "Copy email" }),
+		).toBeVisible();
 	});
 
 	test("renders the Spanish footer", async ({ page }) => {
@@ -50,8 +49,8 @@ test.describe("footer", () => {
 			"https://github.com/Danimexivasco/",
 		);
 		await expect(
-			footer.getByRole("link", { name: "Correo electrónico" }),
-		).toHaveAttribute("href", "mailto:");
+			footer.getByRole("button", { name: "Copiar correo" }),
+		).toBeVisible();
 	});
 
 	test("toggles the like heart animation on click", async ({ page }) => {
