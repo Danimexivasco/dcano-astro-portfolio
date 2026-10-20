@@ -54,4 +54,30 @@ test.describe("i18n", () => {
 
 		await expectHero(page, enHero);
 	});
+
+	test.describe("mobile", () => {
+		test.beforeEach(async ({ page }) => {
+			await page.setViewportSize({ width: 375, height: 667 });
+		});
+
+		test("menu shows a single toggle link to the other language", async ({
+			page,
+		}) => {
+			await page.goto("/");
+			await expectHero(page, enHero);
+
+			await page.locator("#menu-toggle").click();
+			const overlay = page.locator("#mobile-overlay");
+			await expect(overlay).toContainText("Español");
+			await expect(overlay.getByRole("listbox")).toHaveCount(0);
+
+			await overlay.getByRole("link", { name: "Español" }).click();
+			await expectHero(page, esHero);
+
+			await page.locator("#menu-toggle").click();
+			await expect(overlay).toContainText("English");
+			await overlay.getByRole("link", { name: "English" }).click();
+			await expectHero(page, enHero);
+		});
+	});
 });
