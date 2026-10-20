@@ -21,6 +21,21 @@ const esHero: HeroContent = {
 	secondaryCta: "Especificaciones de arquitectura",
 };
 
+// The mobile overlay renders its own toggle link with the same label, so language
+// links must be scoped to the header picker to stay unambiguous.
+async function switchLanguage(page: Page, label: string) {
+	const picker = page.locator("#site-header .language-picker");
+	const option = picker.getByRole("link", { name: label });
+
+	// Retry the open click: the picker script can attach after the SSR markup is visible,
+	// so a single click may land before the dropdown is wired and leave it closed.
+	await expect(async () => {
+		await picker.locator("button").click();
+		await expect(option).toBeVisible({ timeout: 1000 });
+	}).toPass();
+	await option.click();
+}
+
 async function expectHero(page: Page, hero: HeroContent) {
 	await expect(page.getByRole("heading", { level: 1 })).toContainText(
 		hero.heading,
@@ -37,21 +52,10 @@ test.describe("i18n", () => {
 		await page.goto("/");
 		await expectHero(page, enHero);
 
-		await page.locator("#site-header .language-picker button").click();
-		await page.getByRole("link", { name: "Español" }).click();
-
+		await switchLanguage(page, "Español");
 		await expectHero(page, esHero);
 
-		// Retry the open click: the picker script can attach after the SSR markup is visible,
-		// so a single click may land before the dropdown is wired and leave it closed.
-		const pickerButton = page.locator("#site-header .language-picker button");
-		const englishLink = page.getByRole("link", { name: "English" });
-		await expect(async () => {
-			await pickerButton.click();
-			await expect(englishLink).toBeVisible({ timeout: 1000 });
-		}).toPass();
-		await englishLink.click();
-
+		await switchLanguage(page, "English");
 		await expectHero(page, enHero);
 	});
 
