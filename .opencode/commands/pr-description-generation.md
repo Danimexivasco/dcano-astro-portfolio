@@ -8,7 +8,7 @@ Generate a PR description based on the current branch's changes, following the t
 
 1. Inspect the changes:
    - Run `git branch --show-current` to get the branch name
-   - Detect the base branch: use `develop` if it exists, otherwise `main`
+   - Detect the base branch: use `development` if it exists, otherwise `main`
    - Run `git status --porcelain`
    - Run `git log <base>..HEAD --oneline` for the commit history
    - Run `git diff <base>...HEAD --stat` for a change summary
