@@ -2,7 +2,7 @@
 
 ## Stack
 
-- Astro 6 + Tailwind CSS v4 + MDX
+- Astro 7 + Tailwind CSS v4 + MDX
 - pnpm (locked at 10.28.0), Node >= 24
 - Biome for linting and formatting (not ESLint/Prettier)
 - Vitest (happy-dom) for unit tests, Playwright for e2e
@@ -72,11 +72,13 @@ pnpm format:write     # Biome format with auto-fix
 - E2e tests need Playwright browsers installed: `pnpm exec playwright install --with-deps`
 - E2e uses `webServer.command: "pnpm run start"` (builds then previews)
 - Port 4321 must be free when running e2e — `reuseExistingServer` is `false`, so a running `pnpm dev` makes the run fail instead of silently testing the wrong build
-- CI order: install → build → unit tests → e2e tests (the build job bakes `test@example.com` into the `dist` artifact that e2e previews)
+- CI order: audit → install → build → unit tests → e2e tests (the build job bakes `test@example.com` into the `dist` artifact that e2e previews)
 
 ## CI
 
 - Runs on push to `main` and PRs to `main`/`development`
+- First job is `audit` (`pnpm audit --ignore-registry-errors`, lockfile-only, no install); every other job `needs: audit`, so a failing audit skips install/build/tests
+- Security policy lives in `pnpm-workspace.yaml`: `overrides` pin exact patched versions of vulnerable transitive deps, `auditConfig.ignoreCves` documents the single unfixable CVE (braces, CVE-2026-93687) — keep both in sync with `pnpm audit` (must exit 0)
 - PR titles must be conventional (enforced by `action-semantic-pull-request`)
 - Releases only trigger when `github.repository_owner == github.actor`
 
