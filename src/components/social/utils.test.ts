@@ -25,14 +25,14 @@ describe("social urls", () => {
 	});
 });
 
+const noWait = () => Promise.resolve();
+
 describe("copyEmail", () => {
 	function sourceWith(text: string) {
 		const el = document.createElement("span");
 		el.textContent = text;
 		return el;
 	}
-
-	const noWait = () => Promise.resolve();
 
 	it("writes the trimmed address and returns it", async () => {
 		const writeText = vi.fn().mockResolvedValue(undefined);
@@ -122,7 +122,7 @@ describe("createCopyEmailHandlers", () => {
 		init();
 
 		button.click();
-		await vi.waitFor(() => expect(show).toHaveBeenCalled());
+		await vi.waitFor(() => expect(show).toHaveBeenCalled(), { interval: 1 });
 
 		expect(writeText).toHaveBeenCalledWith("daniel@example.com");
 		expect(show).toHaveBeenCalledWith("daniel@example.com copied to clipboard");
@@ -131,11 +131,16 @@ describe("createCopyEmailHandlers", () => {
 	it("shows the error message when the address is empty", async () => {
 		const writeText = vi.fn();
 		const show = vi.fn();
-		const { init } = createCopyEmailHandlers(root, { show }, { writeText });
+		const { init } = createCopyEmailHandlers(
+			root,
+			{ show },
+			{ writeText },
+			noWait,
+		);
 		init();
 
 		button.click();
-		await vi.waitFor(() => expect(show).toHaveBeenCalled());
+		await vi.waitFor(() => expect(show).toHaveBeenCalled(), { interval: 1 });
 
 		expect(writeText).not.toHaveBeenCalled();
 		expect(show).toHaveBeenCalledWith("Failed");

@@ -75,6 +75,7 @@ export function createCopyEmailHandlers(
 	root: ParentNode,
 	toast: ToastLike,
 	clipboard: ClipboardLike | undefined = globalThis.navigator?.clipboard,
+	waitFor: WaitLike = wait,
 ) {
 	const buttons = Array.from(
 		root.querySelectorAll<HTMLButtonElement>(".copy-email"),
@@ -85,6 +86,7 @@ export function createCopyEmailHandlers(
 		const email = await copyEmail(
 			button.querySelector(".copy-email-value"),
 			clipboard,
+			waitFor,
 		);
 		const message = email
 			? button.dataset.copiedMessage?.replaceAll("{email}", email)
