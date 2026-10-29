@@ -30,10 +30,12 @@ describe("getFocusableWithin", () => {
 		expect(getFocusableWithin(container)).toEqual([first, middle, last]);
 	});
 
-	it("skips disabled and non-focusable elements", () => {
+	it("skips disabled, hidden and non-focusable elements", () => {
 		const { container, first, middle, last } = createContainer();
 		(last as HTMLInputElement).disabled = true;
-		container.appendChild(document.createElement("span"));
+		const hidden = document.createElement("button");
+		hidden.hidden = true;
+		container.append(hidden, document.createElement("span"));
 
 		expect(getFocusableWithin(container)).toEqual([first, middle]);
 	});
@@ -58,6 +60,18 @@ describe("trapFocusTab", () => {
 		const event = tabEvent();
 		expect(trapFocusTab(event, container)).toBe(true);
 		expect(event.defaultPrevented).toBe(true);
+		expect(document.activeElement).toBe(first);
+	});
+
+	it("wraps at the last visible element, ignoring hidden ones", () => {
+		const { container, first, last } = createContainer();
+		const hidden = document.createElement("button");
+		hidden.hidden = true;
+		container.appendChild(hidden);
+		last.focus();
+
+		const event = tabEvent();
+		expect(trapFocusTab(event, container)).toBe(true);
 		expect(document.activeElement).toBe(first);
 	});
 

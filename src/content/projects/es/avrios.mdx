@@ -1,0 +1,37 @@
+---
+logoLight: /logos/projects/avrios-light.svg
+logoDark: /logos/projects/avrios-dark.svg
+companyType: saas
+companyName: "Avrios"
+workingYears: "2022 — 2023"
+headline: "Motor de telemetría y visualización de alta frecuencia"
+highlightedTasks:
+  - "Motor de visualización de alto throughput que transmite y dibuja **50.000+** nodos en tiempo real."
+  - "Optimicé algoritmos topológicos de **D3** combinados con buffers Canvas 2D fuera de pantalla."
+  - "Cero caídas de frames durante ráfagas intensas de **WebSocket** con descarga a Web Workers."
+stack:
+  - React
+  - D3.js
+  - Canvas 2D
+  - Zustand
+  - Zod
+  - Vite
+order: 6
+---
+
+## Sobre la empresa
+
+Avrios (Histogram) es un producto **SaaS** de analítica para equipos de telemetría industrial que necesitan observar flujos de sensores de alta frecuencia sin perder detalle ni caídas de frames.
+
+## El proyecto
+
+Construí el motor de visualización que forma el núcleo del producto: ingesta en streaming, algoritmos de decimación y rutas de renderizado amigables con la GPU que mantienen la UI responsiva bajo cargas extremas.
+
+### Puntos clave
+
+- Construí un motor de visualización de alto throughput que transmite y dibuja **50.000+** nodos en tiempo real.
+- Optimicé algoritmos matemáticos y topológicos de `D3.js` combinados con buffers Canvas 2D fuera de pantalla.
+- Logré cero caídas de frames durante ráfagas intensas de `WebSocket` con descarga de trabajo a Web Workers.
+- Diseñé tablas de datos virtualizadas que siguen siendo interactivas con millones de filas.
+- Añadí contratos de ingesta tipados con `Zod` para validar los payloads de sensores en el borde.
+- Reduje la latencia media de renderizado un **45%** con batching y planificación con requestAnimationFrame.

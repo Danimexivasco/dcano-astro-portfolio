@@ -1,0 +1,40 @@
+import type { Lang, ui } from "@features/i18n";
+
+export const COMPANY_TYPES = [
+	"gov",
+	"b2b",
+	"b2c",
+	"saas",
+	"bank",
+	"side-project",
+] as const;
+
+export type CompanyType = (typeof COMPANY_TYPES)[number];
+
+export type FilterTagId = "all" | CompanyType;
+
+export type TranslationKey = keyof (typeof ui)[Lang];
+
+export type FilterTag = {
+	id: FilterTagId;
+	labelKey: TranslationKey;
+};
+
+export const FILTER_TAGS: FilterTag[] = [
+	{ id: "all", labelKey: "projects.filter.all" },
+	{ id: "gov", labelKey: "projects.filter.gov" },
+	{ id: "b2b", labelKey: "projects.filter.b2b" },
+	{ id: "b2c", labelKey: "projects.filter.b2c" },
+	{ id: "saas", labelKey: "projects.filter.saas" },
+	{ id: "bank", labelKey: "projects.filter.bank" },
+	{ id: "side-project", labelKey: "projects.filter.sideProject" },
+];
+
+export const COMPANY_TYPE_LABEL_KEYS: Record<CompanyType, TranslationKey> = {
+	gov: "projects.filter.gov",
+	b2b: "projects.filter.b2b",
+	b2c: "projects.filter.b2c",
+	saas: "projects.filter.saas",
+	bank: "projects.filter.bank",
+	"side-project": "projects.filter.sideProject",
+};

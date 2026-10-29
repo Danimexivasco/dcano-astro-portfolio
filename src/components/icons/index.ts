@@ -12,4 +12,5 @@ export { default as LinkedIn } from "./LinkedIn.astro";
 export { default as Logo } from "./Logo.astro";
 export { default as Mail } from "./Mail.astro";
 export { default as Moon } from "./Moon.astro";
+export { default as Search } from "./Search.astro";
 export { default as Sun } from "./Sun.astro";

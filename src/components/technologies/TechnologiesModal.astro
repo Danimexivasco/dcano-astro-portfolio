@@ -1,6 +1,7 @@
 ---
 import { Close } from "@components/icons";
 import { Badge } from "@components/ui/badge";
+import { SearchInput } from "@components/ui/search-input";
 import { type Lang, useTranslations } from "@features/i18n";
 import { ALL_TECHNOLOGIES, techIconSrc } from "./utils";
 
@@ -50,13 +51,10 @@ const titleId = "technologies-modal-title";
 				<Close class="size-5" />
 			</button>
 		</div>
-		<input
-			type="text"
-			data-modal-filter
-			autocomplete="off"
+		<SearchInput
+			data-modal-filter=""
 			placeholder={t("technologies.modalFilterPlaceholder")}
-			aria-label={t("technologies.modalFilterPlaceholder")}
-			class="w-full rounded-full squircle border border-border bg-bg px-4 py-2 text-sm text-text placeholder:text-text-muted focus:border-primary"
+			ariaLabel={t("technologies.modalFilterPlaceholder")}
 		/>
 		<ul class="flex flex-wrap gap-4 md:justify-center overflow-y-auto overscroll-contain">
 			{
