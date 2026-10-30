@@ -7,11 +7,11 @@ export type ProjectListItem = {
 	companyName: string;
 	workingYears: string;
 	headline: string;
-	highlightedTasks: string[];
 	stack: string[];
 	logoLight: string;
 	logoDark: string;
 	websiteUrl?: string;
+	repoUrl?: string;
 };
 
 export type ProjectsFilterHandlers = {

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import ProjectDetailPage from "@pages/_pages/ProjectDetailPage.astro";
+
+export async function getStaticPaths() {
+	const entries = await getCollection("projects", (entry) =>
+		entry.id.startsWith("es/"),
+	);
+	return entries.map((entry) => ({
+		params: { slug: entry.id.slice("es/".length) },
+		props: { project: entry },
+	}));
+}
+
+export type Props = {
+	project: CollectionEntry<"projects">;
+};
+
+const { project } = Astro.props;
+---
+
+<ProjectDetailPage project={project} />

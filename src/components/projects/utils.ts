@@ -1,3 +1,5 @@
+import type { Lang } from "@features/i18n";
+import { routes } from "@features/navigation";
 import type { ProjectsFilterHandlers } from "./types";
 
 export function normalizeText(text: string): string {
@@ -36,8 +38,9 @@ export function formatShowingCount(
 	return (count === 1 ? one : other).replace("{n}", String(count));
 }
 
-export function getProjectHref(_slug: string): string {
-	return "#";
+export function getProjectHref(slug: string, lang: Lang): string {
+	const prefix = lang === "es" ? "/es" : "";
+	return `${prefix}/${routes[lang].projects}/${slug}`;
 }
 
 function escapeHtml(text: string): string {

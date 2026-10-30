@@ -79,8 +79,9 @@ describe("formatShowingCount", () => {
 });
 
 describe("getProjectHref", () => {
-	it("returns a placeholder link until detail pages exist", () => {
-		expect(getProjectHref("vimcar")).toBe("#");
+	it("builds the locale-aware detail route", () => {
+		expect(getProjectHref("vimcar", "en")).toBe("/projects/vimcar");
+		expect(getProjectHref("vimcar", "es")).toBe("/es/proyectos/vimcar");
 	});
 });
 

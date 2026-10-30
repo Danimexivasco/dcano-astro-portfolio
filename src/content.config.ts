@@ -11,9 +11,9 @@ const projects = defineCollection({
 		companyName: z.string(),
 		workingYears: z.string(),
 		headline: z.string(),
-		highlightedTasks: z.array(z.string()).min(1).max(3),
 		stack: z.array(z.string()).min(3),
 		websiteUrl: z.string().url().optional(),
+		repoUrl: z.string().url().optional(),
 		order: z.number().optional(),
 	}),
 });

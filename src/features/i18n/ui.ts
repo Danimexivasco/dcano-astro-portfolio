@@ -45,6 +45,8 @@ export const ui = {
 		"projects.filter.saas": "SaaS",
 		"projects.filter.bank": "Bank",
 		"projects.filter.sideProject": "Side Projects",
+		"projects.filter.startup": "Startup",
+		"projects.filter.ngo": "NGO",
 		"projects.filterPlaceholder": "Filter by tech or client (e.g. React)",
 		"projects.detailsLink": "Project Details",
 		"projects.stackLabel": "Main stack",
@@ -110,6 +112,8 @@ export const ui = {
 		"projects.filter.saas": "SaaS",
 		"projects.filter.bank": "Banca",
 		"projects.filter.sideProject": "Proyectos personales",
+		"projects.filter.startup": "Startup",
+		"projects.filter.ngo": "ONG",
 		"projects.filterPlaceholder":
 			"Filtrar por tecnología o cliente (p. ej. React)",
 		"projects.detailsLink": "Detalles del proyecto",

@@ -2,35 +2,25 @@
 logoLight: /logos/projects/reybrujo.svg
 logoDark: /logos/projects/reybrujo.svg
 companyType: side-project
-companyName: "Rey brujo de Angmar"
-workingYears: "2024"
-headline: "3D / WebGL Interactive Experience"
-highlightedTasks:
-  - "Interactive brand platform combining **Astro** islands with fluid 60 FPS **GSAP** animations."
-  - "Implemented custom **Three.js** GLSL shaders with zero layout shift and sub-100ms TTFB."
-  - "Engineered adaptive level-of-detail rendering for seamless mobile GPU performance."
+companyName: "The Witch King of Angmar"
+workingYears: "2025"
+headline: "HTML/CSS Scroll-Linked Tribute SPA"
 stack:
   - Astro
-  - GSAP
-  - Three.js
-  - Tailwind CSS
-  - Zod
+  - HTML 5
+  - CSS 3
+  - Git
+websiteUrl: https://the-witch-king-of-angmar.vercel.app/
+repoUrl: https://github.com/Danimexivasco/the-witch-king-of-angmar
 order: 5
 ---
 
-## About the company
-
-Rey Brujo de Andújar is a creative brand project exploring storytelling through interactive 3D web experiences, blending motion design with modern rendering techniques.
-
 ## The project
 
-A self-initiated **creative tech** experiment: an interactive brand platform combining static-first delivery with a fluid 3D scene, custom shaders and cinematic scroll animations.
+This small weekend project is a fully responsive **SPA tribute** to the Witch King of Angmar, **crafted entirely with HTML and CSS**, without relying on JavaScript frameworks or libraries. It showcases a dark, cinematic aesthetic inspired by The Lord of the Rings, highlighting the character's weapons, lore, and legacy.
 
-### Key points
+A key feature of the project is the integration of CSS Scroll-Linked Animations using the **experimental animation-timeline** property, enabling smooth, timeline-driven animations tied to scroll position — such as rotating cursed wheels, masked wire overlays, and depth-perspective transitions. The layout uses modern CSS Grid and flexbox, along with visual polish using filters, masking, and layering.
 
-- Combined **Astro** islands architecture with fluid 60 FPS `GSAP` scroll animations.
-- Implemented custom `Three.js` GLSL shaders with zero layout shift and sub-100ms TTFB.
-- Engineered adaptive level-of-detail rendering for seamless mobile GPU performance.
-- Kept the 3D island lazy-hydrated so the marketing content stays static and instant.
-- Published the shader utilities as a small open-source toolkit.
-- Documented the whole build as a case study on performance budgets for WebGL sites.
+This project demonstrates a **deep dive into cutting-edge CSS capabilities**, focusing on performance, semantic structure, and immersive interaction — all without a single line of JavaScript (the only JS used is to handle and store the preferred theme).
+
+⚠️ WARNING: *The project relies on experimental CSS [animation-timeline](https://caniuse.com/?search=animation-timeline) feature, which is not supported in all browsers. I also noticed that the behaviour in mobile devices is not the same as in desktop because of the hide/show functionality of the address bar, so for the best experience, please use a desktop device*
