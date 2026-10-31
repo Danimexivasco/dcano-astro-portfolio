@@ -4,6 +4,7 @@ import { getMarqueeItemClasses, getMarqueeItemLabelClasses } from "./utils";
 
 const {
 	src,
+	srcDark,
 	alt,
 	label,
 	href,
@@ -14,8 +15,14 @@ const {
 
 const classes = getMarqueeItemClasses(className);
 const labelClasses = getMarqueeItemLabelClasses();
+// Muted by default (grayscale + faded), real colors on card hover.
+// Shared bounding box: fixed height for wordmarks, width cap so wide or
+// square logos cannot visually dominate the row.
+const logoClasses =
+	"h-12 w-auto max-w-36 object-contain opacity-60 grayscale transition duration-300 ease-standard group-hover:opacity-100 group-hover:grayscale-0 md:h-16 md:w-44";
 
 const Element = as;
+const logoAlt = alt ?? label ?? "";
 ---
 
 <Element
@@ -25,9 +32,22 @@ const Element = as;
 >
 	{
 		src ? (
-			<img src={src} alt={alt ?? label ?? ""} class="h-12 w-auto md:h-16" />
+			<img
+				src={src}
+				alt={logoAlt}
+				class:list={[logoClasses, srcDark && "dark:hidden"]}
+			/>
 		) : (
-			<span class={labelClasses}>{label}</span>
+			!srcDark && <span class={labelClasses}>{label}</span>
+		)
+	}
+	{
+		srcDark && (
+			<img
+				src={srcDark}
+				alt={logoAlt}
+				class:list={[logoClasses, "hidden dark:block"]}
+			/>
 		)
 	}
 </Element>

@@ -4,6 +4,7 @@ export type MarqueeDirection = "left" | "right";
 
 export type MarqueeItemData = {
 	src?: string;
+	srcDark?: string;
 	alt?: string;
 	label?: string;
 	href?: string;
@@ -22,6 +23,7 @@ export type MarqueeProps = {
 
 export type MarqueeItemProps = {
 	src?: string;
+	srcDark?: string;
 	alt?: string;
 	label?: string;
 	as?: "div" | "a";

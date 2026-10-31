@@ -116,7 +116,7 @@ test.describe("Marquee Section", () => {
 		await expect(sets).toHaveCount(2);
 		await expect(sets.nth(1)).toHaveAttribute("aria-hidden", "true");
 
-		const items = sets.nth(0).locator("span");
+		const items = sets.nth(0).locator("img");
 		expect(await items.count()).toBeGreaterThan(0);
 	});
 
