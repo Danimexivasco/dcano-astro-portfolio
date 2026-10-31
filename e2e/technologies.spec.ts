@@ -55,7 +55,10 @@ test.describe("technologies section", () => {
 		await unlock.click();
 		await expect(modal).toBeVisible();
 		await expect(modal).toHaveAttribute("aria-modal", "true");
-		await expect(modal.locator("li")).toHaveCount(45);
+		await expect(modal.locator("li")).toHaveCount(49);
+		await expect(modal.locator("section[data-tech-section]")).toHaveCount(9);
+		await expect(modal.getByRole("heading", { name: "Core" })).toBeVisible();
+		await expect(modal.getByRole("heading", { name: "Other" })).toBeVisible();
 		await expect(
 			modal.locator("li", { hasText: "TanStack Query" }),
 		).toBeVisible();
@@ -112,23 +115,29 @@ test.describe("technologies section", () => {
 		const filter = modal.locator("[data-modal-filter]");
 
 		await unlock.click();
-		await expect(modal.locator("li")).toHaveCount(45);
+		await expect(modal.locator("li")).toHaveCount(49);
 
 		await filter.fill("zod");
 		await expect(modal.locator("li:visible")).toHaveCount(1);
+		await expect(
+			modal.locator("section[data-tech-section]:visible"),
+		).toHaveCount(1);
 		await expect(modal.locator("li", { hasText: "Zod" })).toBeVisible();
 
 		await filter.fill("");
-		await expect(modal.locator("li:visible")).toHaveCount(45);
+		await expect(modal.locator("li:visible")).toHaveCount(49);
 
 		await filter.fill("no-match-xyz");
 		await expect(modal.locator("li:visible")).toHaveCount(0);
+		await expect(
+			modal.locator("section[data-tech-section]:visible"),
+		).toHaveCount(0);
 
 		await modal.getByRole("button", { name: "Close" }).click();
 		await expect(modal).toBeHidden();
 
 		await unlock.click();
 		await expect(filter).toHaveValue("");
-		await expect(modal.locator("li:visible")).toHaveCount(45);
+		await expect(modal.locator("li:visible")).toHaveCount(49);
 	});
 });

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { isScrollLocked, unlockScroll } from "../../utils/scrollLock";
 import {
-	ALL_TECHNOLOGIES,
 	createTechnologiesModalHandlers,
 	TECHNOLOGIES_ROWS,
+	TECHNOLOGY_SECTIONS,
 	techIconSrc,
 	technologyMatches,
 } from "./utils";
@@ -17,12 +17,21 @@ describe("technology data", () => {
 	});
 
 	it("includes every row item in the full catalog", () => {
-		const names = new Set(ALL_TECHNOLOGIES.map((tech) => tech.name));
+		const names = new Set(
+			TECHNOLOGY_SECTIONS.flatMap((section) =>
+				section.items.map((tech) => tech.name),
+			),
+		);
 		for (const row of TECHNOLOGIES_ROWS) {
 			for (const item of row.items) {
 				expect(names.has(item.name)).toBe(true);
 			}
 		}
+	});
+
+	it("lists every catalog technology exactly once across sections", () => {
+		const all = TECHNOLOGY_SECTIONS.flatMap((section) => section.items);
+		expect(new Set(all.map((tech) => tech.name)).size).toBe(all.length);
 	});
 
 	it("builds theme-aware icon paths under /icons/mono", () => {
@@ -59,6 +68,8 @@ describe("createTechnologiesModalHandlers", () => {
 	let filterInput: HTMLInputElement;
 	let zodItem: HTMLLIElement;
 	let reactItem: HTMLLIElement;
+	let sectionOne: HTMLDivElement;
+	let sectionTwo: HTMLDivElement;
 
 	beforeEach(() => {
 		trigger = document.createElement("button");
@@ -85,8 +96,14 @@ describe("createTechnologiesModalHandlers", () => {
 		zodItem.setAttribute("data-tech-name", "zod");
 		reactItem = document.createElement("li");
 		reactItem.setAttribute("data-tech-name", "react");
-		panel.appendChild(zodItem);
-		panel.appendChild(reactItem);
+		sectionOne = document.createElement("div");
+		sectionOne.setAttribute("data-tech-section", "");
+		sectionTwo = document.createElement("div");
+		sectionTwo.setAttribute("data-tech-section", "");
+		sectionOne.appendChild(zodItem);
+		sectionTwo.appendChild(reactItem);
+		panel.appendChild(sectionOne);
+		panel.appendChild(sectionTwo);
 
 		modal.appendChild(panel);
 
@@ -246,6 +263,23 @@ describe("createTechnologiesModalHandlers", () => {
 		handleFilterInput();
 		expect(zodItem.classList.contains("hidden")).toBe(false);
 		expect(reactItem.classList.contains("hidden")).toBe(false);
+	});
+
+	it("hides a section when the filter hides all of its items", () => {
+		const { handleFilterInput } = createTechnologiesModalHandlers(
+			"tech-modal",
+			"unlock-trigger",
+		);
+
+		filterInput.value = "zod";
+		handleFilterInput();
+		expect(sectionOne.classList.contains("hidden")).toBe(false);
+		expect(sectionTwo.classList.contains("hidden")).toBe(true);
+
+		filterInput.value = "";
+		handleFilterInput();
+		expect(sectionOne.classList.contains("hidden")).toBe(false);
+		expect(sectionTwo.classList.contains("hidden")).toBe(false);
 	});
 
 	it("resets the filter text and unhides items when the modal closes", () => {
