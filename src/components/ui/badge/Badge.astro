@@ -5,11 +5,12 @@ import { getBadgeClasses } from "./utils";
 const {
 	variant = "primary",
 	size = "md",
+	casing = "uppercase",
 	class: className = "",
 	...rest
 } = Astro.props as BadgeProps;
 
-const classes = getBadgeClasses(variant, size, className);
+const classes = getBadgeClasses(variant, size, className, casing);
 ---
 
 <span class:list={[classes]} {...rest}>

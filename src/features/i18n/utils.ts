@@ -36,31 +36,30 @@ export function getRouteFromUrl(url: URL): string | undefined {
 		return "/"; // language home route, e.g. /es
 	}
 
-	const routeSegment = parts.length === 1 ? parts[0] : parts[1];
+	// Default locale URLs have no lang prefix, so the route is parts[0]
+	const offset = parts[0] === currentLang ? 1 : 0;
+	const routeSegment = parts[offset];
+	const rest = parts.slice(offset + 1);
 
 	if (!routeSegment) {
 		return "/";
 	}
 
+	let routeKey: string | undefined;
 	if (DEFAULT_LOCALE === currentLang) {
-		const route = routes[DEFAULT_LOCALE] as RouteMap;
-		return route[routeSegment] !== undefined ? route[routeSegment] : "/";
+		routeKey = (routes[DEFAULT_LOCALE] as RouteMap)[routeSegment];
+	} else {
+		routeKey = Object.keys(routes[currentLang] as RouteMap).find(
+			(key) => (routes[currentLang] as RouteMap)[key] === routeSegment,
+		);
 	}
 
-	const getKeyByValue = (obj: RouteMap, value: string): string | undefined => {
-		return Object.keys(obj).find((key) => obj[key] === value);
-	};
-
-	const reversedKey = getKeyByValue(
-		routes[currentLang] as RouteMap,
-		routeSegment,
-	);
-
-	if (reversedKey !== undefined) {
-		return reversedKey;
+	if (routeKey === undefined) {
+		return "/";
 	}
 
-	return "/";
+	// Keep dynamic segments, e.g. /projects/lawyou -> "projects/lawyou"
+	return rest.length > 0 ? `${routeKey}/${rest.join("/")}` : routeKey;
 }
 
 export function useTranslatedPath({ lang }: LangOptions): TranslatePathFn {
@@ -73,13 +72,22 @@ export function useTranslatedPath({ lang }: LangOptions): TranslatePathFn {
 			path = "/";
 		}
 
-		const pathName = path.replaceAll("/", "");
+		// Nav passes bare route keys ("about"); make them absolute so links
+		// resolve correctly from nested pages like /projects/[slug]
+		if (!path.startsWith("/")) {
+			path = `/${path}`;
+		}
+
+		// Only the first segment is a translatable route; the rest are dynamic
+		// segments (e.g. project slugs) that stay the same in every locale
+		const [firstSegment, ...rest] = path.split("/").filter(Boolean);
 		const hasTranslation =
 			DEFAULT_LOCALE !== targetLang &&
 			routes[targetLang] !== undefined &&
-			(routes[targetLang] as RouteMap)[pathName] !== undefined;
+			firstSegment !== undefined &&
+			(routes[targetLang] as RouteMap)[firstSegment] !== undefined;
 		const translatedPath = hasTranslation
-			? `/${(routes[targetLang] as RouteMap)[pathName]}`
+			? `/${(routes[targetLang] as RouteMap)[firstSegment]}${rest.length > 0 ? `/${rest.join("/")}` : ""}`
 			: path;
 
 		return !SHOW_DEFAULT_LANGUAGE && targetLang === DEFAULT_LOCALE

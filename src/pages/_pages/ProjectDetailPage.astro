@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+export type Props = {
+	project: CollectionEntry<"projects">;
+};
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.data.companyName} description={project.data.headline}>
+	<main class="mx-auto w-full max-w-5xl px-6 py-16">
+		<h1 class="text-4xl font-bold text-text">{project.data.companyName}</h1>
+	</main>
+</BaseLayout>

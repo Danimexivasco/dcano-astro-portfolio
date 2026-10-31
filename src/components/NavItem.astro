@@ -10,7 +10,8 @@ const translatePath = useTranslatedPath({ lang });
 const currentRoute = getRouteFromUrl(Astro.url);
 
 const { route, label } = Astro.props;
-const isActive = currentRoute === route;
+const isActive =
+	currentRoute === route || currentRoute?.startsWith(`${route}/`);
 ---
 <li>
   <a

@@ -68,11 +68,9 @@ async function measureRowSpeed(page: Page, sampleMs: number): Promise<number> {
 }
 
 test.describe("Marquee Section", () => {
-	test.beforeEach(async ({ page }) => {
-		await page.goto("/");
-	});
-
 	test("renders the heading right-aligned with divider", async ({ page }) => {
+		await page.goto("/");
+
 		const heading = page.getByRole("heading", {
 			name: "I create attractive websites and smart applications",
 		});
@@ -88,6 +86,8 @@ test.describe("Marquee Section", () => {
 	test("renders three marquee rows with expected directions", async ({
 		page,
 	}) => {
+		await page.goto("/");
+
 		const rows = page.locator("[data-marquee-row]");
 		await expect(rows).toHaveCount(3);
 
@@ -97,6 +97,8 @@ test.describe("Marquee Section", () => {
 	});
 
 	test("third row is faster than the second", async ({ page }) => {
+		await page.goto("/");
+
 		const rows = page.locator("[data-marquee-row]");
 		const secondSpeed = Number(await rows.nth(1).getAttribute("data-speed"));
 		const thirdSpeed = Number(await rows.nth(2).getAttribute("data-speed"));
@@ -107,6 +109,8 @@ test.describe("Marquee Section", () => {
 	test("each row renders items twice for the seamless loop", async ({
 		page,
 	}) => {
+		await page.goto("/");
+
 		const firstRow = page.locator("[data-marquee-row]").first();
 		const sets = firstRow.locator("[data-marquee-set]");
 		await expect(sets).toHaveCount(2);
@@ -117,11 +121,16 @@ test.describe("Marquee Section", () => {
 	});
 
 	test("marquee has no background and fades at the edges", async ({ page }) => {
+		await page.goto("/");
+
 		const marquee = page.locator("[data-marquee]");
 		await expect(marquee).toHaveClass(/edge-fade/);
 		await expect(marquee).toHaveClass(/overflow-hidden/);
 	});
 
+	// Do not add a goto("/") before this one: navigating to "/" and away again
+	// immediately wedges Playwright's WebKit — the next page's load event never
+	// fires and page.goto times out. A cold navigation straight to /es works.
 	test("renders the Spanish heading on the es page", async ({ page }) => {
 		await page.goto("/es");
 		await expect(
@@ -137,6 +146,8 @@ test.describe("Marquee Section", () => {
 		test("boosts row speed when scrolled without wheel events (scrollbar drag)", async ({
 			page,
 		}) => {
+			await page.goto("/");
+
 			const baseline = await measureRowSpeed(page, SAMPLE_MS);
 			expect(baseline).toBeGreaterThan(0);
 
@@ -150,6 +161,7 @@ test.describe("Marquee Section", () => {
 		});
 
 		test("boosts row speed in reverse when scrolled up", async ({ page }) => {
+			await page.goto("/");
 			await dragScroll(page, 400);
 			await page.waitForTimeout(SETTLE_WAIT_MS);
 
@@ -172,6 +184,8 @@ test.describe("Marquee Section", () => {
 		test("keeps moving when scrolled up on a freshly loaded page", async ({
 			page,
 		}) => {
+			await page.goto("/");
+
 			const restingMotion = await sampleRowMotion(page, SAMPLE_MS);
 			expect(restingMotion).toBeLessThan(0);
 

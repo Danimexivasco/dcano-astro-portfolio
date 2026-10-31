@@ -5,7 +5,7 @@ const FOCUSABLE_SELECTOR =
 export function getFocusableWithin(container: HTMLElement): HTMLElement[] {
 	return Array.from(
 		container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-	);
+	).filter((el) => el.checkVisibility() && !el.closest("[hidden]"));
 }
 
 /**

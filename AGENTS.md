@@ -82,9 +82,13 @@ pnpm format:write     # Biome format with auto-fix
 - PR titles must be conventional (enforced by `action-semantic-pull-request`)
 - Releases only trigger when `github.repository_owner == github.actor`
 
+## Bug fixes
+
+When you find a bug, always check the existing tests for that code first. If no test covers the topic, create one that reproduces the bug (fails before the fix, passes after it).
+
 ## Task completion checklist
 
 When all requested tasks/todos are done, before ending the reply:
 
 1. **Memory** — consider whether the work is important enough to persist in Engram (bug fix, decision, architecture, discovery, convention, config change). If yes, save it with `mem_save` using the What/Why/Where/Learned format. Skip trivial or obvious changes.
-2. **Commit message** — run the `/git-commit-message` command and show the user the suggested conventional commit message. Skip this step if `git status --porcelain` is empty (no changes to commit).
+2. **Commit message** — run the `/git-commit-message` command and show the user the suggested conventional commit message. Write the message with no leading whitespace on its lines so it can be copied as is. Skip this step if `git status --porcelain` is empty (no changes to commit).

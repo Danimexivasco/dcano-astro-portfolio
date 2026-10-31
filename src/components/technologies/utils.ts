@@ -148,7 +148,10 @@ export function createTechnologiesModalHandlers(
 	}
 
 	function resetFilter() {
-		if (filterInput) filterInput.value = "";
+		if (filterInput) {
+			filterInput.value = "";
+			filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+		}
 		applyFilter("");
 	}
 

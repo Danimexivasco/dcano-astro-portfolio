@@ -64,6 +64,16 @@ describe("getRouteFromUrl", () => {
 		expect(getRouteFromUrl(url)).toBe("/");
 	});
 
+	it("keeps dynamic segments on default language detail pages", () => {
+		const url = new URL("https://dcano.dev/projects/lawyou");
+		expect(getRouteFromUrl(url)).toBe("projects/lawyou");
+	});
+
+	it("keeps dynamic segments on localized detail pages", () => {
+		const url = new URL("https://dcano.dev/es/proyectos/lawyou");
+		expect(getRouteFromUrl(url)).toBe("projects/lawyou");
+	});
+
 	it("keeps default language behavior when SHOW_DEFAULT_LANGUAGE is false", () => {
 		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
 		const result = translate("/home");
@@ -83,6 +93,28 @@ describe("getRouteFromUrl", () => {
 
 		expect(translate("/about", "es")).toBe("/es/sobre-mi");
 		expect(translate("/about")).toBe("/about");
+	});
+
+	it("normalizes slash-less route keys to absolute paths", () => {
+		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
+
+		expect(translate("about")).toBe("/about");
+		expect(translate("projects/lawyou")).toBe("/projects/lawyou");
+		expect(translate("about", "es")).toBe("/es/sobre-mi");
+	});
+
+	it("translates the route segment but keeps the slug", () => {
+		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
+
+		expect(translate("/projects/lawyou", "es")).toBe("/es/proyectos/lawyou");
+	});
+
+	it("round-trips a localized detail page back to the default locale", () => {
+		const translate = useTranslatedPath({ lang: "es" });
+
+		expect(translate("/projects/lawyou", DEFAULT_LOCALE)).toBe(
+			"/projects/lawyou",
+		);
 	});
 });
 

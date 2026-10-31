@@ -1,0 +1,21 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+import { COMPANY_TYPES } from "./components/projects/constants";
+
+const projects = defineCollection({
+	loader: glob({ pattern: "**/*.mdx", base: "./src/content/projects" }),
+	schema: z.object({
+		logoLight: z.string(),
+		logoDark: z.string(),
+		companyType: z.enum(COMPANY_TYPES),
+		companyName: z.string(),
+		workingYears: z.string(),
+		headline: z.string(),
+		stack: z.array(z.string()).min(3),
+		websiteUrl: z.string().url().optional(),
+		repoUrl: z.string().url().optional(),
+		order: z.number().optional(),
+	}),
+});
+
+export const collections = { projects };

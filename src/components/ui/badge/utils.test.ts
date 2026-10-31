@@ -50,6 +50,20 @@ describe("badge utils", () => {
 			});
 		});
 
+		describe("casing", () => {
+			it("applies uppercase casing by default", () => {
+				const classes = getBadgeClasses();
+				expect(classes).toContain("uppercase");
+				expect(classes).toContain("tracking-widest");
+			});
+
+			it("applies normal casing without uppercase or wide tracking", () => {
+				const classes = getBadgeClasses("primary", "md", "", "normal");
+				expect(classes).not.toContain("uppercase");
+				expect(classes).not.toContain("tracking-widest");
+			});
+		});
+
 		it("appends custom class", () => {
 			const classes = getBadgeClasses("primary", "sm", "w-full");
 			expect(classes).toContain("w-full");
