@@ -7,8 +7,8 @@ export type TechnologyItem = {
 	icon: string;
 };
 
-export type TechnologiesRowData = {
-	/** i18n key for the row label (see src/features/i18n/ui.ts). */
+export type TechnologyGroup = {
+	/** i18n key for the group label (see src/features/i18n/ui.ts). */
 	labelKey: keyof (typeof ui)["en"];
 	items: TechnologyItem[];
 };

@@ -1,9 +1,9 @@
 import { createModalHandlers } from "src/utils/modal";
-import type { TechnologiesRowData, TechnologyItem } from "./types";
+import type { TechnologyGroup } from "./types";
 
 export type TechIconVariant = "light" | "dark";
 
-export const TECHNOLOGIES_ROWS: TechnologiesRowData[] = [
+export const TECHNOLOGIES_ROWS: TechnologyGroup[] = [
 	{
 		labelKey: "technologies.label.mainly",
 		items: [
@@ -50,53 +50,102 @@ export const TECHNOLOGIES_ROWS: TechnologiesRowData[] = [
 	},
 ];
 
-/** Every technology shown in the "Unlock all" modal, in display order. */
-export const ALL_TECHNOLOGIES: TechnologyItem[] = [
-	{ name: "Typescript", icon: "ts" },
-	{ name: "React", icon: "react" },
-	{ name: "Claude code", icon: "claude" },
-	{ name: "Opencode", icon: "opencode" },
-	{ name: "Next.js", icon: "next" },
-	{ name: "Astro", icon: "astro" },
-	{ name: "Tailwind CSS", icon: "tailwind" },
-	{ name: "Javascript", icon: "js" },
-	{ name: "HTML 5", icon: "html5" },
-	{ name: "CSS 3", icon: "css3" },
-	{ name: "Sass", icon: "sass" },
-	{ name: "Git", icon: "git" },
-	{ name: "Vite", icon: "vite" },
-	{ name: "Zod", icon: "zod" },
-	{ name: "TanStack Query", icon: "react_query" },
-	{ name: "Zustand", icon: "zustand" },
-	{ name: "API", icon: "api" },
-	{ name: "Nx", icon: "nx" },
-	{ name: "Shadcn UI", icon: "shadcn" },
-	{ name: "Material UI", icon: "materialui" },
-	{ name: "React Testing Library", icon: "react_testing_library" },
-	{ name: "Cypress", icon: "cypress" },
-	{ name: "Playwright", icon: "playwright" },
-	{ name: "Vitest", icon: "vitest" },
-	{ name: "Nodejs", icon: "nodejs" },
-	{ name: "Express", icon: "express" },
-	{ name: "Firebase", icon: "firebase" },
-	{ name: "MongoDB", icon: "mongodb" },
-	{ name: "Supabase", icon: "supabase" },
-	{ name: "GSAP", icon: "gsap" },
-	{ name: "Lenis", icon: "lenis" },
-	{ name: "GraphQL", icon: "graphql" },
-	{ name: "React Native", icon: "react" },
-	{ name: "ESLint", icon: "eslint" },
-	{ name: "Contentful", icon: "contentful" },
-	{ name: "Gatsby", icon: "gatsby" },
-	{ name: "Gulp", icon: "gulp" },
-	{ name: "Handlebars", icon: "handlebars" },
-	{ name: "jQuery", icon: "jquery" },
-	{ name: "Bootstrap", icon: "bootstrap" },
-	{ name: "Redux", icon: "redux" },
-	{ name: "Strapi", icon: "strapi" },
-	{ name: "Zapier", icon: "zapier" },
-	{ name: "Webflow", icon: "webflow" },
-	{ name: "Azure DevOps", icon: "azure" },
+/** Every technology shown in the "See all" modal, grouped by section, in display order. */
+export const TECHNOLOGY_SECTIONS: TechnologyGroup[] = [
+	{
+		labelKey: "technologies.section.core",
+		items: [
+			{ name: "Typescript", icon: "ts" },
+			{ name: "React", icon: "react" },
+			{ name: "Git", icon: "git" },
+			{ name: "HTML 5", icon: "html5" },
+			{ name: "CSS 3", icon: "css3" },
+		],
+	},
+	{
+		labelKey: "technologies.section.frontend",
+		items: [
+			{ name: "Next.js", icon: "next" },
+			{ name: "Astro", icon: "astro" },
+			{ name: "Tailwind CSS", icon: "tailwind" },
+			{ name: "Javascript", icon: "js" },
+			{ name: "Sass", icon: "sass" },
+			{ name: "Shadcn UI", icon: "shadcn" },
+			{ name: "Material UI", icon: "materialui" },
+			{ name: "GSAP", icon: "gsap" },
+			{ name: "Lenis", icon: "lenis" },
+			{ name: "React Native", icon: "react" },
+			{ name: "Gatsby", icon: "gatsby" },
+			{ name: "Bootstrap", icon: "bootstrap" },
+		],
+	},
+	{
+		labelKey: "technologies.section.ai",
+		items: [
+			{ name: "Claude code", icon: "claude" },
+			{ name: "Pi coding agent", icon: "pi" },
+			{ name: "Opencode", icon: "opencode" },
+		],
+	},
+	{
+		labelKey: "technologies.section.stateData",
+		items: [
+			{ name: "Zod", icon: "zod" },
+			{ name: "TanStack Query", icon: "react_query" },
+			{ name: "Zustand", icon: "zustand" },
+			{ name: "Redux", icon: "redux" },
+		],
+	},
+	{
+		labelKey: "technologies.section.testing",
+		items: [
+			{ name: "React Testing Library", icon: "react_testing_library" },
+			{ name: "Playwright", icon: "playwright" },
+			{ name: "Vitest", icon: "vitest" },
+			{ name: "Jest", icon: "jest" },
+			{ name: "Cypress", icon: "cypress" },
+		],
+	},
+	{
+		labelKey: "technologies.section.tools",
+		items: [
+			{ name: "Vite", icon: "vite" },
+			{ name: "Nx", icon: "nx" },
+			{ name: "ESLint", icon: "eslint" },
+			{ name: "n8n", icon: "n8n" },
+			{ name: "Gulp", icon: "gulp" },
+		],
+	},
+	{
+		labelKey: "technologies.section.backend",
+		items: [
+			{ name: "API", icon: "api" },
+			{ name: "Nodejs", icon: "nodejs" },
+			{ name: "Express", icon: "express" },
+			{ name: "GraphQL", icon: "graphql" },
+		],
+	},
+	{
+		labelKey: "technologies.section.cms",
+		items: [
+			{ name: "Firebase", icon: "firebase" },
+			{ name: "MongoDB", icon: "mongodb" },
+			{ name: "Supabase", icon: "supabase" },
+			{ name: "SQLite", icon: "sqlite" },
+			{ name: "Contentful", icon: "contentful" },
+			{ name: "Strapi", icon: "strapi" },
+		],
+	},
+	{
+		labelKey: "technologies.section.other",
+		items: [
+			{ name: "Handlebars", icon: "handlebars" },
+			{ name: "jQuery", icon: "jquery" },
+			{ name: "Zapier", icon: "zapier" },
+			{ name: "Webflow", icon: "webflow" },
+			{ name: "Azure DevOps", icon: "azure" },
+		],
+	},
 ];
 
 export function techIconSrc(icon: string, variant: TechIconVariant): string {
@@ -139,11 +188,20 @@ export function createTechnologiesModalHandlers(
 	);
 	const techItems =
 		modalEl?.querySelectorAll<HTMLElement>("[data-tech-name]") ?? [];
+	const techSections =
+		modalEl?.querySelectorAll<HTMLElement>("[data-tech-section]") ?? [];
 
 	function applyFilter(query: string) {
 		for (const item of techItems) {
 			const name = item.getAttribute("data-tech-name") ?? "";
 			item.classList.toggle("hidden", !technologyMatches(name, query));
+		}
+		// Hide sections the filter emptied so headings never dangle alone.
+		for (const section of techSections) {
+			const hasVisibleItems = [
+				...section.querySelectorAll<HTMLElement>("[data-tech-name]"),
+			].some((item) => !item.classList.contains("hidden"));
+			section.classList.toggle("hidden", !hasVisibleItems);
 		}
 	}
 
