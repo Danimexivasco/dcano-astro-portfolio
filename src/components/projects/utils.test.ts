@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	cardMatches,
 	createProjectsFilterHandlers,
+	findTechIcon,
 	formatShowingCount,
 	getProjectHref,
 	getStackPreview,
@@ -141,5 +142,18 @@ describe("createProjectsFilterHandlers", () => {
 		input.dispatchEvent(new Event("input", { bubbles: true }));
 		expect(empty?.hidden).toBe(true);
 		handlers?.destroy();
+	});
+});
+
+describe("findTechIcon", () => {
+	it("matches catalog names case-insensitively", () => {
+		expect(findTechIcon("Next.js")).toBe("next");
+		expect(findTechIcon("Api")).toBe("api");
+		expect(findTechIcon("  React ")).toBe("react");
+	});
+
+	it("returns undefined for unknown technologies", () => {
+		expect(findTechIcon("Jenkins")).toBeUndefined();
+		expect(findTechIcon("")).toBeUndefined();
 	});
 });

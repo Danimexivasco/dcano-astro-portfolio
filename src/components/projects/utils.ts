@@ -1,5 +1,14 @@
 import { type Lang, useTranslatedPath } from "@features/i18n";
+import { TECHNOLOGY_SECTIONS } from "../technologies/utils";
 import type { ProjectsFilterHandlers } from "./types";
+
+/** Finds the tech icon file for a stack name from the content collection (case-insensitive). */
+export function findTechIcon(name: string): string | undefined {
+	const target = name.trim().toLowerCase();
+	return TECHNOLOGY_SECTIONS.flatMap((section) => section.items).find(
+		(tech) => tech.name.toLowerCase() === target,
+	)?.icon;
+}
 
 export function normalizeText(text: string): string {
 	return text

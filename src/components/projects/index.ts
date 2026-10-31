@@ -14,6 +14,7 @@ export type {
 export {
 	cardMatches,
 	createProjectsFilterHandlers,
+	findTechIcon,
 	formatShowingCount,
 	getProjectHref,
 	getStackPreview,

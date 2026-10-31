@@ -13,7 +13,18 @@ const projects = defineCollection({
 		headline: z.string(),
 		stack: z.array(z.string()).min(3),
 		websiteUrl: z.string().url().optional(),
+		agencyUrl: z.string().url().optional(),
 		repoUrl: z.string().url().optional(),
+		media: z
+			.array(
+				z.object({
+					type: z.enum(["image", "video"]),
+					src: z.string(),
+					alt: z.string().optional(),
+					poster: z.string().optional(),
+				}),
+			)
+			.optional(),
 		order: z.number().optional(),
 	}),
 });

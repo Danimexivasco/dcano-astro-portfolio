@@ -82,6 +82,22 @@ test.describe("projects page", () => {
 		).toHaveCount(totalProjects);
 	});
 
+	test("renders a project detail page with core info", async ({ page }) => {
+		await page.goto("/projects/lawyou");
+
+		await expect(
+			page.getByRole("heading", {
+				level: 1,
+				name: "Case Management & Legal Workflow",
+			}),
+		).toBeVisible();
+		await expect(page.getByText("Lawyou")).toBeVisible();
+		await expect(page.getByRole("link", { name: "Website" })).toBeVisible();
+		await expect(
+			page.getByRole("heading", { name: "About the company" }),
+		).toBeVisible();
+	});
+
 	test("is reachable from the header navigation", async ({ page }) => {
 		await page.goto("/");
 

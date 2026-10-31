@@ -1,3 +1,4 @@
+export { default as ArrowLeft } from "./ArrowLeft.astro";
 export { default as ArrowRight } from "./ArrowRight.astro";
 export { default as Check } from "./Check.astro";
 export { default as Close } from "./Close.astro";
