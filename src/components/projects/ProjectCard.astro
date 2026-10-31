@@ -36,10 +36,19 @@ const logoClasses = "h-8 w-auto max-w-[140px] object-contain object-left";
 >
 	<div class="flex items-center justify-between gap-4">
 		<p class="font-mono text-primary uppercase">{project.companyName}</p>
-		<Badge size="sm" class="whitespace-nowrap">{typeLabel}</Badge>
+		<Badge size="sm" casing="normal" class="whitespace-nowrap">{typeLabel}</Badge>
 	</div>
 	<div class="flex flex-col gap-1">
-		<h3 class="text-lg text-text">{project.headline}</h3>
+		<h3 class="text-lg text-text">
+			<Link
+			href={getProjectHref(project.slug, lang)}
+			variant="default"
+			noUnderline
+			class="text-text hover:text-text!"
+		>
+			{project.headline}
+		</Link> 
+		</h3>
 		<p class="font-mono text-small text-muted">{project.workingYears}</p>
 	</div>
 	<div class="mt-auto flex flex-col gap-4">
@@ -47,7 +56,7 @@ const logoClasses = "h-8 w-auto max-w-[140px] object-contain object-left";
 			{
 				stackPreview.map((tech) => (
 					<li>
-						<Badge variant="muted" size="sm" class="font-mono">
+						<Badge variant="muted" size="sm" casing="normal" class="font-mono">
 							{tech}
 						</Badge>
 					</li>
@@ -59,7 +68,7 @@ const logoClasses = "h-8 w-auto max-w-[140px] object-contain object-left";
 			href={getProjectHref(project.slug, lang)}
 			variant="primary"
 			noUnderline
-			class="self-start gap-2 text-small"
+			class="self-end gap-2 text-small"
 		>
 			{t("projects.detailsLink")}
 			<ArrowRight class="size-4" />

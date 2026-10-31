@@ -1,5 +1,5 @@
 import { classNames } from "src/utils/classNames";
-import type { BadgeSize, BadgeVariant } from "./types";
+import type { BadgeCasing, BadgeSize, BadgeVariant } from "./types";
 
 /**
  * Generates Tailwind CSS classes for a badge component based on variant, size, and custom class.
@@ -7,6 +7,7 @@ import type { BadgeSize, BadgeVariant } from "./types";
  * @param variant - The badge variant style (primary, muted). Defaults to "primary".
  * @param size - The badge size (sm, md). Defaults to "md".
  * @param className - Additional custom CSS classes to append. Defaults to empty string.
+ * @param casing - Text casing style (uppercase, normal). Defaults to "uppercase".
  * @returns A string of combined Tailwind CSS classes for the badge.
  *
  * @example
@@ -25,6 +26,7 @@ export function getBadgeClasses(
 	variant: BadgeVariant = "primary",
 	size: BadgeSize = "md",
 	className: string = "",
+	casing: BadgeCasing = "uppercase",
 ): string {
 	const variantClasses: Record<BadgeVariant, string> = {
 		primary: "text-primary",
@@ -36,13 +38,19 @@ export function getBadgeClasses(
 		md: "px-4 py-2 text-small",
 	};
 
+	const casingClasses: Record<BadgeCasing, string> = {
+		uppercase: "uppercase tracking-widest",
+		normal: "",
+	};
+
 	const baseClasses =
-		"inline-flex items-center font-mono uppercase tracking-widest rounded-full bg-bg-subtle squircle";
+		"inline-flex items-center font-mono rounded-full bg-bg-subtle squircle";
 
 	return classNames(
 		baseClasses,
 		variantClasses[variant],
 		sizeClasses[size],
+		casingClasses[casing],
 		className,
 	);
 }
