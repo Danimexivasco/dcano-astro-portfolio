@@ -1,5 +1,4 @@
-import type { Lang } from "@features/i18n";
-import { routes } from "@features/navigation";
+import { type Lang, useTranslatedPath } from "@features/i18n";
 import type { ProjectsFilterHandlers } from "./types";
 
 export function normalizeText(text: string): string {
@@ -39,47 +38,7 @@ export function formatShowingCount(
 }
 
 export function getProjectHref(slug: string, lang: Lang): string {
-	const prefix = lang === "es" ? "/es" : "";
-	return `${prefix}/${routes[lang].projects}/${slug}`;
-}
-
-function escapeHtml(text: string): string {
-	return text
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/"/g, "&quot;")
-		.replace(/'/g, "&#39;");
-}
-
-export function formatInlineMarkdown(text: string): string {
-	const escaped = escapeHtml(text);
-
-	return escaped
-		.split(/(`[^`]+`)/g)
-		.map((segment) => {
-			if (
-				segment.length > 2 &&
-				segment.startsWith("`") &&
-				segment.endsWith("`")
-			) {
-				return `<code>${segment.slice(1, -1)}</code>`;
-			}
-
-			return segment
-				.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-				.replace(
-					/\[([^\]]+)\]\(([^)\s]+)\)/g,
-					(_match: string, label: string, href: string) => {
-						const external = /^https?:\/\//i.test(href);
-						const attrs = external
-							? ' rel="noopener noreferrer" target="_blank"'
-							: "";
-						return `<a href="${href}"${attrs}>${label}</a>`;
-					},
-				);
-		})
-		.join("");
+	return useTranslatedPath({ lang })(`/projects/${slug}`);
 }
 
 export function createProjectsFilterHandlers(

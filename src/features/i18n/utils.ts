@@ -72,6 +72,12 @@ export function useTranslatedPath({ lang }: LangOptions): TranslatePathFn {
 			path = "/";
 		}
 
+		// Nav passes bare route keys ("about"); make them absolute so links
+		// resolve correctly from nested pages like /projects/[slug]
+		if (!path.startsWith("/")) {
+			path = `/${path}`;
+		}
+
 		// Only the first segment is a translatable route; the rest are dynamic
 		// segments (e.g. project slugs) that stay the same in every locale
 		const [firstSegment, ...rest] = path.split("/").filter(Boolean);

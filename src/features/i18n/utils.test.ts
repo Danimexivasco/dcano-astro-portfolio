@@ -95,6 +95,14 @@ describe("getRouteFromUrl", () => {
 		expect(translate("/about")).toBe("/about");
 	});
 
+	it("normalizes slash-less route keys to absolute paths", () => {
+		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
+
+		expect(translate("about")).toBe("/about");
+		expect(translate("projects/lawyou")).toBe("/projects/lawyou");
+		expect(translate("about", "es")).toBe("/es/sobre-mi");
+	});
+
 	it("translates the route segment but keeps the slug", () => {
 		const translate = useTranslatedPath({ lang: DEFAULT_LOCALE });
 

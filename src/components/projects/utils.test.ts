@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
 	cardMatches,
 	createProjectsFilterHandlers,
-	formatInlineMarkdown,
 	formatShowingCount,
 	getProjectHref,
 	getStackPreview,
@@ -82,33 +81,6 @@ describe("getProjectHref", () => {
 	it("builds the locale-aware detail route", () => {
 		expect(getProjectHref("vimcar", "en")).toBe("/projects/vimcar");
 		expect(getProjectHref("vimcar", "es")).toBe("/es/proyectos/vimcar");
-	});
-});
-
-describe("formatInlineMarkdown", () => {
-	it("escapes html before formatting", () => {
-		expect(formatInlineMarkdown("<b>not bold</b>")).toBe(
-			"&lt;b&gt;not bold&lt;/b&gt;",
-		);
-	});
-
-	it("formats bold and code spans", () => {
-		expect(formatInlineMarkdown("Built with **Nx** and `Vite`")).toBe(
-			"Built with <strong>Nx</strong> and <code>Vite</code>",
-		);
-	});
-
-	it("keeps markdown syntax inside code spans untouched", () => {
-		expect(formatInlineMarkdown("`**raw**`")).toBe("<code>**raw**</code>");
-	});
-
-	it("formats internal and external links", () => {
-		expect(formatInlineMarkdown("See [docs](/docs)")).toBe(
-			'See <a href="/docs">docs</a>',
-		);
-		expect(formatInlineMarkdown("See [site](https://example.com/page)")).toBe(
-			'See <a href="https://example.com/page" rel="noopener noreferrer" target="_blank">site</a>',
-		);
 	});
 });
 
