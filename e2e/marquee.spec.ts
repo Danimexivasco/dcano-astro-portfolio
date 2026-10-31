@@ -120,6 +120,33 @@ test.describe("Marquee Section", () => {
 		expect(await items.count()).toBeGreaterThan(0);
 	});
 
+	test("swaps to the dark logo variant in dark mode", async ({ page }) => {
+		await page.goto("/");
+
+		const set = page
+			.locator("[data-marquee-row]")
+			.first()
+			.locator("[data-marquee-set]")
+			.first();
+		const lightLogo = set.locator('img[src*="cwa-light.svg"]');
+		const darkLogo = set.locator('img[src*="cwa-dark.svg"]');
+
+		// The site defaults to dark mode, so force light first.
+		await page.evaluate(() => {
+			document.documentElement.classList.remove("dark");
+		});
+
+		await expect(lightLogo).toBeVisible();
+		await expect(darkLogo).toBeHidden();
+
+		await page.evaluate(() => {
+			document.documentElement.classList.add("dark");
+		});
+
+		await expect(lightLogo).toBeHidden();
+		await expect(darkLogo).toBeVisible();
+	});
+
 	test("marquee has no background and fades at the edges", async ({ page }) => {
 		await page.goto("/");
 

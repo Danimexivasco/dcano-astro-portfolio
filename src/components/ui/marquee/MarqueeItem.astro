@@ -19,7 +19,7 @@ const labelClasses = getMarqueeItemLabelClasses();
 // Shared bounding box: fixed height for wordmarks, width cap so wide or
 // square logos cannot visually dominate the row.
 const logoClasses =
-	"h-12 w-auto max-w-36 object-contain opacity-60 grayscale transition duration-300 ease-standard group-hover:opacity-100 group-hover:grayscale-0 md:h-16 md:w-44";
+	"h-12 w-auto max-w-36 object-contain opacity-60 grayscale transition duration-300 ease-standard group-hover:opacity-100 group-hover:grayscale-0 md:h-16 md:max-w-44!";
 
 const Element = as;
 const logoAlt = alt ?? label ?? "";
@@ -38,7 +38,7 @@ const logoAlt = alt ?? label ?? "";
 				class:list={[logoClasses, srcDark && "dark:hidden"]}
 			/>
 		) : (
-			!srcDark && <span class={labelClasses}>{label}</span>
+			<span class:list={[labelClasses, srcDark && "dark:hidden"]}>{label}</span>
 		)
 	}
 	{
