@@ -11,47 +11,54 @@ export type Props = {
 
 const { align = "left", class: className = "" } = Astro.props;
 
-const makeItems = (labels: string[]): MarqueeItemData[] =>
-	labels.map((label) => ({ label }));
+const dual = (label: string, base: string): MarqueeItemData => ({
+	label,
+	src: `/logos/projects/${base}-light.svg`,
+	srcDark: `/logos/projects/${base}-dark.svg`,
+});
+const single = (label: string, src: string): MarqueeItemData => ({
+	label,
+	src,
+});
 
-// TODO: Change random strings with real project logos/names and add links to the project detail pages when they are ready. For now, we are using placeholder text to demonstrate the marquee effect.
+// TODO: Add links to the project detail pages when they are ready.
 const rows: MarqueeRow[] = [
 	{
-		items: makeItems([
-			"Bahlsen",
-			"iF Design",
-			"Corona Warn App",
-			"Vimcar",
-			"El horno de la abuelita Maruja",
-			"Rey brujo de angmar",
-			"Avrios",
-		]),
+		items: [
+			dual("Teledata", "teledata"),
+			single("iF Design", "/logos/projects/if.svg"),
+			dual("Corona Warn App", "cwa"),
+			dual("Vimcar", "vimcar"),
+			dual("Avrios", "avrios"),
+			dual("El horno de la abuelita Maruja", "el-horno-de-la-abuelita-maruja"),
+			single("Rey brujo de angmar", "/logos/projects/reybrujo.svg"),
+		],
 		direction: "left",
 		speed: 20,
 	},
 	{
-		items: makeItems([
-			"Santander",
-			"Ministerio de Hacienda",
-			"Altia",
-			"Indra",
-			"Vier",
-			"Secovisa",
-			"FriEnt",
-		]),
+		items: [
+			single("Santander", "/logos/projects/santander.svg"),
+			single("Ministerio de Hacienda", "/logos/projects/min-hacienda.svg"),
+			single("Altia", "/logos/projects/altia.svg"),
+			dual("PBF", "pbf"),
+			single("Vier", "/logos/projects/vier.svg"),
+			single("Secovisa", "/logos/projects/secovisa.svg"),
+			dual("FriEnt", "frient"),
+		],
 		direction: "right",
 		speed: 20,
 	},
 	{
-		items: makeItems([
-			"PBF",
-			"Teledata",
-			"VetZ",
-			"Nuestros Tarritos",
-			"Lawyou",
-			"Histogram",
-			"Digital Cuisine",
-		]),
+		items: [
+			dual("Indra", "indra"),
+			dual("Bahlsen", "bahlsen"),
+			single("VetZ", "/logos/projects/vetz.png"),
+			single("Nuestros Tarritos", "/logos/projects/los-tarritos.svg"),
+			single("Lawyou", "/logos/projects/lawyou.svg"),
+			single("Histogram", "/icons/histogram_logo.webp"),
+			dual("Digital Cuisine", "digital-cuisine"),
+		],
 		direction: "right",
 		speed: 35,
 	},
