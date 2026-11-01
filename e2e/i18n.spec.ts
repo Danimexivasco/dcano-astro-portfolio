@@ -9,14 +9,14 @@ type HeroContent = {
 
 const enHero: HeroContent = {
 	heading: "Engineering",
-	badge: "Senior Frontend Developer",
+	badge: "AI powered Senior Software Engineer",
 	primaryCta: "View Case Studies",
 	secondaryCta: "Architecture Specs",
 };
 
 const esHero: HeroContent = {
 	heading: "Ingeniería con",
-	badge: "Desarrollador Frontend Senior",
+	badge: "Ingeniero de Software Senior impulsado por IA",
 	primaryCta: "Ver casos de estudio",
 	secondaryCta: "Especificaciones de arquitectura",
 };

@@ -1,17 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-const currentYear = new Date().getFullYear();
-
 test.describe("footer", () => {
-	test("renders the English footer with copyright and social links", async ({
+	test("renders the English footer with credit and social links", async ({
 		page,
 	}) => {
 		await page.goto("/");
 		const footer = page.locator("footer");
 
 		await expect(footer).toBeVisible();
-		await expect(footer).toContainText(`© ${currentYear} @danimexivasco.`);
 		await expect(footer).toContainText("Made with");
+		await expect(footer).toContainText("by @danimexivasco");
 		const heart = footer.locator("svg.lucide-heart");
 		await expect(heart).toBeVisible();
 		await expect(heart).toHaveClass(/text-primary/);
@@ -35,8 +33,8 @@ test.describe("footer", () => {
 		const footer = page.locator("footer");
 
 		await expect(footer).toBeVisible();
-		await expect(footer).toContainText(`© ${currentYear} @danimexivasco.`);
 		await expect(footer).toContainText("Hecho con");
+		await expect(footer).toContainText("po @danimexivasco");
 		await expect(footer.locator("svg.lucide-heart")).toBeVisible();
 		await expect(
 			footer.getByRole("link", { name: "LinkedIn" }),

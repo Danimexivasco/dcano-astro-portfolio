@@ -18,6 +18,7 @@ export const ui = {
 		"social.emailCopied": "{email} copied to clipboard",
 		"social.emailCopyError": "Couldn't copy the email address",
 		"footer.madeWith": "Made with",
+		"footer.madeBy": "by @danimexivasco",
 		"footer.heartLabel": "Like",
 		"about.placeholder": "This page is coming soon.",
 		"technologies.heading": "Technologies",
@@ -68,9 +69,9 @@ export const ui = {
 			"I am currently accepting select consulting projects and high-impact full-time opportunities.",
 		"projects.ctaScheduleLabel": "Schedule a Consultation",
 		"meta.defaultDescription":
-			"Senior Frontend Developer building scalable web architectures, clean code, and pixel-perfect interfaces.",
+			"Senior Software Engineer building scalable web architectures, clean code, and pixel-perfect interfaces.",
 		"meta.aboutDescription":
-			"About Daniel Cano — Senior Frontend Developer with 6+ years of experience building scalable architectures and great user experiences.",
+			"About Daniel Cano — Senior Software Engineer with 7+ years of experience building scalable architectures and great user experiences.",
 		"meta.projectsDescription":
 			"Projects by Daniel Cano — microfrontends, PWAs, government platforms, SaaS products, and side projects.",
 	},
@@ -93,6 +94,7 @@ export const ui = {
 		"social.emailCopied": "{email} copiado al portapapeles",
 		"social.emailCopyError": "No se pudo copiar la dirección de correo",
 		"footer.madeWith": "Hecho con",
+		"footer.madeBy": "po @danimexivasco",
 		"footer.heartLabel": "Me gusta",
 		"about.placeholder": "Esta página estará disponible pronto.",
 		"technologies.heading": "Tecnologías",
@@ -144,9 +146,9 @@ export const ui = {
 			"Actualmente acepto proyectos de consultoría selectos y oportunidades de alto impacto a tiempo completo.",
 		"projects.ctaScheduleLabel": "Agenda una consulta",
 		"meta.defaultDescription":
-			"Desarrollador Frontend Senior creando arquitecturas web escalables, código limpio e interfaces con precisión de píxel.",
+			"Ingeniero de Software Senior creando arquitecturas web escalables, código limpio e interfaces con precisión de píxel.",
 		"meta.aboutDescription":
-			"Sobre Daniel Cano — Desarrollador Frontend Senior con más de 6 años de experiencia en arquitecturas escalables y experiencias de usuario.",
+			"Sobre Daniel Cano — Ingeniero de Software Senior con más de 7 años de experiencia en arquitecturas escalables y experiencias de usuario.",
 		"meta.projectsDescription":
 			"Proyectos de Daniel Cano — microfrontends, PWAs, plataformas gubernamentales, productos SaaS y proyectos personales.",
 	},

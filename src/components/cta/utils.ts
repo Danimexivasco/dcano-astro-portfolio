@@ -18,7 +18,7 @@ export const CALENDLY_URL = "https://calendly.com/dcanodev";
  */
 export function getCtaCardClasses(className: string = ""): string {
 	const baseClasses =
-		"flex w-full max-w-5xl flex-col items-center gap-6 rounded-2xl squircle bg-bg p-8 text-center shadow-lg dark:bg-bg-subtle md:p-16";
+		"flex w-full max-w-5xl flex-col items-center gap-6 bg-bg-subtle/70 dark:border dark:border-border/50 rounded-2xl squircle bg-bg p-8 text-center shadow-card md:p-16";
 
 	return classNames(baseClasses, className);
 }

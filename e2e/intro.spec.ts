@@ -2,9 +2,9 @@ import { expect, type Locator, test } from "@playwright/test";
 import { expectResumeLinks } from "./resume-menu";
 
 const enBio =
-	"Senior Frontend Developer with more than 6 years of experience building scalable architectures";
+	"Senior Software Engineer with 7+ years of experience building scalable architectures";
 const esBio =
-	"Desarrollador Frontend Senior con más de 6 años de experiencia en la construcción de arquitecturas escalables";
+	"Ingeniero de Software Senior con más de 7 años de experiencia en la construcción de arquitecturas escalables";
 const enHeading = "Hi, I'm Daniel";
 const esHeading = "Hola, soy Daniel";
 

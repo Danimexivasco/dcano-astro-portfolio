@@ -16,14 +16,14 @@ describe("cta utils", () => {
 			expect(classes).toContain("items-center");
 			expect(classes).toContain("rounded-2xl");
 			expect(classes).toContain("squircle");
-			expect(classes).toContain("shadow-lg");
+			expect(classes).toContain("shadow-card");
 			expect(classes).toContain("text-center");
 		});
 
 		it("returns theme-aware surface styles", () => {
 			const classes = getCtaCardClasses();
-			expect(classes).toContain("bg-bg");
-			expect(classes).toContain("dark:bg-bg-subtle");
+			expect(classes).toContain("bg-bg-subtle/70");
+			expect(classes).toContain("dark:border-border/50");
 		});
 
 		it("returns responsive padding", () => {
