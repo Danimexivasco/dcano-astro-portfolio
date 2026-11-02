@@ -41,8 +41,8 @@ test.describe("trajectory section", () => {
 			await items.nth(i).scrollIntoViewIfNeeded();
 			await expect(items.nth(i)).toHaveAttribute("data-reveal", "visible");
 		}
-		await expect(content.first()).toHaveCSS("transition-delay", "0s");
-		await expect(content.nth(1)).toHaveCSS("transition-delay", "0s");
+		await expect(content.first()).toHaveCSS("transition-delay", "0s, 0s");
+		await expect(content.nth(1)).toHaveCSS("transition-delay", "0s, 0s");
 		await expect(content.last()).toHaveCSS("opacity", "1");
 	});
 
