@@ -19,6 +19,42 @@ test.describe("technologies section", () => {
 		}
 	});
 
+	test("reveals labels and icon columns when scrolled into view", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const section = page.locator("#technologies");
+		const labels = section.locator("[data-tech-label]");
+		const icons = section.locator("[data-tech-icon]");
+
+		await expect(section).toHaveAttribute("data-reveal", "pending");
+		await section.scrollIntoViewIfNeeded();
+		await expect(section).toHaveAttribute("data-reveal", "visible");
+		await expect(labels.last()).toHaveCSS("opacity", "1");
+		await expect(icons.first()).toHaveCSS("opacity", "1");
+		await expect(icons.nth(5)).toHaveCSS("opacity", "1");
+	});
+
+	test("reveals each label before its icons on mobile", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/");
+		const section = page.locator("#technologies");
+		const rows = section.locator("[data-tech-row]");
+		const labels = section.locator("[data-tech-label]");
+		const icons = section.locator("[data-tech-icon]");
+
+		for (let i = 0; i < 4; i++) {
+			await rows.nth(i).scrollIntoViewIfNeeded();
+			await expect(rows.nth(i)).toHaveAttribute("data-reveal", "visible");
+		}
+		await expect(labels.nth(0)).toHaveCSS("transition-delay", "0s, 0s");
+		await expect(icons.nth(0)).toHaveCSS("transition-delay", "0.45s");
+		await expect(labels.nth(1)).toHaveCSS("transition-delay", "0s, 0s");
+		await expect(icons.nth(6)).toHaveCSS("transition-delay", "0.45s");
+		await expect(labels.last()).toHaveCSS("opacity", "1");
+		await expect(icons.nth(23)).toHaveCSS("opacity", "1");
+	});
+
 	test("shows the tech name as a tooltip on hover", async ({ page }) => {
 		await page.goto("/");
 		const reactIcon = page.locator('#technologies img[alt="React"]:visible');

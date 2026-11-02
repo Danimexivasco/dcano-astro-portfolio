@@ -73,6 +73,20 @@ test.describe("cta section", () => {
 		await expect(introButton).toHaveAttribute("aria-expanded", "true");
 	});
 
+	test("reveals the card from below when scrolled into view", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const cta = page.locator("#contact");
+		const card = cta.locator(".cta-card");
+
+		await expect(cta).toHaveAttribute("data-reveal", "pending");
+		await cta.scrollIntoViewIfNeeded();
+		await expect(cta).toHaveAttribute("data-reveal", "visible");
+		await expect(card).toHaveCSS("opacity", "1");
+		await expect(card).toHaveCSS("transform", "none");
+	});
+
 	test("renders the Spanish CTA card", async ({ page }) => {
 		await page.goto("/es/");
 		const cta = page.locator("#contact");

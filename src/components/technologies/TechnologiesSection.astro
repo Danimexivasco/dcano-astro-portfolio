@@ -12,13 +12,14 @@ const t = useTranslations({ lang });
 <section
 	id="technologies"
 	aria-labelledby="technologies-heading"
+	data-reveal-on-scroll
 	class="py-12 md:py-16"
 >
 	<Container class="flex flex-col gap-10">
 		<h2 id="technologies-heading" class="sr-only">{t("technologies.heading")}</h2>
 		<div class="flex flex-col gap-8 md:gap-4">
-			{TECHNOLOGIES_ROWS.map((row) => (
-				<TechRow row={row} lang={lang} />
+			{TECHNOLOGIES_ROWS.map((row, index) => (
+				<TechRow row={row} rowIndex={index} lang={lang} />
 			))}
 		</div>
 		<div class="flex justify-center md:justify-end">

@@ -51,24 +51,57 @@ test.describe("footer", () => {
 		).toBeVisible();
 	});
 
+	test("plays the heart animation when the user reaches the end of the page", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 1000 });
+		await page.goto("/");
+		const footer = page.locator("footer");
+		const heart = footer.locator("svg.lucide-heart");
+		const likeButton = footer.getByRole("button", { name: "Like" });
+
+		await expect(footer).toHaveAttribute("data-reveal", "pending");
+		await page.evaluate(() =>
+			window.scrollTo({
+				top: document.documentElement.scrollHeight,
+				behavior: "instant",
+			}),
+		);
+		await expect(footer).toHaveAttribute("data-reveal", "visible");
+		await expect(heart).toHaveClass(/like-animation/);
+		await expect(heart).toBeInViewport();
+		await expect(likeButton).toHaveAttribute("data-liked", "true");
+		await expect(heart).not.toHaveCSS("fill", "none");
+	});
+
 	test("toggles the like heart animation on click", async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 1000 });
 		await page.goto("/");
 		const footer = page.locator("footer");
 		const likeButton = footer.getByRole("button", { name: "Like" });
 		const heart = likeButton.locator("svg.lucide-heart");
 
-		await expect(likeButton).toBeVisible();
 		await expect(likeButton).toHaveAttribute("aria-pressed", "false");
 		await expect(likeButton).toHaveAttribute("data-liked", "false");
 		await expect(heart).toHaveClass(/fill-none/);
 
-		await likeButton.click();
+		// Reaching the end of the page auto-likes the heart.
+		await page.evaluate(() =>
+			window.scrollTo({
+				top: document.documentElement.scrollHeight,
+				behavior: "instant",
+			}),
+		);
 		await expect(likeButton).toHaveAttribute("aria-pressed", "true");
 		await expect(likeButton).toHaveAttribute("data-liked", "true");
-		await expect(heart).toHaveClass(/like-animation/);
 
 		await likeButton.click();
 		await expect(likeButton).toHaveAttribute("aria-pressed", "false");
 		await expect(likeButton).toHaveAttribute("data-liked", "false");
+		await expect(heart).toHaveClass(/like-animation/);
+
+		await likeButton.click();
+		await expect(likeButton).toHaveAttribute("aria-pressed", "true");
+		await expect(likeButton).toHaveAttribute("data-liked", "true");
 	});
 });

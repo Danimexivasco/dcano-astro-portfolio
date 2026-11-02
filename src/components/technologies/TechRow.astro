@@ -5,20 +5,101 @@ import type { TechnologyGroup } from "./types";
 
 export type Props = {
 	row: TechnologyGroup;
+	rowIndex: number;
 	lang: Lang;
 };
 
-const { row, lang } = Astro.props;
+const { row, rowIndex, lang } = Astro.props;
 const t = useTranslations({ lang });
 ---
 
-<div class="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-8">
-	<p class="text-lg md:text-2xl text-left md:flex-1 md:text-right">{t(row.labelKey)}</p>
+<div
+	class="tech-row flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-8"
+	data-tech-row
+	data-reveal-on-scroll
+	style={`--row: ${rowIndex}`}
+>
+	<p
+		class="tech-label text-lg md:text-2xl text-left md:flex-1 md:text-right"
+		data-tech-label
+	>
+		{t(row.labelKey)}
+	</p>
 	<ul class="grid w-full grid-cols-6 items-center justify-items-center gap-3 md:w-auto md:gap-6">
-		{row.items.map((item) => (
-			<li>
+		{row.items.map((item, index) => (
+			<li class="tech-icon" data-tech-icon style={`--column: ${index}`}>
 				<TechIcon name={item.name} icon={item.icon} />
 			</li>
 		))}
 	</ul>
 </div>
+
+<style>
+	@media (max-width: 767px) {
+		:global(.tech-row[data-reveal="pending"]) .tech-label,
+		:global(.tech-row[data-reveal="pending"]) .tech-icon {
+			opacity: 0;
+		}
+
+		:global(.tech-row[data-reveal="pending"]) .tech-label {
+			transform: translateX(-1.5rem);
+		}
+
+		:global(.tech-row[data-reveal="pending"]) .tech-icon {
+			transform: translateY(0.75rem) scale(0.9);
+		}
+
+		:global(.tech-row[data-reveal="visible"]) .tech-label {
+			transition:
+				opacity 500ms var(--ease-standard),
+				transform 500ms var(--ease-standard);
+		}
+
+		:global(.tech-row[data-reveal="visible"]) .tech-icon {
+			transition:
+				opacity 400ms var(--ease-standard),
+				transform 400ms var(--ease-standard);
+			transition-delay: calc(450ms + var(--column) * 90ms);
+		}
+	}
+
+	@media (min-width: 768px) {
+		:global(#technologies[data-reveal="pending"]) .tech-label,
+		:global(#technologies[data-reveal="pending"]) .tech-icon {
+			opacity: 0;
+		}
+
+		:global(#technologies[data-reveal="pending"]) .tech-label {
+			transform: translateX(-1.5rem);
+		}
+
+		:global(#technologies[data-reveal="pending"]) .tech-icon {
+			transform: translateY(0.75rem) scale(0.9);
+		}
+
+		:global(#technologies[data-reveal="visible"]) .tech-label {
+			transition:
+				opacity 500ms var(--ease-standard),
+				transform 500ms var(--ease-standard);
+			transition-delay: calc(var(--row) * 120ms);
+		}
+
+		:global(#technologies[data-reveal="visible"]) .tech-icon {
+			transition:
+				opacity 400ms var(--ease-standard),
+				transform 400ms var(--ease-standard);
+			transition-delay: calc(800ms + var(--column) * 90ms);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(.tech-row[data-reveal]) .tech-label,
+		:global(.tech-row[data-reveal]) .tech-icon,
+		:global(#technologies[data-reveal]) .tech-label,
+		:global(#technologies[data-reveal]) .tech-icon {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
+</style>
