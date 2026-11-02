@@ -103,6 +103,50 @@ test.describe("Mobile menu", () => {
 		await expect(overlay).toHaveAttribute("data-open", "true");
 	});
 
+	test("keeps the overlay visible until navigation completes", async ({
+		page,
+	}) => {
+		await page.evaluate(() => {
+			document.addEventListener("click", (event) => {
+				const target = event.target;
+				if (
+					!(target instanceof Element) ||
+					!target.closest("#mobile-overlay a")
+				) {
+					return;
+				}
+				const overlay = document.getElementById("mobile-overlay");
+				sessionStorage.setItem(
+					"mobile-menu-navigation-state",
+					JSON.stringify({
+						opacity: overlay ? getComputedStyle(overlay).opacity : null,
+						open: overlay?.dataset.open,
+					}),
+				);
+			});
+		});
+		const overlay = page.locator("#mobile-overlay");
+
+		await page.locator("#menu-toggle").click();
+		await expect(overlay).toHaveCSS("opacity", "1");
+		await Promise.all([
+			page.waitForURL("**/about"),
+			overlay.getByRole("link", { name: "About me", exact: true }).click(),
+		]);
+
+		const overlayState = await page.evaluate(() =>
+			JSON.parse(
+				sessionStorage.getItem("mobile-menu-navigation-state") ?? "null",
+			),
+		);
+		expect(overlayState).toEqual({ opacity: "1", open: "true" });
+		await expect(page).toHaveURL(/\/about$/);
+		await expect(page.locator("#mobile-overlay")).toHaveAttribute(
+			"data-open",
+			"false",
+		);
+	});
+
 	test("locks page scroll while open and restores position on close", async ({
 		page,
 	}) => {

@@ -151,10 +151,6 @@ const t = useTranslations({ lang });
 		}
 	});
 
-	overlay?.querySelectorAll("a").forEach((link) => {
-		link.addEventListener("click", closeMenu);
-	});
-
 	document.addEventListener("keydown", (event) => {
 		if (!isOpen() || !overlay) return;
 		if (event.key === "Escape") {
