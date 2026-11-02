@@ -9,7 +9,7 @@ const t = useTranslations({ lang });
 const year = new Date().getFullYear() ?? 2026;
 ---
 
-<footer class="py-8">
+<footer class="py-8" data-reveal-on-scroll data-reveal-threshold="1">
 	<Container
 		class="flex flex-col items-center gap-3 md:flex-row md:justify-between"
 	>
@@ -63,16 +63,31 @@ const year = new Date().getFullYear() ?? 2026;
 
 <script>
 	document.querySelectorAll<HTMLButtonElement>(".like-btn").forEach((likeBtn) => {
-		likeBtn.addEventListener("click", () => {
-			const liked = likeBtn.dataset.liked === "true";
-			likeBtn.dataset.liked = String(!liked);
-			likeBtn.setAttribute("aria-pressed", String(!liked));
-
-			const icon = likeBtn.querySelector("svg");
+		const icon = likeBtn.querySelector("svg");
+		const footer = likeBtn.closest("footer");
+		const like = () => {
+			likeBtn.dataset.liked = "true";
+			likeBtn.setAttribute("aria-pressed", "true");
+		};
+		const animate = () => {
 			if (!icon) return;
 			icon.classList.remove("like-animation");
 			void icon.getBoundingClientRect().width;
 			icon.classList.add("like-animation");
+		};
+		const onReveal = () => {
+			like();
+			animate();
+		};
+
+		if (footer?.dataset.reveal === "visible") onReveal();
+		else footer?.addEventListener("scrollreveal", onReveal, { once: true });
+
+		likeBtn.addEventListener("click", () => {
+			const liked = likeBtn.dataset.liked === "true";
+			likeBtn.dataset.liked = String(!liked);
+			likeBtn.setAttribute("aria-pressed", String(!liked));
+			animate();
 		});
 	});
 </script>

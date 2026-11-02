@@ -48,9 +48,9 @@ test.describe("technologies section", () => {
 			await expect(rows.nth(i)).toHaveAttribute("data-reveal", "visible");
 		}
 		await expect(labels.nth(0)).toHaveCSS("transition-delay", "0s");
-		await expect(icons.nth(0)).toHaveCSS("transition-delay", "0.6s");
+		await expect(icons.nth(0)).toHaveCSS("transition-delay", "0.45s");
 		await expect(labels.nth(1)).toHaveCSS("transition-delay", "0s");
-		await expect(icons.nth(6)).toHaveCSS("transition-delay", "0.6s");
+		await expect(icons.nth(6)).toHaveCSS("transition-delay", "0.45s");
 		await expect(labels.last()).toHaveCSS("opacity", "1");
 		await expect(icons.nth(23)).toHaveCSS("opacity", "1");
 	});

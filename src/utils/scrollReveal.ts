@@ -3,8 +3,12 @@ export function initScrollReveal(): () => void {
 	const sections = document.querySelectorAll<HTMLElement>(
 		"[data-reveal-on-scroll]",
 	);
+	const reveal = (section: HTMLElement) => {
+		section.dataset.reveal = "visible";
+		section.dispatchEvent(new Event("scrollreveal"));
+	};
 	const revealAll = () => {
-		for (const section of sections) section.dataset.reveal = "visible";
+		for (const section of sections) reveal(section);
 	};
 
 	if (
@@ -15,21 +19,34 @@ export function initScrollReveal(): () => void {
 		return () => {};
 	}
 
-	const observer = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				if (!entry.isIntersecting) continue;
-				(entry.target as HTMLElement).dataset.reveal = "visible";
-				observer.unobserve(entry.target);
-			}
-		},
-		{ rootMargin: "0px 0px -10%", threshold: 0.15 },
-	);
+	const observers = new Map<number, IntersectionObserver>();
+	const getObserver = (threshold: number) => {
+		const existing = observers.get(threshold);
+		if (existing) return existing;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					reveal(entry.target as HTMLElement);
+					observer.unobserve(entry.target);
+				}
+			},
+			// No rootMargin shrink: elements at the very bottom of the page
+			// (footer) would never clear their threshold inside a shrunk root.
+			{ threshold },
+		);
+		observers.set(threshold, observer);
+		return observer;
+	};
 
 	for (const section of sections) {
 		section.dataset.reveal = "pending";
-		observer.observe(section);
+		const threshold = Number(section.dataset.revealThreshold ?? 0.15);
+		getObserver(threshold).observe(section);
 	}
 
-	return () => observer.disconnect();
+	return () => {
+		for (const observer of observers.values()) observer.disconnect();
+	};
 }

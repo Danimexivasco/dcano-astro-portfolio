@@ -16,6 +16,36 @@ test.describe("trajectory section", () => {
 		await expect(items.nth(3)).toContainText("2026 — Present");
 	});
 
+	test("staggers items when the section enters the viewport on desktop", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const section = page.locator("#trajectory");
+		const items = section.locator("[data-trajectory-item-content]");
+
+		await expect(section).toHaveAttribute("data-reveal", "pending");
+		await section.scrollIntoViewIfNeeded();
+		await expect(section).toHaveAttribute("data-reveal", "visible");
+		await expect(items.first()).toHaveCSS("transition-delay", "0s");
+		await expect(items.nth(3)).toHaveCSS("transition-delay", "0.42s");
+		await expect(items.last()).toHaveCSS("opacity", "1");
+	});
+
+	test("reveals each item independently on mobile", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/");
+		const items = page.locator("[data-trajectory-item]");
+		const content = page.locator("[data-trajectory-item-content]");
+
+		for (let i = 0; i < 4; i++) {
+			await items.nth(i).scrollIntoViewIfNeeded();
+			await expect(items.nth(i)).toHaveAttribute("data-reveal", "visible");
+		}
+		await expect(content.first()).toHaveCSS("transition-delay", "0s");
+		await expect(content.nth(1)).toHaveCSS("transition-delay", "0s");
+		await expect(content.last()).toHaveCSS("opacity", "1");
+	});
+
 	test("renders Spanish copy on the es page", async ({ page }) => {
 		await page.goto("/es");
 		const section = page.locator("#trajectory");

@@ -17,9 +17,15 @@ const t = useTranslations({ lang });
 const cardClasses = getCtaCardClasses(className);
 ---
 
-<section id="contact" aria-labelledby="contact-heading" class="py-12 md:py-16">
+<section
+	id="contact"
+	aria-labelledby="contact-heading"
+	class="py-12 md:py-16"
+	data-reveal-on-scroll
+	data-reveal-threshold="0.75"
+>
 	<Container class="flex justify-center">
-		<div class={cardClasses}>
+		<div class:list={[cardClasses, "cta-card"]}>
 			<h2 id="contact-heading" class="text-h2 md:text-h1 font-bold">
 				<span class="block text-text">{titleLine1}</span>
 				<span class="block text-primary">{titleLine2}</span>
@@ -49,3 +55,24 @@ const cardClasses = getCtaCardClasses(className);
 		</div>
 	</Container>
 </section>
+
+<style>
+	#contact[data-reveal="pending"] .cta-card {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+
+	#contact[data-reveal="visible"] .cta-card {
+		transition:
+			opacity 600ms var(--ease-standard),
+			transform 600ms var(--ease-standard);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#contact[data-reveal] .cta-card {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
+</style>

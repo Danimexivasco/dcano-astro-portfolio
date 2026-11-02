@@ -33,6 +33,8 @@ describe("initScrollReveal", () => {
 			},
 		);
 
+		const onReveal = vi.fn();
+		section.addEventListener("scrollreveal", onReveal);
 		const destroy = initScrollReveal();
 		expect(section.dataset.reveal).toBe("pending");
 		expect(observe).toHaveBeenCalledWith(section);
@@ -48,10 +50,34 @@ describe("initScrollReveal", () => {
 			{} as IntersectionObserver,
 		);
 		expect(section.dataset.reveal).toBe("visible");
+		expect(onReveal).toHaveBeenCalledOnce();
 		expect(unobserve).toHaveBeenCalledWith(section);
 
 		destroy();
 		expect(disconnect).toHaveBeenCalledOnce();
+	});
+
+	it("supports a custom intersection threshold", () => {
+		let options: IntersectionObserverInit | undefined;
+		section.dataset.revealThreshold = "0.4";
+		vi.stubGlobal(
+			"IntersectionObserver",
+			class {
+				constructor(
+					_callback: IntersectionObserverCallback,
+					init: IntersectionObserverInit,
+				) {
+					options = init;
+				}
+				observe = vi.fn();
+				unobserve = vi.fn();
+				disconnect = vi.fn();
+			},
+		);
+
+		initScrollReveal();
+
+		expect(options?.threshold).toBe(0.4);
 	});
 
 	it("shows sections immediately when reduced motion is preferred", () => {

@@ -6,48 +6,97 @@ import { formatPeriod, localize } from "./utils";
 
 export type Props = {
 	item: TrajectoryItemData;
+	itemIndex: number;
 	lang: Lang;
 };
 
-const { item, lang } = Astro.props;
+const { item, itemIndex, lang } = Astro.props;
 const t = useTranslations({ lang });
 const isCurrent = item.endYear === null;
 const triggerId = `trajectory-trigger-${item.id}`;
 const modalId = `trajectory-modal-${item.id}`;
 ---
 
-<li class="relative flex flex-col gap-3 pl-8 lg:pl-0 lg:pt-10">
-	<span
-		aria-hidden="true"
-		class:list={[
-			"absolute left-0 top-1.5 size-3 rounded-full ring-4 lg:left-0 lg:top-0",
-			isCurrent
-				? "bg-accent dark:bg-accent-green animate-bounce ring-accent/15 dark:ring-accent-green/15"
-				: "bg-primary ring-primary/15",
-		]}
-	></span>
-	<p
-		class:list={[
-			"font-mono text-small uppercase tracking-wide",
-			isCurrent ? "text-accent dark:text-accent-green" : "text-muted",
-		]}
+<li
+	class="trajectory-item relative"
+	data-trajectory-item
+	data-reveal-on-scroll
+	style={`--item-index: ${itemIndex}`}
+>
+	<div
+		class="trajectory-item-content flex h-full flex-col gap-3 pl-8 lg:pl-0 lg:pt-10"
+		data-trajectory-item-content
 	>
-		{formatPeriod(item, t("trajectory.present"))}
-	</p>
-	<div class="grid gap-1">
-		<h3 class="text-lg font-mono text-text">{localize(item.role, lang)}</h3>
-		<p class="text-small text-muted font-mono">{item.company}</p>
+		<span
+			aria-hidden="true"
+			class:list={[
+				"absolute left-0 top-1.5 size-3 rounded-full ring-4 lg:left-0 lg:top-0",
+				isCurrent
+					? "bg-accent dark:bg-accent-green animate-bounce ring-accent/15 dark:ring-accent-green/15"
+					: "bg-primary ring-primary/15",
+			]}
+		></span>
+		<p
+			class:list={[
+				"font-mono text-small uppercase tracking-wide",
+				isCurrent ? "text-accent dark:text-accent-green" : "text-muted",
+			]}
+		>
+			{formatPeriod(item, t("trajectory.present"))}
+		</p>
+		<div class="grid gap-1">
+			<h3 class="text-lg font-mono text-text">{localize(item.role, lang)}</h3>
+			<p class="text-small text-muted font-mono">{item.company}</p>
+		</div>
+		<p class="text-small text-muted">{localize(item.summary, lang)}</p>
+		<button
+			type="button"
+			id={triggerId}
+			aria-haspopup="dialog"
+			aria-controls={modalId}
+			aria-expanded="false"
+			class="mt-auto self-start text-small text-primary underline underline-offset-4 hover:text-primary-hover hover:cursor-pointer"
+		>
+			{t("trajectory.viewTasks")}
+		</button>
 	</div>
-	<p class="text-small text-muted">{localize(item.summary, lang)}</p>
-	<button
-		type="button"
-		id={triggerId}
-		aria-haspopup="dialog"
-		aria-controls={modalId}
-		aria-expanded="false"
-		class="mt-auto self-start text-small text-primary underline underline-offset-4 hover:text-primary-hover hover:cursor-pointer"
-	>
-		{t("trajectory.viewTasks")}
-	</button>
 	<TrajectoryModal item={item} lang={lang} />
 </li>
+
+<style>
+	@media (max-width: 767px) {
+		.trajectory-item[data-reveal="pending"] .trajectory-item-content {
+			opacity: 0;
+			transform: translateX(-1.5rem);
+		}
+
+		.trajectory-item[data-reveal="visible"] .trajectory-item-content {
+			transition:
+				opacity 500ms var(--ease-standard),
+				transform 500ms var(--ease-standard);
+		}
+	}
+
+	@media (min-width: 768px) {
+		:global(#trajectory[data-reveal="pending"]) .trajectory-item-content {
+			opacity: 0;
+			transform: translateX(-1.5rem);
+		}
+
+		:global(#trajectory[data-reveal="visible"]) .trajectory-item-content {
+			transition:
+				opacity 500ms var(--ease-standard),
+				transform 500ms var(--ease-standard);
+			transition-delay: calc(var(--item-index) * 140ms);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.trajectory-item[data-reveal] .trajectory-item-content,
+		:global(#trajectory[data-reveal]) .trajectory-item-content {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
+</style>
