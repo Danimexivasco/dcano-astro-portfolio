@@ -29,7 +29,10 @@ const iconLinkClass =
 	"group relative inline-flex size-11 items-center justify-center rounded-lg text-text hover:text-primary";
 ---
 
-<ul class:list={[["flex items-center gap-1", className]]}>
+<ul
+	class:list={[["flex items-center gap-1", className]]}
+	data-reveal-on-scroll
+>
 	{
 		socialLinks.map(({ href, label, external, icon: Icon }) => (
 			<li>
@@ -40,7 +43,7 @@ const iconLinkClass =
 					rel={external ? "noopener noreferrer" : undefined}
 					class={iconLinkClass}
 				>
-					<Icon class="size-5" />
+					<Icon class="social-draw size-5" />
 					<Tooltip text={label} />
 				</a>
 			</li>
@@ -54,7 +57,7 @@ const iconLinkClass =
 			data-error-message={t("social.emailCopyError")}
 			class:list={[["copy-email hover:cursor-pointer", iconLinkClass]]}
 		>
-			<Mail class="size-5" />
+			<Mail class="social-draw size-5" />
 			<span class="copy-email-value sr-only" data-obfuscation
 				>{CONTACT_EMAIL}</span
 			>
@@ -64,8 +67,43 @@ const iconLinkClass =
 </ul>
 
 <script>
+	import gsap from "gsap";
+	import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 	import { createToastHandlers } from "../ui/toast/utils";
 	import { createCopyEmailHandlers } from "./utils";
+
+	gsap.registerPlugin(DrawSVGPlugin);
+
+	const DRAW_SHAPES = ".social-draw :is(path, rect, circle)";
+	const canDraw =
+		typeof IntersectionObserver !== "undefined" &&
+		!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	if (canDraw) {
+		gsap.set(DRAW_SHAPES, { drawSVG: "0%" });
+
+		const playDraw = (root: Element) => {
+			gsap.fromTo(
+				root.querySelectorAll(DRAW_SHAPES),
+				{ drawSVG: "0%" },
+				{
+					drawSVG: "100%",
+					duration: 0.40,
+					ease: "power1.inOut",
+					stagger: 0.05,
+				},
+			);
+		};
+
+		for (const ul of document.querySelectorAll("[data-reveal-on-scroll]")) {
+			if (!ul.querySelector(".social-draw")) continue;
+			if (ul.getAttribute("data-reveal") === "visible") {
+				playDraw(ul);
+			} else {
+				ul.addEventListener("scrollreveal", () => playDraw(ul), { once: true });
+			}
+		}
+	}
 
 	const toastEl = document.querySelector<HTMLElement>("[data-toast]");
 	if (toastEl) {
