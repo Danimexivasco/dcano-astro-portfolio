@@ -24,7 +24,7 @@ export function resolveRowSpeed(speed?: number): number {
  */
 export function getMarqueeItemClasses(className: string = ""): string {
 	const baseClasses =
-		"group flex h-28 w-max shrink-0 items-center justify-center rounded-2xl bg-bg-subtle px-8 md:h-36 md:px-12";
+		"group flex h-28 w-max shrink-0 items-center justify-center rounded-2xl bg-bg-subtle px-8 md:h-36 md:px-12 will-change-transform";
 
 	return classNames(baseClasses, className);
 }

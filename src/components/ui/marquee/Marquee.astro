@@ -94,21 +94,28 @@ const setClasses = getMarqueeSetClasses();
 			.filter((row): row is RowRuntime => row !== null);
 		if (rows.length === 0) return;
 
-		const applyTimeScale = (factor: number) => {
-			for (const { tween } of rows) {
-				gsap
-					.timeline({ defaults: { ease: "none" } })
-					.to(tween, {
-						timeScale: factor * BOOST_TIMESCALE,
-						duration: BOOST_DURATION,
-						overwrite: true,
-					})
-					.to(
-						tween,
-						{ timeScale: factor * SETTLE_TIMESCALE, duration: SETTLE_DURATION },
-						`+=${SETTLE_DELAY}`,
-					);
+		const timeScaleRows = rows.map(({ tween }) =>
+			gsap.quickTo(tween, "timeScale", {
+				duration: BOOST_DURATION,
+				ease: "none",
+			}),
+		);
+		let factor = SETTLE_TIMESCALE;
+		const settleTimer = gsap
+			.delayedCall(BOOST_DURATION + SETTLE_DELAY, () => {
+				for (const setTimeScale of timeScaleRows) {
+					setTimeScale.tween.duration(SETTLE_DURATION);
+					setTimeScale(factor);
+				}
+			})
+			.pause();
+		const applyTimeScale = (nextFactor: number) => {
+			factor = nextFactor;
+			for (const setTimeScale of timeScaleRows) {
+				setTimeScale.tween.duration(BOOST_DURATION);
+				setTimeScale(factor * BOOST_TIMESCALE);
 			}
+			settleTimer.restart(true);
 		};
 
 		const observer = Observer.create({
@@ -130,8 +137,10 @@ const setClasses = getMarqueeSetClasses();
 
 		return () => {
 			observer.kill();
+			settleTimer.kill();
 			window.removeEventListener("resize", onResize);
 			window.removeEventListener("load", onLoad);
+			for (const setTimeScale of timeScaleRows) setTimeScale.tween.kill();
 			for (const { tween } of rows) tween.kill();
 		};
 	}
