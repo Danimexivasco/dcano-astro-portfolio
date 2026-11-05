@@ -15,7 +15,7 @@ permissions:
 jobs:
   audit:
     timeout-minutes: 5
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -31,7 +31,7 @@ jobs:
 
   install:
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: audit
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
 
   build:
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: install
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +59,7 @@ jobs:
 
   unit-tests:
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: install
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +69,10 @@ jobs:
 
   e2e-tests:
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    # Pinned runner (as are all jobs): mutable labels like ubuntu-latest break
+    # CI without a commit (ubuntu-latest moved to 26.04, Playwright 1.58 has no
+    # support for it). Bump explicitly when ready.
+    runs-on: ubuntu-24.04
     needs: [ build, unit-tests ]
     steps:
       - uses: actions/checkout@v4
