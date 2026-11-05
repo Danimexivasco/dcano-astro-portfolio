@@ -36,6 +36,7 @@ describe("getMarqueeItemClasses", () => {
 		expect(classes).toContain("h-28");
 		expect(classes).toContain("md:h-36");
 		expect(classes).toContain("shrink-0");
+		expect(classes).toContain("will-change-transform");
 	});
 
 	it("appends custom classes alongside the base classes", () => {
