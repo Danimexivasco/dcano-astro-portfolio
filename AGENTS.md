@@ -17,6 +17,7 @@ pnpm build            # Production build
 pnpm preview          # Preview built site
 pnpm test:unit        # Run unit tests (vitest run)
 pnpm test:e2e         # Run e2e tests (starts server automatically)
+pnpm test:e2e:podman  # Run e2e tests inside a Playwright container via Podman (Fedora workaround)
 pnpm test:ci          # Unit + e2e sequentially
 pnpm check            # Biome check (lint + format)
 pnpm check:write      # Biome check with auto-fix
@@ -72,6 +73,7 @@ pnpm format:write     # Biome format with auto-fix
 - E2e tests need Playwright browsers installed: `pnpm exec playwright install --with-deps`
 - E2e uses `webServer.command: "pnpm run start"` (builds then previews)
 - Port 4321 must be free when running e2e — `reuseExistingServer` is `false`, so a running `pnpm dev` makes the run fail instead of silently testing the wrong build
+- On distros where Playwright can't install browsers (e.g. Fedora, see microsoft/playwright#26482), use `pnpm test:e2e:podman` — it runs the suite inside the official Playwright image via Podman (`scripts/e2e-podman.sh`) and removes the container on any exit (failure, Ctrl+C, signal)
 - CI order: audit → install → build → unit tests → e2e tests (the build job bakes `test@example.com` into the `dist` artifact that e2e previews)
 
 ## CI

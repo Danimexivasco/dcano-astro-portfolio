@@ -19,6 +19,7 @@
 		"test": "vitest",
 		"test:unit": "vitest run",
 		"test:e2e": "playwright test",
+		"test:e2e:podman": "bash scripts/e2e-podman.sh",
 		"test:e2e:ui": "playwright test --ui",
 		"test:e2e:codegen": "playwright codegen http://localhost:4321",
 		"test:ci": "vitest run && playwright test",
