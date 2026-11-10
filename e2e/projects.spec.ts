@@ -91,7 +91,7 @@ test.describe("projects page", () => {
 				name: "Case Management & Legal Workflow",
 			}),
 		).toBeVisible();
-		await expect(page.getByText("Lawyou")).toBeVisible();
+		await expect(page.getByText("Lawyou", { exact: true })).toBeVisible();
 		await expect(page.getByRole("link", { name: "Website" })).toBeVisible();
 		await expect(
 			page.getByRole("heading", { name: "About the company" }),
