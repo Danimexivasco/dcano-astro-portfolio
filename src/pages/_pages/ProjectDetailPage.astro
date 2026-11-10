@@ -1,9 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { render } from "astro:content";
-import { ArrowLeft, External, GitHub } from "@components/icons";
+import { getCollection, render } from "astro:content";
+import { ArrowLeft, ArrowRight, GitHub, Globe } from "@components/icons";
 import { COMPANY_TYPE_LABEL_KEYS } from "@components/projects/constants";
-import { findTechIcon } from "@components/projects/utils";
+import {
+	findTechIcon,
+	getAdjacentProjects,
+	getProjectHref,
+} from "@components/projects/utils";
 import TechIcon from "@components/technologies/TechIcon.astro";
 import { Badge, Container, Link } from "@components/ui";
 import {
@@ -25,6 +29,15 @@ const translatePath = useTranslatedPath({ lang });
 const { Content } = await render(project);
 
 const typeLabel = t(COMPANY_TYPE_LABEL_KEYS[data.companyType]);
+const sortedProjects = (
+	await getCollection("projects", (entry) => entry.id.startsWith(`${lang}/`))
+)
+	.slice()
+	.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const { prev: prevProject, next: nextProject } = getAdjacentProjects(
+	sortedProjects,
+	project.id,
+);
 const hasMedia = (data.media?.length ?? 0) > 0;
 const stackItems = data.stack.map((name) => ({
 	name,
@@ -34,19 +47,14 @@ const links = [
 	data.websiteUrl && {
 		label: t("projects.detail.website"),
 		href: data.websiteUrl,
-		Icon: External,
-	},
-	data.agencyUrl && {
-		label: t("projects.detail.agency"),
-		href: data.agencyUrl,
-		Icon: External,
+		Icon: Globe,
 	},
 	data.repoUrl && {
 		label: t("projects.detail.repo"),
 		href: data.repoUrl,
 		Icon: GitHub,
 	},
-].filter(Boolean) as { label: string; href: string; Icon: typeof External }[];
+].filter(Boolean) as { label: string; href: string; Icon: typeof Globe }[];
 
 const mediaClasses =
 	"w-full rounded-2xl squircle border border-border bg-bg-subtle object-cover";
@@ -64,18 +72,43 @@ const mediaClasses =
 			{t("projects.detail.back")}
 		</Link>
 
-		<div class="flex min-h-12 items-center">
+		<div class="flex min-h-12 flex-col items-start gap-4 md:flex-row md:flex-wrap md:items-center md:gap-12">
 			<img
 				src={data.logoLight}
 				alt={`${data.companyName} logo`}
-				class="h-12 w-auto max-w-[220px] object-contain dark:hidden"
+				class="h-12 w-auto max-w-55 object-contain dark:hidden"
 			/>
 			<img
 				src={data.logoDark}
 				alt={`${data.companyName} logo`}
-				class="hidden h-12 w-auto max-w-[220px] object-contain dark:block"
+				class="hidden h-12 w-auto max-w-55 object-contain dark:block"
 			/>
-		</div>
+			{
+				(data.agencyLogoLight || data.agencyLogoDark) && (
+					<span class="flex items-center gap-2 font-mono text-xl uppercase tracking-widest text-text">
+						{t("projects.detail.from")}
+					</span>
+				)
+			}
+			{
+				data.agencyLogoLight && (
+					<img
+						src={data.agencyLogoLight}
+						alt={`${data.agencyName ?? "Agency"} logo`}
+						class="h-12 w-auto max-w-55 object-contain dark:hidden"
+					/>
+				)
+			}
+			{
+				data.agencyLogoDark && (
+					<img
+						src={data.agencyLogoDark}
+						alt={`${data.agencyName ?? "Agency"} logo`}
+						class="hidden h-12 w-auto max-w-55 object-contain dark:block"
+					/>
+				)
+			}
+    </div>
 
 		<div
 			class:list={[
@@ -111,18 +144,36 @@ const mediaClasses =
 			}
 
 			<div class="flex flex-col gap-6">
-				<Badge size="sm" casing="normal" class="w-fit whitespace-nowrap">
+				<Badge size="sm" class="w-fit whitespace-nowrap text-text">
 					{typeLabel}
 				</Badge>
 
 				<h1 class="text-h2 text-text">{data.headline}</h1>
 
-				<dl class="flex flex-col gap-5">
+				<dl class="flex flex-col gap-5 md:flex-row md:flex-wrap md:items-start md:gap-x-12 md:gap-y-6">
+					{data.companyType !== "side-project" && (
+						<div class="flex flex-col gap-1.5">
+							<dt class="font-mono text-small uppercase tracking-widest text-primary">
+								{t("projects.detail.company")}
+							</dt>
+							<dd class="text-text">
+								{
+									data.companyUrl ? (
+										<Link href={data.companyUrl} external>
+											{data.companyName}
+										</Link>
+									) : (
+										data.companyName
+									)
+								}
+							</dd>
+						</div>
+					)}
 					<div class="flex flex-col gap-1.5">
 						<dt class="font-mono text-small uppercase tracking-widest text-primary">
-							{t("projects.detail.company")}
+							{t("projects.detail.role")}
 						</dt>
-						<dd class="text-text">{data.companyName}</dd>
+						<dd class="text-text">{data.role}</dd>
 					</div>
 					<div class="flex flex-col gap-1.5">
 						<dt class="font-mono text-small uppercase tracking-widest text-primary">
@@ -130,6 +181,47 @@ const mediaClasses =
 						</dt>
 						<dd class="text-text">{data.workingYears}</dd>
 					</div>
+					{
+						data.agencyName && (
+							<div class="flex flex-col gap-1.5">
+								<dt class="font-mono text-small uppercase tracking-widest text-primary">
+									{t("projects.detail.agency")}
+								</dt>
+								<dd class="text-text">
+									{
+										data.agencyUrl ? (
+											<Link href={data.agencyUrl} external>
+												{data.agencyName}
+											</Link>
+										) : (
+											data.agencyName
+										)
+									}
+								</dd>
+							</div>
+						)
+					}
+					{
+						links.length > 0 && (
+							<div class="flex flex-col gap-2">
+								<dt class="font-mono text-small uppercase tracking-widest text-primary">
+									{t("projects.detail.links")}
+								</dt>
+								<dd>
+									<ul class="flex flex-col gap-2">
+										{links.map(({ label, href, Icon }) => (
+											<li>
+												<Link href={href} external variant="muted" class="text-small">
+													<Icon class="size-4" />
+													{label}
+												</Link>
+											</li>
+										))}
+									</ul>
+								</dd>
+							</div>
+						)
+					}
 					<div class="flex flex-col gap-2.5">
 						<dt class="font-mono text-small uppercase tracking-widest text-primary">
 							{t("projects.detail.stack")}
@@ -150,34 +242,50 @@ const mediaClasses =
 							</ul>
 						</dd>
 					</div>
-					{
-						links.length > 0 && (
-							<div class="flex flex-col gap-2.5">
-								<dt class="font-mono text-small uppercase tracking-widest text-primary">
-									{t("projects.detail.website")}
-								</dt>
-								<dd>
-									<ul class="flex flex-col gap-2">
-										{links.map(({ label, href, Icon }) => (
-											<li>
-												<Link href={href} external variant="muted" class="text-small">
-													<Icon class="size-4" />
-													{label}
-												</Link>
-											</li>
-										))}
-									</ul>
-								</dd>
-							</div>
-						)
-					}
 				</dl>
 			</div>
 		</div>
-
-		<div class:list={["project-body flex flex-col gap-6 text-text", !hasMedia && "max-w-3xl"]}>
+		
+		<div class:list={["project-body flex flex-col gap-6 text-muted", !hasMedia && "max-w-3xl"]}>
 			<Content />
 		</div>
+		{
+			(prevProject || nextProject) && (
+				<nav
+					aria-label={t("projects.detail.pagination")}
+					class="grid grid-cols-1 gap-4 md:grid-cols-2 mt-12"
+				>
+					{prevProject && (
+						<a
+							href={getProjectHref(prevProject.id.slice(lang.length + 1), lang)}
+							class="flex flex-col gap-1.5 rounded-2xl squircle border border-border bg-bg-subtle p-6 transition duration-300 ease-standard hover:shadow-card-hover dark:hover:border-text"
+						>
+							<ArrowLeft class="size-5 shrink-0" />
+							<span class="text-small text-text-muted">
+								{t("projects.detail.previous")}
+							</span>
+							<span class="flex items-center gap-2 text-xl text-text">
+								{prevProject.data.headline}
+							</span>
+						</a>
+					)}
+					{nextProject && (
+						<a
+							href={getProjectHref(nextProject.id.slice(lang.length + 1), lang)}
+							class="flex flex-col items-end gap-1.5 rounded-2xl squircle md:col-start-2 border border-border bg-bg-subtle p-6 text-right transition duration-300 ease-standard hover:shadow-card-hover dark:hover:border-text"
+						>
+							<ArrowRight class="size-5 shrink-0" />
+							<span class="text-small text-text-muted">
+								{t("projects.detail.next")}
+							</span>
+							<span class="flex items-center gap-2 text-xl text-text">
+								{nextProject.data.headline}
+							</span>
+						</a>
+					)}
+				</nav>
+			)
+		}
 	</Container>
 </BaseLayout>
 

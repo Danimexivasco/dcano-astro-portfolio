@@ -98,6 +98,20 @@ test.describe("projects page", () => {
 		).toBeVisible();
 	});
 
+	test("keeps a single detail nav card to one column instead of full width", async ({
+		page,
+	}) => {
+		await page.goto("/projects/santander");
+
+		const nav = page.getByRole("navigation", { name: "Project navigation" });
+		await expect(nav.getByRole("link")).toHaveCount(1);
+
+		const navBox = await nav.boundingBox();
+		const cardBox = await nav.getByRole("link").boundingBox();
+		expect(navBox?.width).toBeTruthy();
+		expect(cardBox?.width ?? 0).toBeLessThan((navBox?.width ?? 0) * 0.75);
+	});
+
 	test("is reachable from the header navigation", async ({ page }) => {
 		await page.goto("/");
 

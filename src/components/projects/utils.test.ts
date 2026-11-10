@@ -4,6 +4,7 @@ import {
 	createProjectsFilterHandlers,
 	findTechIcon,
 	formatShowingCount,
+	getAdjacentProjects,
 	getProjectHref,
 	getStackPreview,
 	normalizeText,
@@ -155,5 +156,30 @@ describe("findTechIcon", () => {
 	it("returns undefined for unknown technologies", () => {
 		expect(findTechIcon("Jenkins")).toBeUndefined();
 		expect(findTechIcon("")).toBeUndefined();
+	});
+});
+
+describe("getAdjacentProjects", () => {
+	const projects = [{ id: "a" }, { id: "b" }, { id: "c" }];
+
+	it("returns both neighbors for a middle project", () => {
+		expect(getAdjacentProjects(projects, "b")).toEqual({
+			prev: projects[0],
+			next: projects[2],
+		});
+	});
+
+	it("has no prev on the first and no next on the last project", () => {
+		expect(getAdjacentProjects(projects, "a").prev).toBeUndefined();
+		expect(getAdjacentProjects(projects, "a").next).toEqual(projects[1]);
+		expect(getAdjacentProjects(projects, "c").prev).toEqual(projects[1]);
+		expect(getAdjacentProjects(projects, "c").next).toBeUndefined();
+	});
+
+	it("returns no neighbors for an unknown id", () => {
+		expect(getAdjacentProjects(projects, "zzz")).toEqual({
+			prev: undefined,
+			next: undefined,
+		});
 	});
 });

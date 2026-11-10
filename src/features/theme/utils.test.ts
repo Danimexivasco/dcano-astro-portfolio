@@ -113,9 +113,11 @@ describe("theme utils", () => {
 		});
 
 		it("calls toggleTheme", () => {
+			const setItemSpy = vi.spyOn(localStorage, "setItem");
+
 			handleToggle(mockEvent);
 
-			expect(localStorage.setItem).toHaveBeenCalled();
+			expect(setItemSpy).toHaveBeenCalled();
 		});
 	});
 });

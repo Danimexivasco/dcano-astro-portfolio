@@ -16,7 +16,7 @@ function createSearchInputRoot(value: string): HTMLElement {
 describe("getSearchInputClasses", () => {
 	it("returns the shared pill input styles", () => {
 		const classes = getSearchInputClasses().split(" ");
-		expect(classes).toContain("rounded-full");
+		expect(classes).toContain("rounded-xl");
 		expect(classes).toContain("squircle");
 		expect(classes).toContain("border-border");
 		expect(classes).toContain("placeholder:text-text-muted");

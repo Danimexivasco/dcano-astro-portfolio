@@ -34,7 +34,7 @@ export function getBadgeClasses(
 	};
 
 	const sizeClasses: Record<BadgeSize, string> = {
-		sm: "px-2.5 py-0.5 text-xs",
+		sm: "px-2.5 py-1 text-xs rounded-md!",
 		md: "px-4 py-2 text-small",
 	};
 
@@ -44,7 +44,7 @@ export function getBadgeClasses(
 	};
 
 	const baseClasses =
-		"inline-flex items-center font-mono rounded-full bg-bg-subtle squircle";
+		"inline-flex items-center font-mono rounded-xl bg-bg-subtle squircle";
 
 	return classNames(
 		baseClasses,

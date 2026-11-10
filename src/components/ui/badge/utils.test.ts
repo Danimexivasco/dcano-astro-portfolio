@@ -10,7 +10,7 @@ describe("badge utils", () => {
 			expect(classes).toContain("font-mono");
 			expect(classes).toContain("uppercase");
 			expect(classes).toContain("tracking-widest");
-			expect(classes).toContain("rounded-full");
+			expect(classes).toContain("rounded-xl");
 			expect(classes).toContain("bg-bg-subtle");
 			expect(classes).toContain("squircle");
 		});
@@ -38,7 +38,7 @@ describe("badge utils", () => {
 			it("applies sm size classes", () => {
 				const classes = getBadgeClasses("primary", "sm");
 				expect(classes).toContain("px-2.5");
-				expect(classes).toContain("py-0.5");
+				expect(classes).toContain("py-1");
 				expect(classes).toContain("text-xs");
 			});
 

@@ -50,6 +50,21 @@ export function getProjectHref(slug: string, lang: Lang): string {
 	return useTranslatedPath({ lang })(`/projects/${slug}`);
 }
 
+/** Returns the neighbors of a project id in an already sorted list. */
+export function getAdjacentProjects<T extends { id: string }>(
+	projects: T[],
+	id: string,
+): { prev: T | undefined; next: T | undefined } {
+	const index = projects.findIndex((project) => project.id === id);
+	return {
+		prev: index > 0 ? projects[index - 1] : undefined,
+		next:
+			index !== -1 && index < projects.length - 1
+				? projects[index + 1]
+				: undefined,
+	};
+}
+
 export function createProjectsFilterHandlers(
 	root: Element,
 ): ProjectsFilterHandlers | null {
