@@ -94,7 +94,7 @@ export const ui = {
 		"social.emailCopied": "{email} copiado al portapapeles",
 		"social.emailCopyError": "No se pudo copiar la dirección de correo",
 		"footer.madeWith": "Hecho con",
-		"footer.madeBy": "po @danimexivasco",
+		"footer.madeBy": "por @danimexivasco",
 		"footer.heartLabel": "Me gusta",
 		"about.placeholder": "Esta página estará disponible pronto.",
 		"technologies.heading": "Tecnologías",

@@ -34,7 +34,7 @@ test.describe("footer", () => {
 
 		await expect(footer).toBeVisible();
 		await expect(footer).toContainText("Hecho con");
-		await expect(footer).toContainText("po @danimexivasco");
+		await expect(footer).toContainText("por @danimexivasco");
 		await expect(footer.locator("svg.lucide-heart")).toBeVisible();
 		await expect(
 			footer.getByRole("link", { name: "LinkedIn" }),
