@@ -2,12 +2,16 @@ import { type Lang, useTranslatedPath } from "@features/i18n";
 import { TECHNOLOGY_SECTIONS } from "../technologies/utils";
 import type { ProjectsFilterHandlers } from "./types";
 
+/** Stack names whose icon file matches the name exactly, without a catalog entry. */
+const STACK_ONLY_ICONS = new Set(["electron", "jenkins", "rust"]);
+
 /** Finds the tech icon file for a stack name from the content collection (case-insensitive). */
 export function findTechIcon(name: string): string | undefined {
 	const target = name.trim().toLowerCase();
-	return TECHNOLOGY_SECTIONS.flatMap((section) => section.items).find(
+	const icon = TECHNOLOGY_SECTIONS.flatMap((section) => section.items).find(
 		(tech) => tech.name.toLowerCase() === target,
 	)?.icon;
+	return icon ?? (STACK_ONLY_ICONS.has(target) ? target : undefined);
 }
 
 export function normalizeText(text: string): string {

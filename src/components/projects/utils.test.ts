@@ -140,8 +140,13 @@ describe("findTechIcon", () => {
 		expect(findTechIcon("  React ")).toBe("react");
 	});
 
+	it("resolves stack-only icons without a catalog entry", () => {
+		expect(findTechIcon("Rust")).toBe("rust");
+		expect(findTechIcon("Jenkins")).toBe("jenkins");
+		expect(findTechIcon("Electron")).toBe("electron");
+	});
+
 	it("returns undefined for unknown technologies", () => {
-		expect(findTechIcon("Jenkins")).toBeUndefined();
 		expect(findTechIcon("")).toBeUndefined();
 	});
 });
