@@ -11,7 +11,9 @@ import {
 import TechIcon from "@components/technologies/TechIcon.astro";
 import { Badge, Container, Link } from "@components/ui";
 import {
+	DEFAULT_LOCALE,
 	getLangFromUrl,
+	LOCALES,
 	useTranslatedPath,
 	useTranslations,
 } from "@features/i18n";
@@ -29,6 +31,13 @@ const translatePath = useTranslatedPath({ lang });
 const { Content } = await render(project);
 
 const typeLabel = t(COMPANY_TYPE_LABEL_KEYS[data.companyType]);
+const slug = project.id.slice(lang.length + 1);
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const localizedUrl = (locale: (typeof LOCALES)[number]) =>
+	new URL(getProjectHref(slug, locale), siteUrl).href;
+const ogImageSrc =
+	data.media?.find((item) => item.type === "image")?.src ?? data.logoLight;
+const ogImage = ogImageSrc ? new URL(ogImageSrc, siteUrl).href : undefined;
 const sortedProjects = (
 	await getCollection("projects", (entry) => entry.id.startsWith(`${lang}/`))
 )
@@ -57,10 +66,35 @@ const links = [
 ].filter(Boolean) as { label: string; href: string; Icon: typeof Globe }[];
 
 const mediaClasses =
-	"w-full rounded-2xl squircle border border-border bg-bg-subtle object-cover";
+	"aspect-video w-full rounded-2xl squircle border border-border bg-bg-subtle object-cover";
+const mediaAlt = (alt?: string) =>
+	alt ?? `${data.companyName} — ${data.headline}`;
 ---
 
 <BaseLayout title={data.companyName} description={data.headline}>
+	<Fragment slot="head">
+		<link rel="canonical" href={localizedUrl(lang)} />
+		{
+			LOCALES.map((l) => (
+				<link rel="alternate" hreflang={l} href={localizedUrl(l)} />
+			))
+		}
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={localizedUrl(DEFAULT_LOCALE)}
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={localizedUrl(lang)} />
+		<meta property="og:title" content={data.headline} />
+		<meta property="og:description" content={data.companyName} />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+		<meta
+			name="twitter:card"
+			content={ogImage ? "summary_large_image" : "summary"}
+		/>
+	</Fragment>
 	<Container class="flex flex-col gap-10 py-12 md:gap-14 md:py-16">
 		<Link
 			href={translatePath("/projects")}
@@ -72,17 +106,22 @@ const mediaClasses =
 			{t("projects.detail.back")}
 		</Link>
 
-		<div class="flex min-h-12 flex-col items-start gap-4 md:flex-row md:flex-wrap md:items-center md:gap-12">
-			<img
-				src={data.logoLight}
-				alt={`${data.companyName} logo`}
-				class="h-12 w-auto max-w-55 object-contain dark:hidden"
-			/>
-			<img
-				src={data.logoDark}
-				alt={`${data.companyName} logo`}
-				class="hidden h-12 w-auto max-w-55 object-contain dark:block"
-			/>
+		{(data.hasLogo || data.agencyLogoLight || data.agencyLogoDark) && (
+			<div class="flex min-h-12 flex-col items-start gap-4 md:flex-row md:flex-wrap md:items-center md:gap-12">
+				{data.hasLogo && (
+					<>
+						<img
+							src={data.logoLight}
+							alt={`${data.companyName} logo`}
+							class="h-12 w-auto max-w-55 object-contain dark:hidden"
+						/>
+						<img
+							src={data.logoDark}
+							alt={`${data.companyName} logo`}
+							class="hidden h-12 w-auto max-w-55 object-contain dark:block"
+						/>
+					</>
+				)}
 			{
 				(data.agencyLogoLight || data.agencyLogoDark) && (
 					<span class="flex items-center gap-2 font-mono text-xl uppercase tracking-widest text-text">
@@ -109,6 +148,7 @@ const mediaClasses =
 				)
 			}
     </div>
+		)}
 
 		<div
 			class:list={[
@@ -116,34 +156,8 @@ const mediaClasses =
 				hasMedia ? "lg:grid-cols-[3fr_2fr]" : "max-w-3xl",
 			]}
 		>
-			{
-				hasMedia && (
-					<div class="flex flex-col gap-4">
-						{data.media?.map((item) =>
-							item.type === "video" ? (
-								<video
-									controls
-									src={item.src}
-									poster={item.poster}
-									class={mediaClasses}
-								>
-									<track kind="captions" />
-								</video>
-							) : (
-								<img
-									src={item.src}
-									alt={item.alt ?? ""}
-									loading="lazy"
-									decoding="async"
-									class={mediaClasses}
-								/>
-							),
-						)}
-					</div>
-				)
-			}
-
-			<div class="flex flex-col gap-6">
+			<div class="flex flex-col gap-10 md:gap-14">
+				<div class="flex flex-col gap-6">
 				<Badge size="sm" class="w-fit whitespace-nowrap text-text">
 					{typeLabel}
 				</Badge>
@@ -243,12 +257,38 @@ const mediaClasses =
 						</dd>
 					</div>
 				</dl>
+				</div>
+			<div class="project-body flex flex-col gap-6 text-muted">
+				<Content />
 			</div>
-		</div>
-		
-		<div class:list={["project-body flex flex-col gap-6 text-muted", !hasMedia && "max-w-3xl"]}>
-			<Content />
-		</div>
+				</div>
+
+				{
+					hasMedia && (
+						<div class="flex flex-col gap-4 self-start lg:sticky lg:top-24">
+							{data.media?.map((item) =>
+								item.type === "video" ? (
+									<video
+										controls
+										preload="metadata"
+										src={item.src}
+										poster={item.poster}
+										class={mediaClasses}
+									/>
+								) : (
+									<img
+										src={item.src}
+										alt={mediaAlt(item.alt)}
+										loading="lazy"
+										decoding="async"
+										class={mediaClasses}
+									/>
+								),
+							)}
+						</div>
+					)
+				}
+			</div>
 		{
 			(prevProject || nextProject) && (
 				<nav

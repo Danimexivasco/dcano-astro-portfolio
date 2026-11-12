@@ -5,8 +5,9 @@ import { COMPANY_TYPES } from "./components/projects/constants";
 const projects = defineCollection({
 	loader: glob({ pattern: "**/*.mdx", base: "./src/content/projects" }),
 	schema: z.object({
-		logoLight: z.string(),
-		logoDark: z.string(),
+		hasLogo: z.boolean().default(true),
+		logoLight: z.string().optional(),
+		logoDark: z.string().optional(),
 		companyType: z.enum(COMPANY_TYPES),
 		companyName: z.string(),
 		workingYears: z.string(),

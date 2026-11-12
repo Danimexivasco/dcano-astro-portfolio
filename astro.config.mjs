@@ -8,6 +8,7 @@ import { DEFAULT_LOCALE, LOCALES } from "./src/features/i18n/constants";
 
 // https://astro.build/config
 export default defineConfig({
+	site: "https://dcano.dev",
 	vite: {
 		plugins: [tailwindcss()],
 	},

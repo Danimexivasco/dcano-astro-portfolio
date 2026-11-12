@@ -8,8 +8,6 @@ export type ProjectListItem = {
 	workingYears: string;
 	headline: string;
 	stack: string[];
-	logoLight: string;
-	logoDark: string;
 	websiteUrl?: string;
 	repoUrl?: string;
 };
