@@ -5,7 +5,7 @@ import { Link } from "@components/ui/link";
 import { type Lang, useTranslations } from "@features/i18n";
 import { COMPANY_TYPE_LABEL_KEYS } from "./constants";
 import type { ProjectListItem } from "./types";
-import { getProjectHref, getStackPreview } from "./utils";
+import { getProjectHref } from "./utils";
 
 export type Props = {
 	project: ProjectListItem;
@@ -16,12 +16,12 @@ const { project, lang } = Astro.props;
 const t = useTranslations({ lang });
 
 const typeLabel = t(COMPANY_TYPE_LABEL_KEYS[project.companyType]);
-const stackPreview = getStackPreview(project.stack);
 const searchText = [
 	project.headline,
 	project.companyName,
 	typeLabel,
 	...project.stack,
+	...project.tags,
 ].join(" ");
 const cardClasses =
 	"bg-bg dark:bg-bg-subtle/50 rounded-2xl squircle shadow-card transition duration-300 ease-standard dark:border dark:border-border/50 hover:shadow-card-hover hover:-translate-y-0.5 p-6 flex flex-col gap-4";
@@ -35,7 +35,7 @@ const cardClasses =
 >
 	<div class="flex items-center justify-between gap-4">
 		<p class="font-mono text-primary uppercase">{project.companyName}</p>
-		<Badge size="sm" casing="normal" class="whitespace-nowrap">{typeLabel}</Badge>
+		<Badge size="sm" class="whitespace-nowrap text-text">{typeLabel}</Badge>
 	</div>
 	<div class="flex flex-col gap-1">
 		<h3 class="text-lg text-text">
@@ -51,16 +51,17 @@ const cardClasses =
 		<p class="font-mono text-small text-muted">{project.workingYears}</p>
 	</div>
 	<div class="mt-auto flex flex-col gap-4">
-		<ul class="flex flex-wrap gap-2" aria-label={t("projects.stackLabel")}>
-			{
-				stackPreview.map((tech) => (
-					<li>
-						<Badge variant="muted" size="sm" casing="normal" class="font-mono">
-							{tech}
-						</Badge>
-					</li>
-				))
-			}
+		<ul class="flex flex-wrap gap-2" aria-label={t("projects.tagsLabel")}>
+      {
+        project.tags.map((tag) => (
+        <li>
+          <Badge variant="muted" size="sm" casing="normal" class="font-mono">
+            <span class="text-[0.8rem] mr-0.5">#</span>
+            {tag}
+          </Badge>
+        </li>
+        ))
+      }
 		</ul>
 		<hr class="border-border" />
 		<Link

@@ -1,5 +1,14 @@
 import { type Lang, useTranslatedPath } from "@features/i18n";
+import { TECHNOLOGY_SECTIONS } from "../technologies/utils";
 import type { ProjectsFilterHandlers } from "./types";
+
+/** Finds the tech icon file for a stack name from the content collection (case-insensitive). */
+export function findTechIcon(name: string): string | undefined {
+	const target = name.trim().toLowerCase();
+	return TECHNOLOGY_SECTIONS.flatMap((section) => section.items).find(
+		(tech) => tech.name.toLowerCase() === target,
+	)?.icon;
+}
 
 export function normalizeText(text: string): string {
 	return text
@@ -25,10 +34,6 @@ export function cardMatches(
 		.every((token) => haystack.includes(token));
 }
 
-export function getStackPreview(stack: string[], max: number = 4): string[] {
-	return stack.slice(0, max);
-}
-
 export function formatShowingCount(
 	count: number,
 	one: string,
@@ -39,6 +44,21 @@ export function formatShowingCount(
 
 export function getProjectHref(slug: string, lang: Lang): string {
 	return useTranslatedPath({ lang })(`/projects/${slug}`);
+}
+
+/** Returns the neighbors of a project id in an already sorted list. */
+export function getAdjacentProjects<T extends { id: string }>(
+	projects: T[],
+	id: string,
+): { prev: T | undefined; next: T | undefined } {
+	const index = projects.findIndex((project) => project.id === id);
+	return {
+		prev: index > 0 ? projects[index - 1] : undefined,
+		next:
+			index !== -1 && index < projects.length - 1
+				? projects[index + 1]
+				: undefined,
+	};
 }
 
 export function createProjectsFilterHandlers(

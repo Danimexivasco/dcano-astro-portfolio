@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
 	cardMatches,
 	createProjectsFilterHandlers,
+	findTechIcon,
 	formatShowingCount,
+	getAdjacentProjects,
 	getProjectHref,
-	getStackPreview,
 	normalizeText,
 } from "./utils";
 
@@ -41,18 +42,6 @@ describe("cardMatches", () => {
 		expect(
 			cardMatches("gov", "gestión de licitaciones", "all", "GESTION"),
 		).toBe(true);
-	});
-});
-
-describe("getStackPreview", () => {
-	it("returns at most the requested number of chips", () => {
-		expect(getStackPreview(["a", "b", "c", "d", "e"])).toEqual([
-			"a",
-			"b",
-			"c",
-			"d",
-		]);
-		expect(getStackPreview(["a", "b"], 4)).toEqual(["a", "b"]);
 	});
 });
 
@@ -141,5 +130,43 @@ describe("createProjectsFilterHandlers", () => {
 		input.dispatchEvent(new Event("input", { bubbles: true }));
 		expect(empty?.hidden).toBe(true);
 		handlers?.destroy();
+	});
+});
+
+describe("findTechIcon", () => {
+	it("matches catalog names case-insensitively", () => {
+		expect(findTechIcon("Next.js")).toBe("next");
+		expect(findTechIcon("Api")).toBe("api");
+		expect(findTechIcon("  React ")).toBe("react");
+	});
+
+	it("returns undefined for unknown technologies", () => {
+		expect(findTechIcon("Jenkins")).toBeUndefined();
+		expect(findTechIcon("")).toBeUndefined();
+	});
+});
+
+describe("getAdjacentProjects", () => {
+	const projects = [{ id: "a" }, { id: "b" }, { id: "c" }];
+
+	it("returns both neighbors for a middle project", () => {
+		expect(getAdjacentProjects(projects, "b")).toEqual({
+			prev: projects[0],
+			next: projects[2],
+		});
+	});
+
+	it("has no prev on the first and no next on the last project", () => {
+		expect(getAdjacentProjects(projects, "a").prev).toBeUndefined();
+		expect(getAdjacentProjects(projects, "a").next).toEqual(projects[1]);
+		expect(getAdjacentProjects(projects, "c").prev).toEqual(projects[1]);
+		expect(getAdjacentProjects(projects, "c").next).toBeUndefined();
+	});
+
+	it("returns no neighbors for an unknown id", () => {
+		expect(getAdjacentProjects(projects, "zzz")).toEqual({
+			prev: undefined,
+			next: undefined,
+		});
 	});
 });

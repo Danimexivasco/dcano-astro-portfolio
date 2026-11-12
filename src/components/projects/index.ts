@@ -14,8 +14,8 @@ export type {
 export {
 	cardMatches,
 	createProjectsFilterHandlers,
+	findTechIcon,
 	formatShowingCount,
 	getProjectHref,
-	getStackPreview,
 	normalizeText,
 } from "./utils";

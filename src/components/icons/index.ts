@@ -1,9 +1,11 @@
+export { default as ArrowLeft } from "./ArrowLeft.astro";
 export { default as ArrowRight } from "./ArrowRight.astro";
 export { default as Check } from "./Check.astro";
 export { default as Close } from "./Close.astro";
 export { default as Download } from "./Download.astro";
 export { default as External } from "./External.astro";
 export { default as GitHub } from "./GitHub.astro";
+export { default as Globe } from "./Globe.astro";
 export { default as Hamburger } from "./Hamburger.astro";
 export { default as Heart } from "./Heart.astro";
 export { default as Icon } from "./Icon.astro";

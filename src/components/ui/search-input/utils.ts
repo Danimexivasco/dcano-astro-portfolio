@@ -2,7 +2,7 @@ import { classNames } from "src/utils/classNames";
 import type { SearchInputHandlers } from "./types";
 
 const inputBaseClasses =
-	"w-full appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden rounded-full squircle border border-border bg-bg py-2 pl-10 pr-10 text-small text-text placeholder:text-text-muted focus:border-primary";
+	"w-full appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden rounded-xl squircle border border-border bg-bg py-2 pl-10 pr-4 text-small text-text placeholder:text-text-muted focus:border-primary";
 
 export function getSearchInputClasses(className: string = ""): string {
 	return classNames(inputBaseClasses, className);
