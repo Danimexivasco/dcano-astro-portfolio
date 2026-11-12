@@ -34,10 +34,6 @@ export function cardMatches(
 		.every((token) => haystack.includes(token));
 }
 
-export function getStackPreview(stack: string[], max: number = 4): string[] {
-	return stack.slice(0, max);
-}
-
 export function formatShowingCount(
 	count: number,
 	one: string,

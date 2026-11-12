@@ -6,7 +6,6 @@ import {
 	formatShowingCount,
 	getAdjacentProjects,
 	getProjectHref,
-	getStackPreview,
 	normalizeText,
 } from "./utils";
 
@@ -43,18 +42,6 @@ describe("cardMatches", () => {
 		expect(
 			cardMatches("gov", "gestión de licitaciones", "all", "GESTION"),
 		).toBe(true);
-	});
-});
-
-describe("getStackPreview", () => {
-	it("returns at most the requested number of chips", () => {
-		expect(getStackPreview(["a", "b", "c", "d", "e"])).toEqual([
-			"a",
-			"b",
-			"c",
-			"d",
-		]);
-		expect(getStackPreview(["a", "b"], 4)).toEqual(["a", "b"]);
 	});
 });
 

@@ -17,6 +17,5 @@ export {
 	findTechIcon,
 	formatShowingCount,
 	getProjectHref,
-	getStackPreview,
 	normalizeText,
 } from "./utils";

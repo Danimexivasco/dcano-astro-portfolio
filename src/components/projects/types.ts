@@ -8,6 +8,7 @@ export type ProjectListItem = {
 	workingYears: string;
 	headline: string;
 	stack: string[];
+	tags: string[];
 	websiteUrl?: string;
 	repoUrl?: string;
 };
