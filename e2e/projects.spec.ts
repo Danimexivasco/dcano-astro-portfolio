@@ -62,6 +62,17 @@ test.describe("projects page", () => {
 		await expect(page.getByText(showing(totalProjects))).toBeVisible();
 	});
 
+	test("Ctrl/Cmd+K focuses the search input and shows the shortcut hint", async ({
+		page,
+	}) => {
+		await page.goto("/projects");
+
+		await expect(page.locator("[data-search-shortcut]")).toBeVisible();
+		await page.keyboard.press("ControlOrMeta+K");
+
+		await expect(page.getByRole("searchbox")).toBeFocused();
+	});
+
 	test("shows an empty state when nothing matches", async ({ page }) => {
 		await page.goto("/projects");
 

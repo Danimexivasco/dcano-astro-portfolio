@@ -46,9 +46,18 @@ const hasValue = value !== "";
 		autocomplete="off"
 		placeholder={placeholder}
 		aria-label={ariaLabel ?? placeholder}
+		aria-keyshortcuts="Control+K Meta+K"
 		class={inputClasses}
 		{...rest}
 	/>
+	<kbd
+		data-search-shortcut
+		aria-hidden="true"
+		class="pointer-events-none absolute right-3 top-1/2 max-md:hidden -translate-y-1/2 rounded-md border border-border bg-bg-subtle px-1.5 py-0.5 font-mono text-[10px] leading-none text-text-muted"
+		hidden={hasValue ? true : undefined}
+	>
+		Ctrl+k
+	</kbd>
 	<button
 		type="button"
 		data-search-clear

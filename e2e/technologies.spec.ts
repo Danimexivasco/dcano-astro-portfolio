@@ -142,6 +142,21 @@ test.describe("technologies section", () => {
 		await expect(filter).toBeFocused();
 	});
 
+	test("Ctrl/Cmd+K focuses the filter only while the modal is open", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const unlock = page.getByRole("button", { name: "See all" });
+		const filter = page.locator("#technologies-modal [data-modal-filter]");
+
+		await page.keyboard.press("ControlOrMeta+K");
+		await expect(filter).not.toBeFocused();
+
+		await unlock.click();
+		await page.keyboard.press("ControlOrMeta+K");
+		await expect(filter).toBeFocused();
+	});
+
 	test("filters technologies by text and resets the filter on close", async ({
 		page,
 	}) => {
