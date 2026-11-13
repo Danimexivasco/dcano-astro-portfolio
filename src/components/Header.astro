@@ -15,11 +15,12 @@ const translatePath = useTranslatedPath({ lang });
 const t = useTranslations({ lang });
 ---
 
-<div class="sticky top-0 z-50 px-horizontal py-4">
+<div class="sticky top-0 z-50 px-horizontal py-4 pointer-events-none">
+	<!-- pointer-events-auto: the header box blocks clicks on content behind it; the wrapper around it stays click-through -->
 	<header
 		id="site-header"
 		data-scrolled="false"
-		class="flex items-center justify-between gap-4 px-4 py-4 mx-auto max-w-xl"
+		class="flex items-center justify-between gap-4 px-4 py-4 mx-auto max-w-xl pointer-events-auto"
 	>
 		<a href={translatePath("/")} aria-label="Dcano Portfolio Home">
 			<Logo class="w-18 h-auto" />
@@ -76,7 +77,7 @@ const t = useTranslations({ lang });
 			))}
 		</ul>
 	</nav>
-	<div class="flex items-center gap-8">
+	<div class="flex items-center gap-8 mt-12">
 		<LanguagePicker variant="toggle" />
 		<ThemeSwitcher />
 	</div>
