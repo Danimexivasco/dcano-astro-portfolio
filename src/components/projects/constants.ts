@@ -9,6 +9,7 @@ export const COMPANY_TYPES = [
 	"ngo",
 	"side-project",
 	"startup",
+	"open-source",
 ] as const;
 
 export type CompanyType = (typeof COMPANY_TYPES)[number];
@@ -32,6 +33,7 @@ export const FILTER_TAGS: FilterTag[] = [
 	{ id: "bank", labelKey: "projects.filter.bank" },
 	{ id: "ngo", labelKey: "projects.filter.ngo" },
 	{ id: "side-project", labelKey: "projects.filter.sideProject" },
+	{ id: "open-source", labelKey: "projects.filter.openSource" },
 ];
 
 export const COMPANY_TYPE_LABEL_KEYS: Record<CompanyType, TranslationKey> = {
@@ -43,4 +45,5 @@ export const COMPANY_TYPE_LABEL_KEYS: Record<CompanyType, TranslationKey> = {
 	ngo: "projects.filter.ngo",
 	"side-project": "projects.filter.sideProject",
 	startup: "projects.filter.startup",
+	"open-source": "projects.filter.openSource",
 };

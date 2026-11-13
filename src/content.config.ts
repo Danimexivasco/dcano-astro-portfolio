@@ -8,7 +8,7 @@ const projects = defineCollection({
 		hasLogo: z.boolean().default(true),
 		logoLight: z.string().optional(),
 		logoDark: z.string().optional(),
-		companyType: z.enum(COMPANY_TYPES),
+		companyType: z.array(z.enum(COMPANY_TYPES)).min(1),
 		companyName: z.string(),
 		workingYears: z.string(),
 		role: z.string(),

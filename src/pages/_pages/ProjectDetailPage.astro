@@ -30,7 +30,9 @@ const t = useTranslations({ lang });
 const translatePath = useTranslatedPath({ lang });
 const { Content } = await render(project);
 
-const typeLabel = t(COMPANY_TYPE_LABEL_KEYS[data.companyType]);
+const typeLabels = data.companyType.map((type) =>
+	t(COMPANY_TYPE_LABEL_KEYS[type]),
+);
 const slug = project.id.slice(lang.length + 1);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const localizedUrl = (locale: (typeof LOCALES)[number]) =>
@@ -158,14 +160,19 @@ const mediaAlt = (alt?: string) =>
 		>
 			<div class="flex flex-col gap-10 md:gap-14">
 				<div class="flex flex-col gap-6">
-				<Badge size="sm" class="w-fit whitespace-nowrap text-text">
-					{typeLabel}
-				</Badge>
+				<div class="flex w-fit flex-wrap gap-2">
+					{typeLabels.map((label) => (
+						<Badge size="sm" class="whitespace-nowrap text-text">
+							{label}
+						</Badge>
+					))}
+				</div>
 
 				<h1 class="text-h2 text-text">{data.headline}</h1>
 
 				<dl class="flex flex-col gap-5 md:flex-row md:flex-wrap md:items-start md:gap-x-12 md:gap-y-6">
-					{data.companyType !== "side-project" && (
+					{!data.companyType.includes("side-project") &&
+						!data.companyType.includes("open-source") && (
 						<div class="flex flex-col gap-1.5">
 							<dt class="font-mono text-small uppercase tracking-widest text-primary">
 								{t("projects.detail.company")}

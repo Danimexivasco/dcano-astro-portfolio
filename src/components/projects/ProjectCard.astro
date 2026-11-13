@@ -15,11 +15,14 @@ export type Props = {
 const { project, lang } = Astro.props;
 const t = useTranslations({ lang });
 
-const typeLabel = t(COMPANY_TYPE_LABEL_KEYS[project.companyType]);
+const typeLabels = project.companyType.map((type) =>
+	t(COMPANY_TYPE_LABEL_KEYS[type]),
+);
+const typeLabel = typeLabels[0];
 const searchText = [
 	project.headline,
 	project.companyName,
-	typeLabel,
+	...typeLabels,
 	...project.stack,
 	...project.tags,
 ].join(" ");
@@ -30,7 +33,7 @@ const cardClasses =
 <article
 	class={cardClasses}
 	data-project-card
-	data-tags={project.companyType}
+	data-tags={project.companyType.join(",")}
 	data-search-text={searchText}
 >
 	<div class="flex items-center justify-between gap-4">

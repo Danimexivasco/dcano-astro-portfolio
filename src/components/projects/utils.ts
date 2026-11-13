@@ -27,7 +27,7 @@ export function cardMatches(
 	activeTag: string,
 	query: string,
 ): boolean {
-	if (activeTag !== "all" && tag !== activeTag) return false;
+	if (activeTag !== "all" && !tag.split(",").includes(activeTag)) return false;
 
 	const normalizedQuery = normalizeText(query).trim();
 	if (normalizedQuery === "") return true;

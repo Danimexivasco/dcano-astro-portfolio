@@ -5,12 +5,17 @@ import { expect, test } from "@playwright/test";
 const projectsDir = "src/content/projects/en";
 const projectFiles = readdirSync(projectsDir).filter((f) => f.endsWith(".mdx"));
 const totalProjects = projectFiles.length;
+const typesIn = (f: string) =>
+	(
+		readFileSync(`${projectsDir}/${f}`, "utf8").match(
+			/companyType:\n((?:\s+- .*\n)+)/,
+		)?.[1] ?? ""
+	)
+		.split("\n")
+		.map((line) => line.trim().replace(/^-\s*/, ""))
+		.filter(Boolean);
 const countByType = (type: string) =>
-	projectFiles.filter((f) =>
-		readFileSync(`${projectsDir}/${f}`, "utf8").includes(
-			`companyType: ${type}`,
-		),
-	).length;
+	projectFiles.filter((f) => typesIn(f).includes(type)).length;
 const govCount = countByType("gov");
 const showing = (n: number) => `Showing ${n} project${n === 1 ? "" : "s"}`;
 const mostrando = (n: number) => `Mostrando ${n} proyecto${n === 1 ? "" : "s"}`;

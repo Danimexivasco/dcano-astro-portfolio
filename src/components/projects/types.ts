@@ -3,7 +3,7 @@ import type { CompanyType } from "./constants";
 export type ProjectListItem = {
 	id: string;
 	slug: string;
-	companyType: CompanyType;
+	companyType: CompanyType[];
 	companyName: string;
 	workingYears: string;
 	headline: string;

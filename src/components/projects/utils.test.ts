@@ -26,6 +26,20 @@ describe("cardMatches", () => {
 		expect(cardMatches("b2b", "lawyou", "gov", "")).toBe(false);
 	});
 
+	it("matches when any of the comma-separated tags is active", () => {
+		expect(cardMatches("gov,open-source", "cwa", "gov", "")).toBe(true);
+		expect(
+			cardMatches(
+				"open-source,side-project",
+				"cve depguard",
+				"open-source",
+				"",
+			),
+		).toBe(true);
+		expect(cardMatches("gov,open-source", "cwa", "b2b", "")).toBe(false);
+		expect(cardMatches("", "placsp tender", "gov", "")).toBe(false);
+	});
+
 	it("requires every query token to match the search text", () => {
 		expect(cardMatches("saas", "avrios d3 canvas", "all", "d3 can")).toBe(true);
 		expect(cardMatches("saas", "avrios d3 canvas", "all", "d3 wasm")).toBe(
