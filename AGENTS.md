@@ -32,6 +32,7 @@ pnpm format:write     # Biome format with auto-fix
 - `*.astro` files: Biome relaxes `useConst`, `useImportType`, `noUnusedVariables`, `noUnusedImports`
 - Pre-commit hook runs `biome check --write` on staged `*.{js,ts,jsx,tsx,astro,json,css}`
 - Commit messages must be conventional (`feat:`, `fix:`, `chore:`, etc.) — enforced by commitlint
+- Commit message body lines must be at most 100 characters (`body-max-line-length`, from `@commitlint/config-conventional`)
 
 ## Project structure
 
