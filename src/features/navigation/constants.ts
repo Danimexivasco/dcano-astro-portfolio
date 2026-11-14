@@ -8,8 +8,8 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
 	{ path: "/", labelKey: "nav.home", showInNav: true },
-	{ path: "about", labelKey: "nav.about", showInNav: true },
 	{ path: "projects", labelKey: "nav.projects", showInNav: true },
+	{ path: "about", labelKey: "nav.about", showInNav: true },
 	{
 		path: "design-system",
 		labelKey: "design-system.title",
