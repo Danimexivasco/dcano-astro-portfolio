@@ -1,10 +1,10 @@
-import type { CompanyType } from "./constants";
+import type { ProjectType } from "./constants";
 
 export type ProjectListItem = {
 	id: string;
 	slug: string;
-	companyType: CompanyType[];
-	companyName: string;
+	projectType: ProjectType[];
+	clientName: string;
 	workingYears: string;
 	headline: string;
 	stack: string[];

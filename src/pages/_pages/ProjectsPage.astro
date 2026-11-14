@@ -19,8 +19,8 @@ const projects: ProjectListItem[] = entries
 	.map((entry) => ({
 		id: entry.id,
 		slug: entry.id.slice(lang.length + 1),
-		companyType: entry.data.companyType,
-		companyName: entry.data.companyName,
+		projectType: entry.data.projectType,
+		clientName: entry.data.clientName,
 		workingYears: entry.data.workingYears,
 		headline: entry.data.headline,
 		stack: entry.data.stack,

@@ -1,6 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
-import { COMPANY_TYPES } from "./components/projects/constants";
+import { PROJECT_TYPES } from "./components/projects/constants";
 
 const projects = defineCollection({
 	loader: glob({ pattern: "**/*.mdx", base: "./src/content/projects" }),
@@ -8,15 +8,15 @@ const projects = defineCollection({
 		hasLogo: z.boolean().default(true),
 		logoLight: z.string().optional(),
 		logoDark: z.string().optional(),
-		companyType: z.array(z.enum(COMPANY_TYPES)).min(1),
-		companyName: z.string(),
+		projectType: z.array(z.enum(PROJECT_TYPES)).min(1),
+		clientName: z.string(),
 		workingYears: z.string(),
 		role: z.string(),
 		headline: z.string(),
 		stack: z.array(z.string()),
 		tags: z.array(z.string()).min(3),
 		websiteUrl: z.string().url().optional(),
-		companyUrl: z.string().url().optional(),
+		clientUrl: z.string().url().optional(),
 		agencyName: z.string().optional(),
 		agencyLogoLight: z.string().optional(),
 		agencyLogoDark: z.string().optional(),

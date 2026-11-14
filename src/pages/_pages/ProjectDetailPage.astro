@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
 import { ArrowLeft, ArrowRight, GitHub, Globe } from "@components/icons";
-import { COMPANY_TYPE_LABEL_KEYS } from "@components/projects/constants";
+import { PROJECT_TYPE_LABEL_KEYS } from "@components/projects/constants";
 import {
 	findTechIcon,
 	getAdjacentProjects,
@@ -30,8 +30,8 @@ const t = useTranslations({ lang });
 const translatePath = useTranslatedPath({ lang });
 const { Content } = await render(project);
 
-const typeLabels = data.companyType.map((type) =>
-	t(COMPANY_TYPE_LABEL_KEYS[type]),
+const typeLabels = data.projectType.map((type) =>
+	t(PROJECT_TYPE_LABEL_KEYS[type]),
 );
 const slug = project.id.slice(lang.length + 1);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
@@ -70,10 +70,10 @@ const links = [
 const mediaClasses =
 	"aspect-video w-full rounded-2xl squircle border border-border bg-bg-subtle object-cover";
 const mediaAlt = (alt?: string) =>
-	alt ?? `${data.companyName} — ${data.headline}`;
+	alt ?? `${data.clientName} — ${data.headline}`;
 ---
 
-<BaseLayout title={data.companyName} description={data.headline}>
+<BaseLayout title={data.clientName} description={data.headline}>
 	<Fragment slot="head">
 		<link rel="canonical" href={localizedUrl(lang)} />
 		{
@@ -89,7 +89,7 @@ const mediaAlt = (alt?: string) =>
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={localizedUrl(lang)} />
 		<meta property="og:title" content={data.headline} />
-		<meta property="og:description" content={data.companyName} />
+		<meta property="og:description" content={data.clientName} />
 		{ogImage && <meta property="og:image" content={ogImage} />}
 		<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
 		<meta
@@ -114,12 +114,12 @@ const mediaAlt = (alt?: string) =>
 					<>
 						<img
 							src={data.logoLight}
-							alt={`${data.companyName} logo`}
+							alt={`${data.clientName} logo`}
 							class="h-12 w-auto max-w-55 object-contain dark:hidden"
 						/>
 						<img
 							src={data.logoDark}
-							alt={`${data.companyName} logo`}
+							alt={`${data.clientName} logo`}
 							class="hidden h-12 w-auto max-w-55 object-contain dark:block"
 						/>
 					</>
@@ -171,20 +171,20 @@ const mediaAlt = (alt?: string) =>
 				<h1 class="text-h2 text-text">{data.headline}</h1>
 
 				<dl class="flex flex-col gap-5 md:flex-row md:flex-wrap md:items-start md:gap-x-12 md:gap-y-6">
-					{!data.companyType.includes("side-project") &&
-						!data.companyType.includes("open-source") && (
+					{!data.projectType.includes("side-project") &&
+						!data.projectType.includes("open-source") && (
 						<div class="flex flex-col gap-1.5">
 							<dt class="font-mono text-small uppercase tracking-widest text-primary">
-								{t("projects.detail.company")}
+								{t("projects.detail.client")}
 							</dt>
 							<dd class="text-text">
 								{
-									data.companyUrl ? (
-										<Link href={data.companyUrl} external>
-											{data.companyName}
+									data.clientUrl ? (
+										<Link href={data.clientUrl} external>
+											{data.clientName}
 										</Link>
 									) : (
-										data.companyName
+										data.clientName
 									)
 								}
 							</dd>

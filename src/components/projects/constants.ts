@@ -1,6 +1,6 @@
 import type { Lang, ui } from "@features/i18n";
 
-export const COMPANY_TYPES = [
+export const PROJECT_TYPES = [
 	"gov",
 	"b2b",
 	"b2c",
@@ -12,9 +12,9 @@ export const COMPANY_TYPES = [
 	"open-source",
 ] as const;
 
-export type CompanyType = (typeof COMPANY_TYPES)[number];
+export type ProjectType = (typeof PROJECT_TYPES)[number];
 
-export type FilterTagId = "all" | CompanyType;
+export type FilterTagId = "all" | ProjectType;
 
 export type TranslationKey = keyof (typeof ui)[Lang];
 
@@ -36,7 +36,7 @@ export const FILTER_TAGS: FilterTag[] = [
 	{ id: "side-project", labelKey: "projects.filter.sideProject" },
 ];
 
-export const COMPANY_TYPE_LABEL_KEYS: Record<CompanyType, TranslationKey> = {
+export const PROJECT_TYPE_LABEL_KEYS: Record<ProjectType, TranslationKey> = {
 	gov: "projects.filter.gov",
 	b2b: "projects.filter.b2b",
 	b2c: "projects.filter.b2c",

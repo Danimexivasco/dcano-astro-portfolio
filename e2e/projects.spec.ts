@@ -8,7 +8,7 @@ const totalProjects = projectFiles.length;
 const typesIn = (f: string) =>
 	(
 		readFileSync(`${projectsDir}/${f}`, "utf8").match(
-			/companyType:\n((?:\s+- .*\n)+)/,
+			/projectType:\n((?:\s+- .*\n)+)/,
 		)?.[1] ?? ""
 	)
 		.split("\n")
@@ -37,13 +37,13 @@ test.describe("projects page", () => {
 		await expect(page.getByText(showing(totalProjects))).toBeVisible();
 	});
 
-	test("filters by company type and shows the matching count", async ({
+	test("filters by project type and shows the matching count", async ({
 		page,
 	}) => {
 		await page.goto("/projects");
 
 		await page
-			.getByRole("group", { name: "Filter projects by company type" })
+			.getByRole("group", { name: "Filter projects by project type" })
 			.getByRole("button", { name: "Gov", exact: true })
 			.click();
 
@@ -110,7 +110,7 @@ test.describe("projects page", () => {
 		await expect(page.getByText("Lawyou", { exact: true })).toBeVisible();
 		await expect(page.getByRole("link", { name: "Website" })).toBeVisible();
 		await expect(
-			page.getByRole("heading", { name: "About the company" }),
+			page.getByRole("heading", { name: "About the client" }),
 		).toBeVisible();
 	});
 

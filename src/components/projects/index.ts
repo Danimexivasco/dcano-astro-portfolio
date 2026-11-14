@@ -1,8 +1,8 @@
-export type { CompanyType, FilterTag, FilterTagId } from "./constants";
+export type { FilterTag, FilterTagId, ProjectType } from "./constants";
 export {
-	COMPANY_TYPE_LABEL_KEYS,
-	COMPANY_TYPES,
 	FILTER_TAGS,
+	PROJECT_TYPE_LABEL_KEYS,
+	PROJECT_TYPES,
 } from "./constants";
 export { default as ProjectCard } from "./ProjectCard.astro";
 export { default as ProjectsFilter } from "./ProjectsFilter.astro";

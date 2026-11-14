@@ -3,7 +3,7 @@ import { ArrowRight } from "@components/icons";
 import { Badge } from "@components/ui/badge";
 import { Link } from "@components/ui/link";
 import { type Lang, useTranslations } from "@features/i18n";
-import { COMPANY_TYPE_LABEL_KEYS } from "./constants";
+import { PROJECT_TYPE_LABEL_KEYS } from "./constants";
 import type { ProjectListItem } from "./types";
 import { getProjectHref } from "./utils";
 
@@ -15,13 +15,13 @@ export type Props = {
 const { project, lang } = Astro.props;
 const t = useTranslations({ lang });
 
-const typeLabels = project.companyType.map((type) =>
-	t(COMPANY_TYPE_LABEL_KEYS[type]),
+const typeLabels = project.projectType.map((type) =>
+	t(PROJECT_TYPE_LABEL_KEYS[type]),
 );
 const typeLabel = typeLabels[0];
 const searchText = [
 	project.headline,
-	project.companyName,
+	project.clientName,
 	...typeLabels,
 	...project.stack,
 	...project.tags,
@@ -33,11 +33,11 @@ const cardClasses =
 <article
 	class={cardClasses}
 	data-project-card
-	data-tags={project.companyType.join(",")}
+	data-tags={project.projectType.join(",")}
 	data-search-text={searchText}
 >
 	<div class="flex items-center justify-between gap-4">
-		<p class="font-mono text-primary uppercase">{project.companyName}</p>
+		<p class="font-mono text-primary uppercase">{project.clientName}</p>
 		<Badge size="sm" class="whitespace-nowrap text-text">{typeLabel}</Badge>
 	</div>
 	<div class="flex flex-col gap-1">
