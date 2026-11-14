@@ -32,8 +32,8 @@ export const FILTER_TAGS: FilterTag[] = [
 	{ id: "b2c", labelKey: "projects.filter.b2c" },
 	{ id: "bank", labelKey: "projects.filter.bank" },
 	{ id: "ngo", labelKey: "projects.filter.ngo" },
-	{ id: "side-project", labelKey: "projects.filter.sideProject" },
 	{ id: "open-source", labelKey: "projects.filter.openSource" },
+	{ id: "side-project", labelKey: "projects.filter.sideProject" },
 ];
 
 export const COMPANY_TYPE_LABEL_KEYS: Record<CompanyType, TranslationKey> = {
