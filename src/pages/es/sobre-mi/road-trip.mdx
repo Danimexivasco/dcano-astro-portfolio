@@ -1,0 +1,35 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: Viaje por carretera
+description: Seis meses de nómada en furgo — nueve países y más de 15.000 km siguiendo el Mediterráneo y el mundo greco-romano.
+---
+
+import Container from "@components/ui/container/Container.astro";
+import Link from "@components/ui/link/Link.astro";
+import { ArrowLeft } from "@components/icons";
+
+<Container class="flex flex-col gap-10 py-12 md:gap-14 md:py-16">
+	<Link
+		href="/es/sobre-mi"
+		variant="muted"
+		noUnderline
+		class="self-start gap-2 font-mono text-small uppercase tracking-widest"
+	>
+		<ArrowLeft class="size-4" />
+		Volver a sobre mí
+	</Link>
+
+	<div class="flex max-w-3xl flex-col gap-6">
+		<span aria-hidden="true" class="text-4xl">🚐️</span>
+		<h1 class="text-h2 text-text">Viaje por carretera</h1>
+		<div class="max-w-[60ch] text-lg text-muted [&_p+p]:mt-4">
+
+		En 2023 cargué mi furgo y salí de España sin fecha de vuelta. Seis meses, nueve países y más de 15.000 km después, el viaje se había convertido en el viaje de mi vida.
+
+		Desde España por Francia e Italia, bajando hasta Eslovenia, Croacia, Bosnia, Montenegro y Albania antes de llegar a Grecia — siguiendo los pasos del mundo greco-romano: templos, anfiteatros y puertos que vieron el Mediterráneo como el centro del mundo.
+
+		Vivir con todo lo que poseo en una furgo me enseñó que menos es más: cada mañana elegía hacia dónde ir, y cada noche el cielo era mi techo.
+
+		</div>
+	</div>
+</Container>

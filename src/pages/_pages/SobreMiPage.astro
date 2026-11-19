@@ -1,11 +1,15 @@
 ---
-import { Image } from "astro:assets";
+import { Image, type ImageMetadata } from "astro:assets";
 import { cardClasses } from "@components/about/cards";
 import PhotoGallery from "@components/about/PhotoGallery.astro";
 import { ArrowRight, MapPin } from "@components/icons";
 import SectionHeading from "@components/SectionHeading.astro";
 import { Badge, Container, Link } from "@components/ui";
-import { getLangFromUrl, useTranslations } from "@features/i18n";
+import {
+	getLangFromUrl,
+	useTranslatedPath,
+	useTranslations,
+} from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import "@components/about/about.css";
 import cordobaTimeline from "../../assets/about/cordoba.webp";
@@ -18,17 +22,20 @@ import jerezTimeline from "../../assets/about/jerez.webp";
 import leturTimeline from "../../assets/about/letur.webp";
 import mexicoCenoteTimeline from "../../assets/about/mexico-cenote.webp";
 import midudev from "../../assets/about/midudev.webp";
+import milkyWay from "../../assets/about/milky-way.webp";
 import montenegroBank from "../../assets/about/montenegro-bank.jpg";
 import montenegroLake from "../../assets/about/montenegro-lake.jpg";
+import moon from "../../assets/about/moon.webp";
+import orion from "../../assets/about/orion.webp";
 import puertoSantaMariaTimeline from "../../assets/about/puerto-santa-maria.webp";
 import sajid from "../../assets/about/sajid.webp";
+import telescopeVan from "../../assets/about/telescope-van.webp";
 import tunisiaMuseum from "../../assets/about/tunisia-museum.jpg";
 import uxmal from "../../assets/about/uxmal.jpg";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations({ lang });
-
-// Fotos y textos provisionales; sustituir cuando lleguen los definitivos.
+const translatePath = useTranslatedPath({ lang });
 const photos = [
 	{ src: uxmal, alt: "Ruinas mayas de Uxmal" },
 	{ src: tunisiaMuseum, alt: "Museo en Túnez" },
@@ -100,30 +107,57 @@ const experienceStats = [
 	{ value: "♾️", label: "Playas, ríos y montañas", class: "text-accent" },
 ];
 
-const experiences = [
+type Experience = {
+	emoji: string;
+	title: string;
+	description: string[];
+	slug?: string;
+	gallery?: { group: string; photos: { src: ImageMetadata; alt: string }[] };
+};
+
+const experiences: Experience[] = [
 	{
 		emoji: "🇲🇽",
 		title: "México",
-		description:
-			"Cuatro años conociendo gente maravillosa, costumbres y la vida diaria lejos de casa. Volví siendo una persona nueva y hasta el día de hoy sigo con grandes amistades de esta época.",
+		slug: "mexico",
+		description: [
+			"Cuatro años conociendo gente maravillosa, costumbres y la vida diaria lejos de casa.",
+			"Volví siendo una persona nueva y hasta el día de hoy sigo con grandes amistades de esta época.",
+		],
 	},
 	{
 		emoji: "🚐️",
 		title: "Viaje por carretera",
-		description:
-			"6 meses como nómada en mi furgo, 9 países, +15.000 km. Desde España hasta Grecia pasando por Sicilia y Creta, el viaje del méditerraneo y de la cultura greco-romana -> 🇪🇸🇫🇷🇮🇹🇸🇮🇭🇷🇧🇦🇲🇪🇦🇱🇬🇷",
+		slug: "road-trip",
+		description: [
+			"6 meses como nómada en mi furgo, 9 países, +15.000 km.",
+			"Desde España hasta Grecia pasando por Sicilia y Creta, el viaje del méditerraneo y de la cultura greco-romana.",
+			"🇪🇸🇫🇷🇮🇹🇸🇮🇭🇷🇧🇦🇲🇪🇦🇱🇬🇷",
+		],
 	},
 	{
 		emoji: "🌌️",
 		title: "Cielo nocturno",
-		description:
-			"Estar a solas con la vía láctea sobre ti y no escuchar nada más que el viento entre los árboles. Con o sin telescopio es una experiencia que te hace conectar contigo mismo y con nuestros origenes.",
+		gallery: {
+			group: "night-sky",
+			photos: [
+				{ src: milkyWay, alt: "Vía láctea" },
+				{ src: orion, alt: "Orión" },
+				{ src: moon, alt: "Luna llena" },
+				{ src: telescopeVan, alt: "Telescopio junto a la furgoneta" },
+			],
+		},
+		description: [
+			"Estar a solas con la vía láctea sobre ti y no escuchar nada más que el viento entre los árboles.",
+			"Con o sin telescopio es una experiencia que te hace conectar contigo mismo y con nuestros origenes.",
+		],
 	},
 	{
 		emoji: "🪔️",
 		title: "Independiente desde los 21",
-		description:
+		description: [
 			"Desde que me independicé a los 21, la vida ha sido cuestión de arriesgar, descubrir lugares nuevos y buscar mi propio camino, sin olvidar nunca mis raíces.",
+		],
 	},
 ];
 
@@ -289,7 +323,39 @@ const channels = [
 						<li class={cardClasses}>
 							<span aria-hidden="true" class="text-2xl">{experience.emoji}</span>
 							<h3 class="text-lg font-bold text-text">{experience.title}</h3>
-							<p class="text-small text-muted">{experience.description}</p>
+							<div class="flex flex-col gap-2">
+								{experience.description.map((paragraph) => (
+									<p class="text-small text-muted">{paragraph}</p>
+								))}
+							</div>
+							{experience.gallery && (
+								<button
+									type="button"
+									class="mt-auto inline-flex items-center self-end gap-2 text-small text-primary transition-colors duration-200 hover:text-primary-hover hover:cursor-pointer"
+									data-lightbox-trigger
+									data-lightbox-group={experience.gallery.group}
+									data-lightbox-photos={JSON.stringify(
+										experience.gallery.photos.map((photo) => ({
+											src: photo.src.src,
+											alt: photo.alt,
+										})),
+									)}
+								>
+									{t("about.seeGallery")}
+									<ArrowRight class="size-4" />
+								</button>
+							)}
+							{experience.slug && (
+								<Link
+									href={translatePath(`/about/${experience.slug}`)}
+									variant="primary"
+									noUnderline
+									class="mt-auto self-end gap-2 text-small"
+								>
+									{t("about.knowMore")}
+									<ArrowRight class="size-4" />
+								</Link>
+							)}
 						</li>
 					))
 				}

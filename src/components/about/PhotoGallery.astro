@@ -88,6 +88,7 @@ const t = useTranslations({ lang });
 
 <script>
 	import { trapFocusTab } from "src/utils/focusTrap";
+	import { buildLightboxGroups } from "src/utils/lightbox";
 	import { lockScroll, unlockScroll } from "src/utils/scrollLock";
 
 	const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
@@ -96,15 +97,13 @@ const t = useTranslations({ lang });
 	];
 
 	if (lightbox && triggers.length > 0) {
+		const { photosByGroup, startIndexByTrigger } = buildLightboxGroups(triggers);
 		const panel = lightbox.querySelector<HTMLElement>("[data-lightbox-panel]");
 		const img = lightbox.querySelector<HTMLImageElement>("[data-lightbox-img]");
 		const closeBtn = lightbox.querySelector<HTMLElement>("[data-lightbox-close]");
 		const prevBtn = lightbox.querySelector<HTMLElement>("[data-lightbox-prev]");
 		const nextBtn = lightbox.querySelector<HTMLElement>("[data-lightbox-next]");
-		const photos = triggers.map((trigger) => ({
-			src: trigger.dataset.lightboxSrc ?? "",
-			alt: trigger.dataset.lightboxAlt ?? "",
-		}));
+		let photos: { src: string; alt: string }[] = [];
 		let index = 0;
 		let lastTrigger = triggers[0];
 
@@ -116,7 +115,8 @@ const t = useTranslations({ lang });
 			img.alt = photos[index].alt;
 		};
 
-		const open = (i: number, trigger: HTMLElement) => {
+		const open = (group: string, i: number, trigger: HTMLElement) => {
+			photos = photosByGroup.get(group) ?? [];
 			index = i;
 			lastTrigger = trigger;
 			show();
@@ -141,8 +141,14 @@ const t = useTranslations({ lang });
 			show();
 		};
 
-		triggers.forEach((trigger, i) => {
-			trigger.addEventListener("click", () => open(i, trigger));
+		triggers.forEach((trigger) => {
+			trigger.addEventListener("click", () =>
+				open(
+					trigger.dataset.lightboxGroup ?? "",
+					startIndexByTrigger.get(trigger) ?? 0,
+					trigger,
+				),
+			);
 		});
 		prevBtn?.addEventListener("click", () => step(-1));
 		nextBtn?.addEventListener("click", () => step(1));
