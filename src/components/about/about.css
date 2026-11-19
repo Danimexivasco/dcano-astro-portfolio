@@ -1,0 +1,31 @@
+/* Places & phases: each item reveals individually on scroll — slide in from
+   the left on mobile, from below on desktop, staggered within each row.
+   Visible state is set by initScrollReveal(). Imported by both about pages. */
+.timeline-list > li[data-reveal="pending"] {
+	opacity: 0;
+	transform: translateX(-1.5rem);
+}
+
+.timeline-list > li[data-reveal="visible"] {
+	transition:
+		opacity 500ms var(--ease-standard),
+		transform 500ms var(--ease-standard);
+}
+
+@media (min-width: 1024px) {
+	.timeline-list > li[data-reveal="pending"] {
+		transform: translateY(1.5rem);
+	}
+
+	.timeline-list > li[data-reveal="visible"] {
+		transition-delay: calc(var(--timeline-stagger) * 120ms);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.timeline-list > li[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

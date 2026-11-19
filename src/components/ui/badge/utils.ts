@@ -31,6 +31,7 @@ export function getBadgeClasses(
 	const variantClasses: Record<BadgeVariant, string> = {
 		primary: "text-primary",
 		muted: "text-muted",
+		accent: "text-accent dark:text-accent-green",
 	};
 
 	const sizeClasses: Record<BadgeSize, string> = {

@@ -1,0 +1,188 @@
+---
+import { Image, type ImageMetadata } from "astro:assets";
+import { ArrowLeft, ArrowRight, Close } from "@components/icons";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+
+type Props = {
+	photos: { src: ImageMetadata; alt: string }[];
+};
+
+const { photos } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+---
+
+<div class="columns-2 gap-4">
+	{
+		photos.map((photo, index) => (
+			<button
+				type="button"
+				class="hero-photo group mb-4 block w-full cursor-zoom-in break-inside-avoid"
+				data-lightbox-trigger
+				data-lightbox-src={photo.src.src}
+				data-lightbox-alt={photo.alt}
+				aria-label={photo.alt}
+				style={`animation-delay: ${index * 120}ms`}
+			>
+				<Image
+					src={photo.src}
+					alt={photo.alt}
+					widths={[320, 480, 640]}
+					loading="lazy"
+					class="w-full rounded-2xl squircle object-cover transition-transform duration-300 ease-standard md:group-hover:scale-[1.03]"
+				/>
+			</button>
+		))
+	}
+</div>
+
+{/* Photo lightbox slider, opened from the masonry */}
+<div
+	id="photo-lightbox"
+	data-lightbox
+	data-open="false"
+	role="dialog"
+	aria-modal="true"
+	aria-label={t("about.photoViewer")}
+	class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+>
+	<div class="absolute inset-0 bg-black/80"></div>
+	<div
+		data-lightbox-panel
+		class="relative flex w-full max-w-5xl items-center gap-3 md:gap-4"
+	>
+		<button
+			type="button"
+			data-lightbox-prev
+			aria-label={t("about.photoPrev")}
+			class="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-bg/90 text-text hover:bg-subtle-hover"
+		>
+			<ArrowLeft class="size-5" />
+		</button>
+		<div class="flex min-w-0 flex-1 justify-center">
+			<img
+				data-lightbox-img
+				src=""
+				alt=""
+				class="max-h-[80vh] max-w-full rounded-2xl"
+			/>
+		</div>
+		<button
+			type="button"
+			data-lightbox-next
+			aria-label={t("about.photoNext")}
+			class="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-bg/90 text-text hover:bg-subtle-hover"
+		>
+			<ArrowRight class="size-5" />
+		</button>
+		<button
+			type="button"
+			data-lightbox-close
+			aria-label={t("common.close")}
+			class="absolute -top-12 right-0 inline-flex size-10 items-center justify-center rounded-full text-white hover:bg-white/10"
+		>
+			<Close class="size-5" />
+		</button>
+	</div>
+</div>
+
+<script>
+	import { trapFocusTab } from "src/utils/focusTrap";
+	import { lockScroll, unlockScroll } from "src/utils/scrollLock";
+
+	const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
+	const triggers = [
+		...document.querySelectorAll<HTMLElement>("[data-lightbox-trigger]"),
+	];
+
+	if (lightbox && triggers.length > 0) {
+		const panel = lightbox.querySelector<HTMLElement>("[data-lightbox-panel]");
+		const img = lightbox.querySelector<HTMLImageElement>("[data-lightbox-img]");
+		const closeBtn = lightbox.querySelector<HTMLElement>("[data-lightbox-close]");
+		const prevBtn = lightbox.querySelector<HTMLElement>("[data-lightbox-prev]");
+		const nextBtn = lightbox.querySelector<HTMLElement>("[data-lightbox-next]");
+		const photos = triggers.map((trigger) => ({
+			src: trigger.dataset.lightboxSrc ?? "",
+			alt: trigger.dataset.lightboxAlt ?? "",
+		}));
+		let index = 0;
+		let lastTrigger = triggers[0];
+
+		const isOpen = () => lightbox.dataset.open === "true";
+
+		const show = () => {
+			if (!img) return;
+			img.src = photos[index].src;
+			img.alt = photos[index].alt;
+		};
+
+		const open = (i: number, trigger: HTMLElement) => {
+			index = i;
+			lastTrigger = trigger;
+			show();
+			lightbox.dataset.open = "true";
+			lightbox.classList.remove("hidden");
+			lightbox.classList.add("flex");
+			lockScroll();
+			closeBtn?.focus();
+		};
+
+		const close = () => {
+			if (!isOpen()) return;
+			lightbox.dataset.open = "false";
+			lightbox.classList.remove("flex");
+			lightbox.classList.add("hidden");
+			unlockScroll();
+			lastTrigger?.focus();
+		};
+
+		const step = (delta: number) => {
+			index = (index + delta + photos.length) % photos.length;
+			show();
+		};
+
+		triggers.forEach((trigger, i) => {
+			trigger.addEventListener("click", () => open(i, trigger));
+		});
+		prevBtn?.addEventListener("click", () => step(-1));
+		nextBtn?.addEventListener("click", () => step(1));
+		closeBtn?.addEventListener("click", close);
+		lightbox.addEventListener("click", (event) => {
+			if (isOpen() && panel && !panel.contains(event.target as Node)) close();
+		});
+		document.addEventListener("keydown", (event) => {
+			if (!isOpen()) return;
+			if (event.key === "Escape") {
+				event.preventDefault();
+				close();
+				return;
+			}
+			if (event.key === "ArrowLeft") step(-1);
+			if (event.key === "ArrowRight") step(1);
+			trapFocusTab(event, panel);
+		});
+	}
+</script>
+
+<style>
+	@keyframes hero-photo-rise {
+		from {
+			opacity: 0;
+			transform: translateY(1.5rem);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	.hero-photo {
+		animation: hero-photo-rise 600ms var(--ease-standard) backwards;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-photo {
+			animation: none;
+		}
+	}
+</style>

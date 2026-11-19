@@ -1,17 +1,357 @@
 ---
-import { Container } from "@components/ui/container";
+import { Image } from "astro:assets";
+import { cardClasses } from "@components/about/cards";
+import PhotoGallery from "@components/about/PhotoGallery.astro";
+import { ArrowRight, MapPin } from "@components/icons";
+import SectionHeading from "@components/SectionHeading.astro";
+import { Badge, Container, Link } from "@components/ui";
 import { getLangFromUrl, useTranslations } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import "@components/about/about.css";
+import cordobaTimeline from "../../assets/about/cordoba.webp";
+import croatiaBasajaun from "../../assets/about/croatia-basajaun.jpg";
+import gentlemanProgramming from "../../assets/about/gentleman-programming.webp";
+import irunTimeline from "../../assets/about/irun.webp";
+import irunSantaElenaTimeline from "../../assets/about/irun-santa-elena.webp";
+import isaacMoreno from "../../assets/about/isaac-moreno.webp";
+import jerezTimeline from "../../assets/about/jerez.webp";
+import leturTimeline from "../../assets/about/letur.webp";
+import mexicoCenoteTimeline from "../../assets/about/mexico-cenote.webp";
+import midudev from "../../assets/about/midudev.webp";
+import montenegroBank from "../../assets/about/montenegro-bank.jpg";
+import montenegroLake from "../../assets/about/montenegro-lake.jpg";
+import puertoSantaMariaTimeline from "../../assets/about/puerto-santa-maria.webp";
+import sajid from "../../assets/about/sajid.webp";
+import tunisiaMuseum from "../../assets/about/tunisia-museum.jpg";
+import uxmal from "../../assets/about/uxmal.jpg";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations({ lang });
+
+// Dummy copy and photos; swap in the real texts and images when they land.
+const photos = [
+	{ src: uxmal, alt: "Uxmal Mayan ruins" },
+	{ src: tunisiaMuseum, alt: "Museum in Tunisia" },
+	{ src: montenegroBank, alt: "Bank of Montenegro" },
+	{ src: croatiaBasajaun, alt: "Basajaun in Croatia" },
+	{ src: montenegroLake, alt: "Lake in Montenegro" },
+];
+
+const timeline = [
+	{
+		period: "1993 — 2014",
+		city: "Hometown, Irún",
+		mapQuery: "Irún, Spain",
+		note: "Where I was raised, grew up, and learned my values and principles",
+		image: { src: irunTimeline, alt: "Irún" },
+	},
+	{
+		period: "2014 — 2018",
+		city: "Mérida, México",
+		mapQuery: "Mérida, México",
+		note: "Ruins, cenotes, paradise, independence, freedom",
+		image: { src: mexicoCenoteTimeline, alt: "Cenote in México" },
+	},
+	{
+		period: "2018 — 2020",
+		city: "Irún",
+		mapQuery: "Irún, Spain",
+		note: "Between Irún and San Sebastián, my start as a Software Engineer",
+		image: { src: irunSantaElenaTimeline, alt: "Santa Elena in Irún" },
+	},
+	{
+		period: "2020 — 2021",
+		city: "El Puerto de Santa María",
+		mapQuery: "El Puerto de Santa María",
+		note: "Sunsets, beach, amazing people",
+		image: { src: puertoSantaMariaTimeline, alt: "El Puerto de Santa María" },
+	},
+	{
+		period: "2021 — 2022",
+		city: "Jerez",
+		mapQuery: "Jerez de la Frontera, Spain",
+		note: "Art, countryside, stately, a town turned city",
+		image: { src: jerezTimeline, alt: "Jerez" },
+	},
+	{
+		period: "2022 — 2025",
+		city: "Letur",
+		mapQuery: "Letur, Spain",
+		note: "In a certain place of La Mancha, whose name I do want to remember",
+		image: { src: leturTimeline, alt: "Letur" },
+	},
+	{
+		period: "2025 — Present",
+		city: "Córdoba",
+		mapQuery: "Córdoba, Spain",
+		note: "Roman, Arab, Christian, Jewish, a synergy of cultures",
+		image: { src: cordobaTimeline, alt: "Córdoba" },
+	},
+];
+
+const experienceStats = [
+	{ value: "10+", label: "Countries visited", class: "text-primary" },
+	{ value: "6", label: "Cities I've lived in", class: "text-accent-green" },
+	{ value: "1640+", label: "Days living abroad", class: "text-text" },
+	{ value: "♾️", label: "Beaches, rivers and mountains", class: "text-accent" },
+];
+
+const experiences = [
+	{
+		emoji: "🇲🇽",
+		title: "Mexico",
+		description:
+			"Four years getting to know wonderful people, customs and daily life far from home. I came back a new person, and to this day I still keep great friendships from that time.",
+	},
+	{
+		emoji: "🚐️",
+		title: "Road Trip",
+		description:
+			"6 months as a van nomad, 9 countries, +15,000km. From Spain to Greece through Sicily and Crete, the journey of the Mediterranean and Greco-Roman culture -> 🇪🇸🇫🇷🇮🇹🇸🇮🇭🇷🇧🇦🇲🇪🇦🇱🇬🇷",
+	},
+	{
+		emoji: "🌌️",
+		title: "Night Sky",
+		description:
+			"Being alone with the Milky Way above you, hearing nothing but the wind between the trees. With or without a telescope, it's an experience that connects you with yourself and with our origins.",
+	},
+	{
+		emoji: "🪔️",
+		title: "On my own since 21",
+		description:
+			"Since moving out at 21, life has been about taking chances, discovering new places and finding my own way, without ever forgetting my roots.",
+	},
+];
+
+const hobbies = [
+	{
+		emoji: "🔭",
+		name: "Stargazing",
+		note: "Relax seeing planets, galaxies and deep sky objects.",
+	},
+	{
+		emoji: "️️🏺️",
+		name: "Museums",
+		note: "Slow strolls among collections and objects that connect with our past.",
+	},
+	{
+		emoji: "📚",
+		name: "Reading",
+		note: "Dystopian fiction, historical novels, essays, and the occasional engineering book.",
+	},
+	{
+		emoji: "️🥾️",
+		name: "Trekking",
+		note: "Routes with concrete goals, or getting lost in nature and finding incredible places.",
+	},
+	{
+		emoji: "✈️",
+		name: "Traveling",
+		note: "Discovering new cities, landscapes, people, food and cultures.",
+	},
+	{
+		emoji: "🏛️",
+		name: "History & Archeology",
+		note: "From the Bronze Age to Hellenism or Rome, always a site nearby.",
+	},
+];
+
+const channels = [
+	{
+		name: "midudev",
+		url: "https://www.youtube.com/@midudev",
+		description:
+			"AI, programming and web development in a practical, straight to the point way.",
+		avatar: midudev,
+	},
+	{
+		name: "Sajid",
+		url: "https://www.youtube.com/@whosajid",
+		description: "Design advice for web and app development.",
+		avatar: sajid,
+	},
+	{
+		name: "Gentleman Programming",
+		url: "https://www.youtube.com/@gentlemanprogramming",
+		description: "AI, architecture, frontend, backend and the terminal.",
+		avatar: gentlemanProgramming,
+	},
+	{
+		name: "Isaac Moreno Gallo",
+		url: "https://www.youtube.com/@IsaacMorenoGallo",
+		description:
+			"A different kind of engineering... the best channel on ancient engineering.",
+		avatar: isaacMoreno,
+	},
+];
 ---
 
 <BaseLayout title={t("nav.about")} description={t("meta.aboutDescription")}>
+	{/* Hero: intro copy + small photo masonry */}
 	<section class="py-8 md:py-24">
-		<Container class="flex flex-col items-start gap-4">
-			<h1 class="text-h2 text-text">{t("nav.about")}</h1>
-			<p class="max-w-[60ch] text-base text-muted">{t("about.placeholder")}</p>
+		<Container class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+			<div class="flex flex-col items-start gap-6">
+				<h1 class="text-h1 font-bold">
+					<span class="block text-text">Daniel Cano</span>
+					<span class="block text-primary">beyond the code.</span>
+				</h1>
+				<div class="text-lg text-muted max-w-[50ch] [&_p+p]:mt-4">
+					<p>
+						A restless, curious human by nature, constantly evolving and
+						learning. On this page you can get to know a bit more of my
+						personal side.
+					</p>
+					<p>
+						Places I have lived, experiences that shaped me, the things I do
+						for fun, and the YouTube channels I keep coming back to.
+					</p>
+				</div>
+			</div>
+			<PhotoGallery photos={photos} />
 		</Container>
 	</section>
+
+	{/* Section 1: places and life phases */}
+	<section class="py-12 md:py-16">
+		<Container class="flex flex-col gap-10">
+			<SectionHeading align="right">
+				Places &amp; <strong>phases</strong>
+			</SectionHeading>
+			<ol class="timeline-list grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					timeline.map((item, index) => (
+						<li
+							class="flex flex-col items-center gap-3"
+							data-reveal-on-scroll
+							style={`--timeline-stagger: ${index % 4}`}
+						>
+							<Image
+								src={item.image.src}
+								alt={item.image.alt}
+								widths={[112, 224, 336]}
+								loading="lazy"
+								class="size-24 rounded-full object-cover shadow-card ring-1 ring-border lg:size-28"
+							/>
+							<Badge
+								casing="normal"
+								variant={index === timeline.length - 1 ? "accent" : "primary"}
+							>
+								{item.period}
+							</Badge>
+							<h3 class="flex flex-wrap items-center justify-center gap-y-2 text-lg font-bold text-text">
+								{item.city}
+								<a
+									href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={`View ${item.city} on Google Maps`}
+									class="inline-flex align-middle text-muted hover:text-primary!"
+								>
+									<MapPin class="ms-2 inline-block size-4" />
+								</a>
+							</h3>
+							<p class="max-w-[32ch] text-base text-muted text-center">
+								{item.note}
+							</p>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</section>
+
+	{/* Section 2: experiences */}
+	<section class="py-12 md:py-16">
+		<Container class="flex flex-col gap-10">
+			<SectionHeading align="left">
+				Experiences that <strong>shaped me</strong>
+			</SectionHeading>
+			<dl class="bg-bg-subtle/70 dark:border dark:border-border/50 rounded-2xl squircle grid grid-cols-2 gap-6 p-6 md:grid-cols-4 md:p-8 shadow-card">
+				{
+					experienceStats.map((stat) => (
+						<div class="flex flex-col gap-1">
+							<dd data-count-up class:list={["font-mono text-h3", stat.class]}>{stat.value}</dd>
+							<dt class="text-small text-muted">{stat.label}</dt>
+						</div>
+					))
+				}
+			</dl>
+			<ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					experiences.map((experience) => (
+						<li class={cardClasses}>
+							<span aria-hidden="true" class="text-2xl">{experience.emoji}</span>
+							<h3 class="text-lg font-bold text-text">{experience.title}</h3>
+							<p class="text-small text-muted">{experience.description}</p>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</section>
+
+	{/* Section 3: hobbies */}
+	<section class="py-12 md:py-16">
+		<Container class="flex flex-col gap-10">
+			<SectionHeading align="right">
+				When I'm not <strong>shipping</strong>
+			</SectionHeading>
+			<ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					hobbies.map((hobby) => (
+						<li class={cardClasses}>
+							<span aria-hidden="true" class="text-2xl">{hobby.emoji}</span>
+							<h3 class="text-lg text-text">{hobby.name}</h3>
+							<p class="text-small text-muted">{hobby.note}</p>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</section>
+
+	{/* Section 4: recommended YouTube channels */}
+	<section class="py-12 md:py-16">
+		<Container class="flex flex-col gap-10">
+			<SectionHeading align="left">
+				YouTube channels I <strong>recommend</strong>
+			</SectionHeading>
+			<ol class="grid gap-6 md:grid-cols-2">
+				{
+					channels.map((channel) => (
+						<li class={cardClasses}>
+							<div class="flex items-center gap-3">
+								<Image
+									src={channel.avatar}
+									alt=""
+									width={40}
+									height={40}
+									loading="lazy"
+									class="size-10 rounded-full object-cover"
+								/>
+								<p class="text-base text-text">{channel.name}</p>
+							</div>
+							<p class="text-sm text-muted">{channel.description}</p>
+							<Link
+								href={channel.url}
+								variant="primary"
+								noUnderline
+								target="_blank"
+								rel="noopener noreferrer"
+								class="mt-auto self-end gap-2 text-small"
+							>
+								{t("about.visitChannel")}
+								<ArrowRight class="size-4" />
+							</Link>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</section>
+	<script>
+		import { initCountUp } from "src/utils/countUp";
+
+		initCountUp();
+	</script>
 </BaseLayout>
