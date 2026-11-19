@@ -1,5 +1,5 @@
 ---
-import { Image, type ImageMetadata } from "astro:assets";
+import { Image } from "astro:assets";
 import { cardClasses } from "@components/about/cards";
 import PhotoGallery from "@components/about/PhotoGallery.astro";
 import { ArrowRight, MapPin } from "@components/icons";
@@ -11,6 +11,7 @@ import {
 	useTranslations,
 } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import type { ImageMetadata } from "astro";
 import "@components/about/about.css";
 import cordobaTimeline from "../../assets/about/cordoba.webp";
 import croatiaBasajaun from "../../assets/about/croatia-basajaun.jpg";
