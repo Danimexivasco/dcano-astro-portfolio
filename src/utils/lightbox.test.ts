@@ -1,58 +1,106 @@
-import { describe, expect, it } from "vitest";
-import { buildLightboxGroups } from "./lightbox";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { isScrollLocked, unlockScroll } from "./scrollLock";
 
-describe("buildLightboxGroups", () => {
-	it("keeps single-photo triggers with no group in one shared group", () => {
-		const a = { dataset: { lightboxSrc: "/a.jpg", lightboxAlt: "A" } };
-		const b = { dataset: { lightboxSrc: "/b.jpg", lightboxAlt: "B" } };
+const photosByTrigger = [
+	{ group: "", src: "/a.jpg", alt: "A" },
+	{ group: "", src: "/b.jpg", alt: "B" },
+	{ group: "night-sky", src: "/sky.jpg", alt: "Sky" },
+];
 
-		const { photosByGroup, startIndexByTrigger } = buildLightboxGroups([a, b]);
+function buildLightboxElement(): {
+	lightbox: HTMLDivElement;
+	img: HTMLImageElement;
+	closeButton: HTMLButtonElement;
+} {
+	const lightbox = document.createElement("div");
+	lightbox.classList.add("hidden");
+	lightbox.setAttribute("data-open", "false");
+	const img = document.createElement("img");
+	img.setAttribute("data-lightbox-img", "");
+	const closeButton = document.createElement("button");
+	closeButton.setAttribute("data-lightbox-close", "");
+	lightbox.append(img, closeButton);
+	document.body.appendChild(lightbox);
+	return { lightbox, img, closeButton };
+}
 
-		expect(photosByGroup.get("")).toEqual([
-			{ src: "/a.jpg", alt: "A" },
-			{ src: "/b.jpg", alt: "B" },
-		]);
-		expect(startIndexByTrigger.get(a)).toBe(0);
-		expect(startIndexByTrigger.get(b)).toBe(1);
+function buildTriggers(): HTMLButtonElement[] {
+	return photosByTrigger.map(({ group, src, alt }) => {
+		const trigger = document.createElement("button");
+		trigger.setAttribute("data-lightbox-trigger", "");
+		trigger.setAttribute("data-lightbox-src", src);
+		trigger.setAttribute("data-lightbox-alt", alt);
+		if (group) trigger.setAttribute("data-lightbox-group", group);
+		document.body.appendChild(trigger);
+		return trigger;
+	});
+}
+
+describe("createLightboxHandlers", () => {
+	let cleanup: () => void;
+
+	beforeEach(() => {
+		cleanup = () => {};
 	});
 
-	it("builds one group entry per trigger carrying multiple photos", () => {
-		const trigger = {
-			dataset: {
-				lightboxGroup: "night-sky",
-				lightboxPhotos: JSON.stringify([
-					{ src: "/1.jpg", alt: "One" },
-					{ src: "/2.jpg", alt: "Two" },
-				]),
-			},
-		};
-
-		const { photosByGroup, startIndexByTrigger } = buildLightboxGroups([
-			trigger,
-		]);
-
-		expect(photosByGroup.get("night-sky")).toHaveLength(2);
-		expect(startIndexByTrigger.get(trigger)).toBe(0);
+	afterEach(() => {
+		cleanup();
+		while (isScrollLocked()) unlockScroll();
+		for (const el of document.querySelectorAll("[data-lightbox-trigger]")) {
+			el.remove();
+		}
+		document.querySelector("[data-lightbox]")?.remove();
 	});
 
-	it("isolates groups from each other", () => {
-		const hero = { dataset: { lightboxSrc: "/hero.jpg", lightboxAlt: "Hero" } };
-		const gallery = {
-			dataset: {
-				lightboxGroup: "night-sky",
-				lightboxPhotos: JSON.stringify([{ src: "/sky.jpg", alt: "Sky" }]),
-			},
-		};
+	it("opens with the trigger's photo and locks body scroll", async () => {
+		const { lightbox, img, closeButton } = buildLightboxElement();
+		const triggers = buildTriggers();
+		const { createLightboxHandlers } = await import("./lightbox");
+		const handlers = createLightboxHandlers(lightbox, triggers);
+		handlers.init();
+		cleanup = handlers.destroy;
 
-		const { photosByGroup, startIndexByTrigger } = buildLightboxGroups([
-			hero,
-			gallery,
-		]);
+		triggers[0].click();
 
-		expect(photosByGroup.get("")).toEqual([{ src: "/hero.jpg", alt: "Hero" }]);
-		expect(photosByGroup.get("night-sky")).toEqual([
-			{ src: "/sky.jpg", alt: "Sky" },
-		]);
-		expect(startIndexByTrigger.get(gallery)).toBe(0);
+		expect(handlers.isOpen()).toBe(true);
+		expect(img.getAttribute("src")).toBe("/a.jpg");
+		expect(img.getAttribute("alt")).toBe("A");
+		expect(lightbox.classList.contains("flex")).toBe(true);
+		expect(isScrollLocked()).toBe(true);
+		expect(document.activeElement).toBe(closeButton);
+	});
+
+	it("clears the image on close so reopening another group cannot flash the old photo", async () => {
+		const { lightbox, img } = buildLightboxElement();
+		const triggers = buildTriggers();
+		const { createLightboxHandlers } = await import("./lightbox");
+		const handlers = createLightboxHandlers(lightbox, triggers);
+		handlers.init();
+		cleanup = handlers.destroy;
+
+		triggers[0].click();
+		expect(img.getAttribute("src")).toBe("/a.jpg");
+		handlers.close();
+		expect(img.getAttribute("src")).toBeNull();
+
+		triggers[2].click();
+		expect(img.getAttribute("src")).toBe("/sky.jpg");
+	});
+
+	it("steps through the group's photos with wrap-around", async () => {
+		const { lightbox, img } = buildLightboxElement();
+		const triggers = buildTriggers();
+		const { createLightboxHandlers } = await import("./lightbox");
+		const handlers = createLightboxHandlers(lightbox, triggers);
+		handlers.init();
+		cleanup = handlers.destroy;
+
+		triggers[1].click();
+		handlers.step(1);
+		expect(img.getAttribute("src")).toBe("/a.jpg");
+		handlers.step(-1);
+		expect(img.getAttribute("src")).toBe("/b.jpg");
+		handlers.step(-1);
+		expect(img.getAttribute("src")).toBe("/a.jpg");
 	});
 });
