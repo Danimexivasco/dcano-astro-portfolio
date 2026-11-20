@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import { cardClasses } from "@components/about/cards";
 import PhotoGallery from "@components/about/PhotoGallery.astro";
+import ReadingsModal from "@components/about/ReadingsModal.astro";
+import type { ReadingBook } from "@components/about/readings";
 import { ArrowRight, MapPin } from "@components/icons";
 import SectionHeading from "@components/SectionHeading.astro";
 import { Badge, Container, Link } from "@components/ui";
@@ -158,7 +160,43 @@ const experiences: Experience[] = [
 	},
 ];
 
-const hobbies = [
+type Hobby = {
+	emoji: string;
+	name: string;
+	note: string;
+	/** Opens the readings modal from the card. */
+	readings?: boolean;
+};
+
+const readings: ReadingBook[] = [
+	{
+		title: "Africanus: Son of the Consul",
+		author: "Santiago Posteguillo",
+		reading: true,
+	},
+	{ title: "Readings for Minutes", author: "Hermann Hesse", reading: true },
+	{ title: "The Enchiridion (The Manual)", author: "Epictetus" },
+	{ title: "The Odyssey", author: "Homer" },
+	{
+		title: "The Successors of Alexander the Great",
+		author: "Denis Ztoupas",
+	},
+	{ title: "Alexandros", author: "Valerio Massimo Manfredi" },
+	{ title: "The Iliad", author: "Homer" },
+	{ title: "Meditations", author: "Marcus Aurelius" },
+	{ title: "SPQR: A History of Ancient Rome", author: "Mary Beard" },
+	{
+		title: "Trajan Trilogy",
+		author: "Santiago Posteguillo",
+		series: ["The Emperor's Assassins", "Circus Maximus", "The Lost Legion"],
+	},
+	{ title: "Sustainable Code", author: "Carlos Blé" },
+	{ title: "Brave New World", author: "Aldous Huxley" },
+	{ title: "Animal Farm", author: "George Orwell" },
+	{ title: "1984", author: "George Orwell" },
+];
+
+const hobbies: Hobby[] = [
 	{
 		emoji: "🔭",
 		name: "Stargazing",
@@ -173,6 +211,7 @@ const hobbies = [
 		emoji: "📚",
 		name: "Reading",
 		note: "Dystopian fiction, historical novels, essays, and the occasional engineering book.",
+		readings: true,
 	},
 	{
 		emoji: "️🥾️",
@@ -370,12 +409,25 @@ const channels = [
 							<span aria-hidden="true" class="text-2xl">{hobby.emoji}</span>
 							<h3 class="text-lg text-text">{hobby.name}</h3>
 							<p class="text-small text-muted">{hobby.note}</p>
+							{hobby.readings && (
+								<button
+									type="button"
+									id="readings-trigger"
+									aria-expanded="false"
+									class="mt-auto inline-flex items-center self-end gap-2 text-small text-primary transition-colors duration-200 hover:text-primary-hover hover:cursor-pointer"
+								>
+									{t("about.seeLatest")}
+									<ArrowRight class="size-4" />
+								</button>
+							)}
 						</li>
 					))
 				}
 			</ol>
 		</Container>
 	</section>
+
+	<ReadingsModal lang={lang} books={readings} />
 
 	{/* Section 4: recommended YouTube channels */}
 	<section class="py-12 md:py-16">
