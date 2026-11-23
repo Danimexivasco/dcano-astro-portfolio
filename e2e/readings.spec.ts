@@ -11,13 +11,14 @@ test.describe("readings modal", () => {
 		await expect(modal).toBeHidden();
 		await trigger.click();
 		await expect(modal).toBeVisible();
-		await expect(
-			modal.getByText("Nineteen Eighty-Four (1984), George Orwell"),
-		).toBeVisible();
+		await expect(modal.getByText("1984, George Orwell")).toBeVisible();
 		await expect(
 			modal.getByText("Africanus: Son of the Consul, Santiago Posteguillo"),
 		).toBeVisible();
-		await expect(modal.getByText("Currently reading")).toBeVisible();
+		// exact: the sr-only "Currently reading:" spans per book would also match
+		await expect(
+			modal.getByText("Currently reading", { exact: true }),
+		).toBeVisible();
 
 		await modal.getByRole("button", { name: "Close" }).click();
 		await expect(modal).toBeHidden();
@@ -34,6 +35,9 @@ test.describe("readings modal", () => {
 		await expect(
 			modal.getByText("Un mundo feliz, Aldous Huxley"),
 		).toBeVisible();
-		await expect(modal.getByText("Leyendo actualmente")).toBeVisible();
+		// exact: the sr-only "Leyendo actualmente:" spans per book would also match
+		await expect(
+			modal.getByText("Leyendo actualmente", { exact: true }),
+		).toBeVisible();
 	});
 });

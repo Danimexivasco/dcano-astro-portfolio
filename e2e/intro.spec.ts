@@ -67,9 +67,13 @@ test.describe("intro section", () => {
 		await intro.getByRole("link", { name: "About me" }).click();
 		await expect(page).toHaveURL("/about");
 		await expect(
-			page.getByRole("heading", { level: 1, name: "About" }),
+			page.getByRole("heading", { level: 1, name: "Daniel Cano" }),
 		).toBeVisible();
-		await expect(page.getByText("This page is coming soon.")).toBeVisible();
+		await expect(
+			page.getByText(
+				"A restless, curious human by nature, constantly evolving and learning.",
+			),
+		).toBeVisible();
 	});
 
 	test("renders the Spanish intro and about page", async ({ page }) => {
@@ -91,10 +95,10 @@ test.describe("intro section", () => {
 		await intro.getByRole("link", { name: "Sobre mí" }).click();
 		await expect(page).toHaveURL("/es/sobre-mi");
 		await expect(
-			page.getByRole("heading", { level: 1, name: "Sobre mí" }),
+			page.getByRole("heading", { level: 1, name: "Daniel Cano" }),
 		).toBeVisible();
 		await expect(
-			page.getByText("Esta página estará disponible pronto."),
+			page.getByText("Ser humano inquieto y curioso por naturaleza"),
 		).toBeVisible();
 	});
 
