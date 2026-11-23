@@ -25,6 +25,12 @@ describe("badge utils", () => {
 				const classes = getBadgeClasses("muted");
 				expect(classes).toContain("text-muted");
 			});
+
+			it("applies accent variant classes", () => {
+				const classes = getBadgeClasses("accent");
+				expect(classes).toContain("text-accent");
+				expect(classes).toContain("dark:text-accent-green");
+			});
 		});
 
 		describe("sizes", () => {

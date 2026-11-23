@@ -1,0 +1,35 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: México
+description: Four years living in Mérida, Yucatán — cenotes, Mayan ruins and the people that made México home.
+---
+
+import Container from "@components/ui/container/Container.astro";
+import Link from "@components/ui/link/Link.astro";
+import { ArrowLeft } from "@components/icons";
+
+<Container class="flex flex-col gap-10 py-12 md:gap-14 md:py-16">
+	<Link
+		href="/about"
+		variant="muted"
+		noUnderline
+		class="self-start gap-2 font-mono text-small uppercase tracking-widest"
+	>
+		<ArrowLeft class="size-4" />
+		Back to about me
+	</Link>
+
+	<div class="flex max-w-3xl flex-col gap-6">
+		<span aria-hidden="true" class="text-4xl">🇲🇽</span>
+		<h1 class="text-h2 text-text">México</h1>
+		<div class="max-w-[60ch] text-lg text-muted [&_p+p]:mt-4">
+
+		In 2014 I packed two suitcases and moved to Mérida, Yucatán, with no plan beyond staying a while. What was meant to be a short adventure turned into four years of my life.
+
+		I fell for the Yucatán: cenotes hidden in the jungle, the Mayan ruins of Uxmal and Chichén Itzá, and the kind of sunsets that make you forget about deadlines.
+
+		But above all, the people. I came back to Spain a different person, and to this day I still keep great friendships from those years.
+
+		</div>
+	</div>
+</Container>

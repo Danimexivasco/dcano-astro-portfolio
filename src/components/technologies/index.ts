@@ -5,7 +5,7 @@ export type {
 } from "./types";
 export type { TechIconVariant } from "./utils";
 export {
-	createTechnologiesModalHandlers,
+	createTechnologyFilter,
 	TECHNOLOGIES_ROWS,
 	TECHNOLOGY_SECTIONS,
 	techIconSrc,

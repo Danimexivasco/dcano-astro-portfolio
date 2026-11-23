@@ -1,0 +1,67 @@
+---
+import { Close } from "@components/icons";
+import { type Lang, useTranslations } from "@features/i18n";
+
+export type Props = {
+	lang: Lang;
+	/** Unique element id of the modal root; also used for aria-labelledby. */
+	id: string;
+	title: string;
+	/** Element id of the control that opens the modal. */
+	triggerId: string;
+	/** Tailwind max-width class for the panel. */
+	panelClass?: string;
+};
+
+const { lang, id, title, triggerId, panelClass = "max-w-3xl" } = Astro.props;
+const t = useTranslations({ lang });
+const titleId = `${id}-title`;
+---
+
+<script>
+	import { createModalHandlers } from "src/utils/modal";
+
+	for (const modal of document.querySelectorAll<HTMLElement>("[data-modal]")) {
+		const triggerId = modal.getAttribute("data-modal-trigger");
+		if (!triggerId) continue;
+		createModalHandlers(modal, triggerId, {
+			// Let page-specific scripts react to close (e.g. reset a filter).
+			onClose: () => {
+				modal.dispatchEvent(new CustomEvent("modal:close"));
+			},
+		}).init();
+	}
+</script>
+
+<div
+	id={id}
+	data-modal
+	data-modal-trigger={triggerId}
+	class="fixed inset-0 z-50 hidden items-center justify-center p-4 squircle"
+	data-open="false"
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby={titleId}
+>
+	<div class="absolute inset-0 bg-black/60"></div>
+	<div
+		data-modal-panel
+		class:list={[
+			"relative flex max-h-[80vh] w-full flex-col gap-6 overflow-hidden rounded-2xl border border-border bg-bg p-6",
+			panelClass,
+		]}
+	>
+		<div class="flex items-center justify-between gap-4">
+			<h3 id={titleId} class="text-h3 text-text font-mono">{title}</h3>
+			<button
+				type="button"
+				data-modal-close
+				aria-label={t("common.close")}
+				class="inline-flex size-10 items-center justify-center rounded-full text-text hover:bg-bg-subtle"
+			>
+				<Close class="size-5" />
+			</button>
+		</div>
+		<slot />
+	</div>
+</div>

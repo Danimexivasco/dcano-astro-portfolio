@@ -1,0 +1,50 @@
+---
+import Modal from "@components/ui/modal/Modal.astro";
+import { type Lang, useTranslations } from "@features/i18n";
+import type { ReadingBook } from "./readings";
+
+export type Props = {
+	lang: Lang;
+	books: ReadingBook[];
+};
+
+const { lang, books } = Astro.props;
+const t = useTranslations({ lang });
+---
+
+<Modal
+	lang={lang}
+	id="readings-modal"
+	title={t("about.readingsModalTitle")}
+	triggerId="readings-trigger"
+	panelClass="max-w-lg"
+>
+	<ul class="flex flex-col gap-3 overflow-y-auto overscroll-contain pb-6 text-small text-text">
+		{
+			books.map((book) => (
+				<li class="flex flex-col gap-2">
+					<span class="flex items-center gap-2">
+						{book.reading && (
+							<span class="sr-only">{t("about.readingsLegend")}: </span>
+							<span aria-hidden="true" class="inline-block size-3 bg-accent-green"></span>
+						)}
+						<span class:list={book.reading ? "text-accent-green" : "text-text"}>
+            <strong><em>{book.title}</em></strong>, {book.author}
+						</span>
+					</span>
+					{book.series && (
+						<ul class="ms-5 flex flex-col gap-1 text-muted">
+							{book.series.map((entry) => (
+								<li><em>{entry}</em></li>
+							))}
+						</ul>
+					)}
+				</li>
+			))
+		}
+	</ul>
+  <p class="flex items-center gap-2 text-xs text-muted">
+    <span aria-hidden="true" class="inline-block size-2 bg-accent-green"></span>
+    {t("about.readingsLegend")}
+  </p>
+</Modal>

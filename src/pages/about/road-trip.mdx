@@ -1,0 +1,35 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: Road Trip
+description: Six months as a van nomad — nine countries and +15,000 km following the Mediterranean and the Greco-Roman world.
+---
+
+import Container from "@components/ui/container/Container.astro";
+import Link from "@components/ui/link/Link.astro";
+import { ArrowLeft } from "@components/icons";
+
+<Container class="flex flex-col gap-10 py-12 md:gap-14 md:py-16">
+	<Link
+		href="/about"
+		variant="muted"
+		noUnderline
+		class="self-start gap-2 font-mono text-small uppercase tracking-widest"
+	>
+		<ArrowLeft class="size-4" />
+		Back to about me
+	</Link>
+
+	<div class="flex max-w-3xl flex-col gap-6">
+		<span aria-hidden="true" class="text-4xl">🚐️</span>
+		<h1 class="text-h2 text-text">Road Trip</h1>
+		<div class="max-w-[60ch] text-lg text-muted [&_p+p]:mt-4">
+
+		In 2023 I packed my van and left Spain with no return date. Six months, nine countries and more than 15,000 km later, the trip had become the journey of my life.
+
+		From Spain through France and Italy, then down to Slovenia, Croatia, Bosnia, Montenegro and Albania before reaching Greece — following the footsteps of the Greco-Roman world: temples, amphitheatres and harbours that once saw the Mediterranean as the centre of the world.
+
+		Living with everything I own in a van taught me that less is more: every morning I chose where to go next, and every night the sky was my roof.
+
+		</div>
+	</div>
+</Container>

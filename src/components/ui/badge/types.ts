@@ -7,7 +7,7 @@ export type BadgeProps = {
 	class?: string;
 } & HTMLAttributes<"span">;
 
-export type BadgeVariant = "primary" | "muted";
+export type BadgeVariant = "primary" | "muted" | "accent";
 
 export type BadgeSize = "sm" | "md";
 

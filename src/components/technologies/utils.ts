@@ -1,4 +1,3 @@
-import { createModalHandlers } from "src/utils/modal";
 import type { TechnologyGroup } from "./types";
 
 export type TechIconVariant = "light" | "dark";
@@ -159,26 +158,22 @@ export function technologyMatches(name: string, query: string): boolean {
 	return name.toLowerCase().includes(q);
 }
 
-export type TechnologiesModalHandlers = {
+export type TechnologyFilter = {
 	init: () => void;
 	destroy: () => void;
-	open: () => void;
-	close: () => void;
-	handleOutsideClick: (event: MouseEvent) => void;
-	handleKeydown: (event: KeyboardEvent) => void;
 	handleFilterInput: () => void;
 	resetFilter: () => void;
 };
 
 /**
- * Wires the "All technologies" modal to its trigger button.
+ * Wires the text filter inside the "All technologies" modal.
  * Generic dialog behaviour (open/close, Escape, overlay click, focus trap and
- * focus return) comes from `createModalHandlers`; this adds the text filter.
+ * focus return) is wired by the `Modal` component; this only filters items and
+ * resets the filter when the modal emits `modal:close`.
  */
-export function createTechnologiesModalHandlers(
+export function createTechnologyFilter(
 	modal: HTMLElement | string,
-	trigger: HTMLElement | string,
-): TechnologiesModalHandlers {
+): TechnologyFilter {
 	const modalEl =
 		typeof modal === "string"
 			? document.querySelector<HTMLElement>(`#${modal}`)
@@ -217,31 +212,23 @@ export function createTechnologiesModalHandlers(
 		applyFilter(filterInput?.value ?? "");
 	}
 
-	const base = createModalHandlers(
-		modalEl ?? document.createElement("div"),
-		trigger,
-		{
-			onClose: resetFilter,
-		},
-	);
+	function handleModalClose() {
+		resetFilter();
+	}
 
 	function init() {
-		base.init();
 		filterInput?.addEventListener("input", handleFilterInput);
+		modalEl?.addEventListener("modal:close", handleModalClose);
 	}
 
 	function destroy() {
-		base.destroy();
 		filterInput?.removeEventListener("input", handleFilterInput);
+		modalEl?.removeEventListener("modal:close", handleModalClose);
 	}
 
 	return {
 		init,
 		destroy,
-		open: base.open,
-		close: base.close,
-		handleOutsideClick: base.handleOutsideClick,
-		handleKeydown: base.handleKeydown,
 		handleFilterInput,
 		resetFilter,
 	};
