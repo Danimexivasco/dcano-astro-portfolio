@@ -9,16 +9,16 @@ type HeroContent = {
 
 const enHero: HeroContent = {
 	heading: "Engineering",
-	badge: "AI powered Senior Software Engineer",
-	primaryCta: "View Projects",
-	secondaryCta: "Architecture Specs",
+	badge: "Senior Software Engineer",
+	primaryCta: "View projects",
+	secondaryCta: "Professional trajectory",
 };
 
 const esHero: HeroContent = {
-	heading: "Ingeniería con",
-	badge: "Ingeniero de Software Senior impulsado por IA",
+	heading: "Ingeniería",
+	badge: "Ingeniero de Software Senior",
 	primaryCta: "Ver proyectos",
-	secondaryCta: "Especificaciones de arquitectura",
+	secondaryCta: "Trayectoria profesional",
 };
 
 // The mobile overlay renders its own toggle link with the same label, so language

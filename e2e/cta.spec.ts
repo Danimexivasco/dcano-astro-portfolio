@@ -83,8 +83,19 @@ test.describe("cta section", () => {
 		await expect(cta).toHaveAttribute("data-reveal", "pending");
 		await cta.scrollIntoViewIfNeeded();
 		await expect(cta).toHaveAttribute("data-reveal", "visible");
-		await expect(card).toHaveCSS("opacity", "1");
-		await expect(card).toHaveCSS("transform", "none");
+		// WebKit settles the 600ms reveal a hair off the exact end state (e.g.
+		// opacity 0.999789), so assert the end state with a tolerance.
+		await expect
+			.poll(() =>
+				card.evaluate((el) => {
+					const style = getComputedStyle(el);
+					const y = /matrix\(.*,\s*(-[\d.]+)\)$/.exec(style.transform)?.[1];
+					return (
+						Number(style.opacity) >= 0.99 && (!y || Math.abs(Number(y)) < 0.5)
+					);
+				}),
+			)
+			.toBeTruthy();
 	});
 
 	test("renders the Spanish CTA card", async ({ page }) => {
