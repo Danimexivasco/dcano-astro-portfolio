@@ -28,7 +28,8 @@
 		"check": "biome check .",
 		"check:write": "biome check . --write",
 		"lint": "biome lint .",
-		"verify": "pnpm check && pnpm test:unit && pnpm test:e2e"
+		"verify": "pnpm check && pnpm test:unit && pnpm test:e2e",
+		"verify:fedora": "pnpm check && pnpm test:unit && pnpm test:e2e:podman"
 	},
 	"dependencies": {
 		"@astrojs/mdx": "8.1.0",

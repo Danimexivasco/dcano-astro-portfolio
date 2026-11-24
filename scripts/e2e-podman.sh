@@ -24,8 +24,12 @@ cleanup
 # it is reused as-is — no install step needed inside the container. corepack
 # activates the pnpm version pinned by `packageManager`, so the webServer
 # (`pnpm run start`) and tests run with the same tooling as on the host.
+# COREPACK_HOME is a named volume so the pnpm tarball is downloaded once, not
+# on every run (the container itself is ephemeral).
 podman run --rm --init --name "$NAME" \
 	--security-opt label=disable \
+	-e COREPACK_HOME=/corepack-cache \
+	-v dcano-e2e-corepack:/corepack-cache \
 	-v "$PWD:/workspace" -w /workspace \
 	"$IMAGE" \
 	bash -c 'corepack enable && exec pnpm exec playwright test "$@"' playwright "$@"
