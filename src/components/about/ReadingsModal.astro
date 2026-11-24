@@ -26,9 +26,9 @@ const t = useTranslations({ lang });
 					<span class="flex items-center gap-2">
 						{book.reading && (
 							<span class="sr-only">{t("about.readingsLegend")}: </span>
-							<span aria-hidden="true" class="inline-block size-3 bg-accent-green"></span>
+							<span aria-hidden="true" class="inline-block size-3 bg-accent dark:bg-accent-green"></span>
 						)}
-						<span class:list={book.reading ? "text-accent-green" : "text-text"}>
+						<span class:list={book.reading ? "text-accent dark:text-accent-green" : "text-text"}>
             <strong><em>{book.title}</em></strong>, {book.author}
 						</span>
 					</span>
@@ -44,7 +44,7 @@ const t = useTranslations({ lang });
 		}
 	</ul>
   <p class="flex items-center gap-2 text-xs text-muted">
-    <span aria-hidden="true" class="inline-block size-2 bg-accent-green"></span>
+    <span aria-hidden="true" class="inline-block size-2 bg-accent dark:bg-accent-green"></span>
     {t("about.readingsLegend")}
   </p>
 </Modal>
