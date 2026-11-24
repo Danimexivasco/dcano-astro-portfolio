@@ -44,8 +44,8 @@ const titleId = `${modalId}-title`;
 	>
 		<div class="flex items-start justify-between gap-4">
 			<div class="flex flex-col gap-1">
-				<h3 id={titleId} class="text-h3 text-text">{localize(item.role, lang)}</h3>
-				<p class="text-base text-muted">{item.company}</p>
+				<h3 id={titleId} class="font-mono text-h3 text-text">{localize(item.role, lang)}</h3>
+				<p class="font-mono text-base text-muted">{item.company}</p>
 				<p class="font-mono text-small uppercase tracking-wide text-muted">
 					{item.startYear} — {item.endYear ?? t("trajectory.present")}
 				</p>
@@ -62,7 +62,7 @@ const titleId = `${modalId}-title`;
 		<ul
 			tabindex="0"
 			aria-label={t("trajectory.viewTasks")}
-			class="flex flex-col gap-3 overflow-y-auto overscroll-contain list-disc pl-5 text-base text-muted marker:text-primary"
+			class="flex flex-col gap-3 overflow-y-auto overscroll-contain list-disc pl-5 text-small text-muted marker:text-primary"
 		>
 			{
 				item.tasks.map((task) => <li>{localize(task, lang)}</li>)
