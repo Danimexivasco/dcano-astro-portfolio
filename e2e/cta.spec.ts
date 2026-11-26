@@ -1,15 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { expectResumeLinks, openResumeMenu } from "./resume-menu";
 
-const enHeadingLine1 = "Ready to architect your next";
-const enHeadingLine2 = "breakthrough?";
+const enHeadingLine1 = "Ready to build your next";
+const enHeadingLine2 = "project together?";
 const enBody =
-	"I am currently accepting select consulting projects and high-impact full-time opportunities.";
+	"I am currently open to high-impact full-time opportunities and select consulting projects.";
 const enScheduleLabel = "Schedule a Consultation";
-const esHeadingLine1 = "¿Listo para diseñar tu próximo";
-const esHeadingLine2 = "gran avance?";
+const esHeadingLine1 = "¿Listo para construir tu próximo";
+const esHeadingLine2 = "proyecto juntos?";
 const esBody =
-	"Actualmente acepto proyectos de consultoría selectos y oportunidades de alto impacto a tiempo completo.";
+	"Actualmente estoy abierto a oportunidades de alto impacto a tiempo completo y proyectos de consultoría selectos.";
 const esScheduleLabel = "Agenda una consulta";
 
 test.describe("cta section", () => {
