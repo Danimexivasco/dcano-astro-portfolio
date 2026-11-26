@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { TRAJECTORY_ITEMS } from "../src/components/trajectory/utils";
 
 test.describe("trajectory section", () => {
 	test("renders the four roles in order with the current one marked", async ({
@@ -70,7 +71,10 @@ test.describe("trajectory section", () => {
 		await trigger.click();
 		await expect(modal).toBeVisible();
 		await expect(modal).toHaveAttribute("aria-modal", "true");
-		await expect(modal.locator("li")).toHaveCount(8);
+		const santanderTasks = TRAJECTORY_ITEMS.find(
+			(item) => item.id === "santander-indra",
+		)?.tasks.length;
+		await expect(modal.locator("li")).toHaveCount(santanderTasks ?? 0);
 		await expect(trigger).toHaveAttribute("aria-expanded", "true");
 
 		await modal.getByRole("button", { name: "Close" }).click();
