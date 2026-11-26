@@ -26,8 +26,8 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 				es: "Gestioné sistemas CRM y ERP (HubSpot, Openbravo) para optimizar las operaciones del negocio.",
 			},
 			{
-				en: "Ran web analytics with Google Analytics and Funnelytics to guide data-driven UX decisions.",
-				es: "Realicé analítica web con Google Analytics y Funnelytics para guiar decisiones de UX basadas en datos.",
+				en: "Ran web analytics with Google Analytics and Funnelytics to guide data-driven decisions.",
+				es: "Realicé analítica web con Google Analytics y Funnelytics para guiar decisiones basadas en datos.",
 			},
 		],
 	},
@@ -64,6 +64,10 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 			{
 				en: "Delivered projects for the German Government (Corona Warn App, open source), Vimcar, Bahlsen, iF Design and FriEnt.",
 				es: "Entregué proyectos para el Gobierno alemán (Corona Warn App, código abierto), Vimcar, Bahlsen, iF Design y FriEnt.",
+			},
+			{
+				en: "Primarily worked with React/Jamstack, also contributing as a full-stack developer on Node.js/Express projects, and gained experience maintaining React Native apps and building Webflow sites.",
+				es: "Trabajé principalmente con React/Jamstack, contribuyendo también como desarrollador fullstack en proyectos con Node.js/Express, y mantuve apps de React Native y sitios Webflow.",
 			},
 			{
 				en: "Mentored new hires, facilitated team collaboration and ran PR reviews; applied Scrum/Kanban and SOLID principles.",
@@ -114,8 +118,16 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 				es: "Mejoré la fiabilidad del CI/CD con GitHub Actions, subiendo el éxito de despliegues al 95% al corregir tests inestables.",
 			},
 			{
-				en: "Leveraged AI agents for refactoring, documentation, test generation and PR creation; ran tech talks on the new patterns.",
-				es: "Usé agentes de IA para refactorizar, documentar, generar tests y crear PRs; impartí charlas técnicas sobre los nuevos patrones.",
+				en: "Leveraged GitHub Copilot to accelerate refactoring, documentation, test generation and PR creation.",
+				es: "Usé GitHub Copilot para acelerar la refactorización, la documentación, la generación de tests y la creación de PRs.",
+			},
+			{
+				en: "Delivered internal tech talks to drive adoption of new architectural patterns (Event Bus, Zustand, i18n and breadcrumb cross-application communication).",
+				es: "Impartí charlas técnicas internas para impulsar la adopción de nuevos patrones arquitectónicos (Event Bus, Zustand, comunicación cross-application de i18n y breadcrumbs).",
+			},
+			{
+				en: "Actively contributed to code reviews, mentoring and technical support, improving team productivity and code quality.",
+				es: "Contribuí activamente en code reviews, mentoring y soporte técnico, mejorando la productividad del equipo y la calidad del código.",
 			},
 		],
 	},
