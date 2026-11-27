@@ -68,6 +68,12 @@ describe("button utils", () => {
 				expect(classes).toContain("bg-transparent");
 				expect(classes).toContain("hover:bg-bg-subtle");
 			});
+
+			it("applies bare variant classes without hover background", () => {
+				const classes = getButtonClasses("bare");
+				expect(classes).toContain("bg-transparent");
+				expect(classes).not.toContain("hover:bg");
+			});
 		});
 
 		describe("sizes", () => {

@@ -149,12 +149,10 @@ test.describe("intro section", () => {
 
 	test("language picker keeps the about route", async ({ page }) => {
 		await page.goto("/about");
-		const pickerButton = page.locator("#site-header .language-picker button");
-		const spanish = page.getByRole("link", { name: "Español" });
-		await expect(async () => {
-			await pickerButton.click();
-			await expect(spanish).toBeVisible({ timeout: 1000 });
-		}).toPass();
-		await expect(spanish).toHaveAttribute("href", "/es/sobre-mi");
+		await page
+			.locator("#site-header")
+			.getByRole("link", { name: /Español$/ })
+			.click();
+		await expect(page).toHaveURL("/es/sobre-mi");
 	});
 });

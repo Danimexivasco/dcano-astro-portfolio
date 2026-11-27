@@ -21,19 +21,17 @@ const esHero: HeroContent = {
 	secondaryCta: "Trayectoria profesional",
 };
 
-// The mobile overlay renders its own toggle link with the same label, so language
-// links must be scoped to the header picker to stay unambiguous.
-async function switchLanguage(page: Page, label: string) {
-	const picker = page.locator("#site-header .language-picker");
-	const option = picker.getByRole("link", { name: label });
+// The header and mobile overlay each render a one-click language link, so
+// language links must be scoped to the header picker to stay unambiguous.
+// The accessible name is localized, so match on the target language at the end
+// ("Switch language to X" / "Cambiar idioma a X").
+function languageLink(target: string): RegExp {
+	return new RegExp(`${target}$`);
+}
 
-	// Retry the open click: the picker script can attach after the SSR markup is visible,
-	// so a single click may land before the dropdown is wired and leave it closed.
-	await expect(async () => {
-		await picker.locator("button").click();
-		await expect(option).toBeVisible({ timeout: 1000 });
-	}).toPass();
-	await option.click();
+async function switchLanguage(page: Page, target: string) {
+	const picker = page.locator("#site-header");
+	await picker.getByRole("link", { name: languageLink(target) }).click();
 }
 
 async function expectHero(page: Page, hero: HeroContent) {
@@ -64,7 +62,7 @@ test.describe("i18n", () => {
 			await page.setViewportSize({ width: 375, height: 667 });
 		});
 
-		test("menu shows a single toggle link to the other language", async ({
+		test("menu shows a one-click toggle link to the other language", async ({
 			page,
 		}) => {
 			await page.goto("/");
@@ -72,15 +70,22 @@ test.describe("i18n", () => {
 
 			await page.locator("#menu-toggle").click();
 			const overlay = page.locator("#mobile-overlay");
-			await expect(overlay).toContainText("Español");
-			await expect(overlay.getByRole("listbox")).toHaveCount(0);
+			await expect(
+				overlay.getByRole("link", { name: languageLink("Español") }),
+			).toBeVisible();
 
-			await overlay.getByRole("link", { name: "Español" }).click();
+			await overlay
+				.getByRole("link", { name: languageLink("Español") })
+				.click();
 			await expectHero(page, esHero);
 
 			await page.locator("#menu-toggle").click();
-			await expect(overlay).toContainText("English");
-			await overlay.getByRole("link", { name: "English" }).click();
+			await expect(
+				overlay.getByRole("link", { name: languageLink("English") }),
+			).toBeVisible();
+			await overlay
+				.getByRole("link", { name: languageLink("English") })
+				.click();
 			await expectHero(page, enHero);
 		});
 	});
