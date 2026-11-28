@@ -154,9 +154,14 @@ test.describe("Mobile menu", () => {
 		const toggle = page.locator("#menu-toggle");
 		const close = page.locator("#menu-close");
 
+		// Stay below the 50px hide threshold so the header is never hidden:
+		// a hidden header makes the browser scroll to y=0 when the toggle is
+		// clicked, which would corrupt the saved scroll position. Coalesced
+		// scroll events (WebKit) cannot hide it either, since every possible
+		// final event lands at y <= 50.
 		await page.evaluate(() => {
 			document.documentElement.style.scrollBehavior = "auto";
-			window.scrollTo(0, 400);
+			window.scrollTo(0, 30);
 		});
 		const before = await page.evaluate(() => window.scrollY);
 		expect(before).toBeGreaterThan(0);
@@ -179,5 +184,49 @@ test.describe("Mobile menu", () => {
 		await close.click();
 		await expect(body).not.toHaveCSS("position", "fixed");
 		await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
+	});
+});
+
+test.describe("Header scroll behavior", () => {
+	test.beforeEach(async ({ page }) => {
+		await page.setViewportSize(MOBILE_VIEWPORT);
+		await page.goto("/");
+		// Instant scrolling keeps scroll-position assertions deterministic
+		// (html has scroll-behavior: smooth by default).
+		await page.evaluate(() => {
+			document.documentElement.style.scrollBehavior = "auto";
+		});
+	});
+
+	test("hides on scroll down and shows on scroll up (mobile)", async ({
+		page,
+	}) => {
+		const header = page.locator("#site-header");
+		await expect(header).toHaveAttribute("data-hidden", "false");
+
+		// Past the 50px threshold a downward scroll hides it (slides away)
+		await page.evaluate(() => window.scrollTo(0, 100));
+		await expect(header).toHaveAttribute("data-hidden", "true");
+		await expect(header).not.toBeInViewport();
+
+		await page.evaluate(() => window.scrollTo(0, 500));
+		await expect(header).toHaveAttribute("data-hidden", "true");
+		await expect(header).not.toBeInViewport();
+
+		await page.evaluate(() => window.scrollTo(0, 100));
+		await expect(header).toHaveAttribute("data-hidden", "false");
+		await expect(header).toBeInViewport();
+	});
+
+	test("stays visible on desktop while scrolling down", async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.goto("/");
+		const header = page.locator("#site-header");
+
+		await page.evaluate(() => window.scrollTo(0, 500));
+		await page.evaluate(() => window.scrollTo(0, 900));
+		// data-hidden is set regardless, but the CSS only applies it on mobile
+		await expect(header).toHaveAttribute("data-hidden", "true");
+		await expect(header).toBeInViewport();
 	});
 });

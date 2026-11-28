@@ -179,7 +179,8 @@ picture {
 		background-color 300ms var(--ease-standard),
 		border-radius 300ms var(--ease-standard),
 		backdrop-filter 300ms var(--ease-standard),
-		box-shadow 300ms var(--ease-standard);
+		box-shadow 300ms var(--ease-standard),
+		transform 300ms var(--ease-standard);
 }
 
 #site-header[data-scrolled="true"] {
@@ -199,6 +200,13 @@ picture {
 @supports (backdrop-filter: blur(1px)) {
 	#site-header[data-scrolled="true"] {
 		backdrop-filter: blur(12px);
+	}
+}
+
+/* Hide on scroll down, mobile only (data-hidden set in Header.astro) */
+@media (max-width: 767px) {
+	#site-header[data-hidden="true"] {
+		transform: translateY(-150%);
 	}
 }
 
