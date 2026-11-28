@@ -13,7 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
 	{
 		path: "design-system",
 		labelKey: "design-system.title",
-		showInNav: import.meta.env.DEV,
+		showInNav: false,
 	},
 ];
 
