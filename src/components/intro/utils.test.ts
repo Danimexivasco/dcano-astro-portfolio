@@ -53,6 +53,69 @@ describe("createResumeMenuHandlers", () => {
 		});
 	});
 
+	describe("positionMenu", () => {
+		afterEach(() => {
+			vi.unstubAllGlobals();
+		});
+
+		it("opens upward when the menu would overflow the bottom edge", () => {
+			vi.stubGlobal("innerHeight", 768);
+			vi.spyOn(mockList, "getBoundingClientRect").mockReturnValue(
+				new DOMRect(0, 700, 160, 110),
+			);
+			const { openMenu } = createResumeMenuHandlers("resume-menu");
+
+			openMenu();
+
+			expect(mockList.style.top).toBe("auto");
+			expect(mockList.style.bottom).toBe("100%");
+			expect(mockList.style.marginTop).toMatch(/^0(px)?$/);
+			expect(mockList.style.marginBottom).toMatch(/^4(px)?$/);
+		});
+
+		it("keeps the default downward placement when there is room below", () => {
+			vi.stubGlobal("innerHeight", 768);
+			vi.spyOn(mockList, "getBoundingClientRect").mockReturnValue(
+				new DOMRect(0, 500, 160, 110),
+			);
+			const { openMenu } = createResumeMenuHandlers("resume-menu");
+
+			openMenu();
+
+			expect(mockList.style.top).toBe("");
+			expect(mockList.style.bottom).toBe("");
+		});
+
+		it("aligns to the right edge when the menu would overflow it", () => {
+			vi.stubGlobal("innerWidth", 390);
+			vi.spyOn(mockList, "getBoundingClientRect").mockReturnValue(
+				new DOMRect(300, 100, 160, 110),
+			);
+			const { openMenu } = createResumeMenuHandlers("resume-menu");
+
+			openMenu();
+
+			expect(mockList.style.left).toBe("auto");
+			expect(mockList.style.right).toMatch(/^0(px)?$/);
+		});
+
+		it("recomputes the position on every open", () => {
+			vi.stubGlobal("innerHeight", 768);
+			const rectSpy = vi
+				.spyOn(mockList, "getBoundingClientRect")
+				.mockReturnValue(new DOMRect(0, 700, 160, 110));
+			const { toggleMenu } = createResumeMenuHandlers("resume-menu");
+
+			toggleMenu();
+			expect(mockList.style.bottom).toMatch(/^100%(px)?$/);
+
+			rectSpy.mockReturnValue(new DOMRect(0, 300, 160, 110));
+			toggleMenu();
+			toggleMenu();
+			expect(mockList.style.bottom).toBe("");
+		});
+	});
+
 	describe("handleOutsideClick", () => {
 		it("closes the menu when the click target is outside", () => {
 			mockButton.setAttribute("aria-expanded", "true");

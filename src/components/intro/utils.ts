@@ -11,6 +11,10 @@ export const RESUMES = {
 	},
 } as const satisfies Record<Lang, { href: string; filename: string }>;
 
+/** Keep this in sync with the menu's base classes: it opens downward (`top-full mt-1`)
+ * and right-aligned from `md`. `positionMenu` only overrides inline when needed. */
+const VIEWPORT_MARGIN = 8;
+
 export function createResumeMenuHandlers(menu: Element | string) {
 	const menuEl =
 		typeof menu === "string"
@@ -23,10 +27,33 @@ export function createResumeMenuHandlers(menu: Element | string) {
 		return button?.getAttribute("aria-expanded") === "true";
 	}
 
+	function positionMenu() {
+		if (!list) return;
+		// Reset overrides so the measurement reflects the default placement
+		list.style.top = "";
+		list.style.bottom = "";
+		list.style.left = "";
+		list.style.right = "";
+		list.style.marginTop = "";
+		list.style.marginBottom = "";
+		const rect = list.getBoundingClientRect();
+		if (rect.right > window.innerWidth - VIEWPORT_MARGIN) {
+			list.style.left = "auto";
+			list.style.right = "0";
+		}
+		if (rect.bottom > window.innerHeight - VIEWPORT_MARGIN) {
+			list.style.top = "auto";
+			list.style.bottom = "100%";
+			list.style.marginTop = "0";
+			list.style.marginBottom = "4px";
+		}
+	}
+
 	function openMenu() {
 		if (!button || !list) return;
 		button.setAttribute("aria-expanded", "true");
 		list.classList.remove("hidden");
+		positionMenu();
 	}
 
 	function closeMenu() {
