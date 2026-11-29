@@ -41,8 +41,8 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 		},
 		company: "Digital Cuisine",
 		summary: {
-			en: "Delivered pixel-perfect, responsive apps for clients like the German Government and Vimcar. Led testing strategies, PWA development and performance work reaching 100/100 on Lighthouse.",
-			es: "Entregué apps responsive y con precisión de píxel para clientes como el Gobierno alemán y Vimcar. Lideré estrategias de testing, desarrollo de PWA y trabajo de rendimiento con 100/100 en Lighthouse.",
+			en: "Delivered pixel-perfect, responsive apps for clients like the German Government. Led testing strategies, PWA development and performance work reaching 100/100 on Lighthouse, with early adoption of AI tools (Windsurf, GitHub Copilot) to multiply delivery speed.",
+			es: "Entregué apps responsive y con precisión de píxel para clientes como el Gobierno alemán. Lideré estrategias de testing, desarrollo de PWA y trabajo de rendimiento con 100/100 en Lighthouse, con adopción temprana de herramientas de IA (Windsurf, GitHub Copilot) para multiplicar la velocidad de entrega.",
 		},
 		tasks: [
 			{
@@ -73,6 +73,10 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 				en: "Mentored new hires, facilitated team collaboration and ran PR reviews; applied Scrum/Kanban and SOLID principles.",
 				es: "Formé a nuevas incorporaciones, facilité la colaboración del equipo y gestioné revisiones de PR; apliqué Scrum/Kanban y principios SOLID.",
 			},
+			{
+				en: "Adopted Windsurf (now Devin) and GitHub Copilot to multiply delivery speed across client projects.",
+				es: "Adopté Windsurf (actualmente Devin) y GitHub Copilot para multiplicar la velocidad de entrega en los proyectos de clientes.",
+			},
 		],
 	},
 	{
@@ -85,8 +89,8 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 		},
 		company: "Santander Digital Services - Indra",
 		summary: {
-			en: "Led the migration from a monolith to microfrontends and microservices on an Nx shell. Built an internal SDK ecosystem (15+ SDKs) that cut development time by about 50%.",
-			es: "Lideré la migración de un monolito a microfrontends y microservicios sobre un shell de Nx. Construí un ecosistema interno de SDKs (15+) que redujo el tiempo de desarrollo cerca de un 50%.",
+			en: "Led the migration from a monolith to microfrontends and microservices on an Nx shell. Built an internal SDK ecosystem (15+ SDKs) that cut development time by about 50%. Strengthened supply chain security by triaging Sonatype CVEs with Nexus Lifecycle and SonarQube.",
+			es: "Lideré la migración de un monolito a microfrontends y microservicios sobre un shell de Nx. Construí un ecosistema interno de SDKs (15+) que redujo el tiempo de desarrollo cerca de un 50%. Reforcé la seguridad de la cadena de suministro gestionando CVEs de Sonatype con Nexus Lifecycle y SonarQube.",
 		},
 		tasks: [
 			{
@@ -100,6 +104,10 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 			{
 				en: "Built an internal SDK ecosystem (15+ SDKs) standardizing API consumption across 10+ microfrontends and 8+ teams, cutting development time by ~50%.",
 				es: "Construí un ecosistema interno de SDKs (15+) que estandariza el consumo de APIs en 10+ microfrontends y 8+ equipos, reduciendo el tiempo de desarrollo ~50%.",
+			},
+			{
+				en: "Strengthened supply chain security by triaging Sonatype-reported CVEs that were blocking CI pipelines, using Sonatype Nexus Lifecycle for SCA and SonarQube for SAST.",
+				es: "Reforcé la seguridad de la cadena de suministro: analicé y prioricé las vulnerabilidades (CVEs) detectadas por Sonatype que bloqueaban la CI, utilizando Sonatype Nexus Lifecycle para SCA y SonarQube para SAST.",
 			},
 			{
 				en: "Standardized the i18n strategy across repositories with cross-application language sync via events.",
@@ -141,8 +149,8 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 		},
 		company: "DGPE (Dirección General del Patrimonio del Estado) - Altia",
 		summary: {
-			en: "Developing a desktop app for the Spanish Ministry of Finance around PLACSP tender workflows, with DGPE and Oracle. Designed the SQLite schema and hardened the E2E and CI pipeline.",
-			es: "Desarrollo una app de escritorio para el Ministerio de Hacienda español en torno a los flujos de licitación de PLACSP, junto a DGPE y Oracle. Diseñé el esquema SQLite y reforcé el pipeline E2E y de CI.",
+			en: "Developed a desktop application for the DGPE, focused on PLACSP tender workflows, in collaboration with Oracle. Led a team of 4 developers, improved the E2E and CI pipelines, and proposed improvements to codebase maintainability and scalability.",
+			es: "Desarrollé una aplicación de escritorio para la DGPE, centrada en los flujos de licitación de PLACSP, en colaboración con Oracle. Lideré un equipo de 4 desarrolladores, mejoré los pipelines de E2E y CI y propuse mejoras para la mantenibilidad y escalabilidad del código.",
 		},
 		tasks: [
 			{
@@ -160,6 +168,30 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 			{
 				en: "Investigated and fixed E2E test failures, making the CI pipeline more reliable.",
 				es: "Investigué y corregí fallos de tests E2E, haciendo el pipeline de CI más fiable.",
+			},
+			{
+				en: "Used Claude Code and OpenCode as development and code review tools, shortening iteration cycles and improving code quality.",
+				es: "Utilicé Claude Code y OpenCode como herramientas de apoyo en el desarrollo diario y las revisiones de código, reduciendo los ciclos de iteración y mejorando la calidad del código.",
+			},
+			{
+				en: "Led a team of 4 developers, providing technical guidance to junior developers, collaborating with senior team members on technical decisions, and ensuring the quality of the team's contributions.",
+				es: "Proporcioné orientación técnica a los desarrolladores junior, colaboré con los perfiles más experimentados en la toma de decisiones técnicas y velé por la calidad de las contribuciones del equipo.",
+			},
+			{
+				en: "Acted as the final reviewer for pull requests, reviewing every merge to keep the main branch stable.",
+				es: "Actué como último responsable de revisión de los pull requests, revisando cada merge para mantener la estabilidad de la rama principal.",
+			},
+			{
+				en: "Built an XML importer that fetched data from government APIs via SOAP and stored it in SQLite for use within the application, along with an exporter that generated valid XML documents containing all user-entered data.",
+				es: "Desarrollé un importador XML que obtenía datos de APIs gubernamentales mediante SOAP y los almacenaba en SQLite para su uso en la aplicación. También desarrollé un exportador que generaba documentos XML válidos con los datos introducidos por el usuario.",
+			},
+			{
+				en: "Integrated digital signature modules, enabling legally valid electronic tender submissions.",
+				es: "Integré módulos de firma digital que permitían presentar licitaciones electrónicamente con validez legal.",
+			},
+			{
+				en: "Applied Domain-Driven Design (DDD) principles to model tender workflows and improve codebase maintainability and scalability.",
+				es: "Apliqué principios de Domain-Driven Design (DDD) para modelar los flujos de licitación y mejorar la mantenibilidad y escalabilidad del código.",
 			},
 		],
 	},
