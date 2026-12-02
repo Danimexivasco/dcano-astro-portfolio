@@ -5,4 +5,4 @@ import { getTooltipClasses } from "./utils";
 const { text, class: className = "" }: TooltipProps = Astro.props;
 ---
 
-<span aria-hidden="true" class={getTooltipClasses(className)}>{text}</span>
+<span data-tooltip aria-hidden="true" class={getTooltipClasses(className)}>{text}</span>

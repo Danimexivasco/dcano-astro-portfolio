@@ -1,5 +1,6 @@
 ---
 import { Tooltip } from "@components/ui/tooltip";
+import { toggleTooltipOnTap } from "../ui/tooltip/utils";
 import { techIconSrc } from "./utils";
 
 export type Props = {
@@ -11,7 +12,7 @@ export type Props = {
 const { name, icon, class: className = "" } = Astro.props;
 ---
 
-<span class:list={["group relative block", className]}>
+<span class:list={["group relative block", className]} data-tooltip-trigger>
 	<img
 		src={techIconSrc(icon, "light")}
 		alt={name}
@@ -32,3 +33,11 @@ const { name, icon, class: className = "" } = Astro.props;
 	/>
 	<Tooltip text={name} />
 </span>
+
+<script>
+	import { closeOpenTooltips, toggleTooltipOnTap } from "../ui/tooltip/utils";
+
+	// Tap-to-toggle tooltip for touch devices; desktop keeps hover/focus.
+	document.addEventListener("click", toggleTooltipOnTap);
+	document.addEventListener("scroll", closeOpenTooltips, { passive: true });
+</script>
