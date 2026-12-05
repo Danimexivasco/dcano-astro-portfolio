@@ -305,28 +305,32 @@ const mediaAlt = (alt?: string) =>
 					{prevProject && (
 						<a
 							href={getProjectHref(prevProject.id.slice(lang.length + 1), lang)}
-							class="flex flex-col gap-1.5 rounded-2xl squircle border border-border bg-bg-subtle p-6 transition duration-300 ease-standard hover:shadow-card-hover dark:hover:border-text"
+							class="flex items-center gap-4 rounded-2xl squircle border border-border bg-bg-subtle p-6 transition duration-300 ease-standard hover:shadow-card-hover dark:hover:border-text"
 						>
 							<ArrowLeft class="size-5 shrink-0" />
-							<span class="text-small text-text-muted">
-								{t("projects.detail.previous")}
-							</span>
-							<span class="flex items-center gap-2 text-xl text-text">
-								{prevProject.data.headline}
+							<span class="flex flex-col gap-1.5">
+								<span class="text-small text-text-muted">
+									{t("projects.detail.previous")}
+								</span>
+								<span class="flex items-center gap-2 text-xl text-text">
+									{prevProject.data.headline}
+								</span>
 							</span>
 						</a>
 					)}
 					{nextProject && (
 						<a
 							href={getProjectHref(nextProject.id.slice(lang.length + 1), lang)}
-							class="flex flex-col items-end gap-1.5 rounded-2xl squircle md:col-start-2 border border-border bg-bg-subtle p-6 text-right transition duration-300 ease-standard hover:shadow-card-hover dark:hover:border-text"
+							class="flex flex-row-reverse items-center gap-4 rounded-2xl squircle md:col-start-2 border border-border bg-bg-subtle p-6 text-right transition duration-300 ease-standard hover:shadow-card-hover dark:hover:border-text"
 						>
 							<ArrowRight class="size-5 shrink-0" />
-							<span class="text-small text-text-muted">
-								{t("projects.detail.next")}
-							</span>
-							<span class="flex items-center gap-2 text-xl text-text">
-								{nextProject.data.headline}
+							<span class="flex flex-col items-end gap-1.5">
+								<span class="text-small text-text-muted">
+									{t("projects.detail.next")}
+								</span>
+								<span class="flex items-center gap-2 text-xl text-text">
+									{nextProject.data.headline}
+								</span>
 							</span>
 						</a>
 					)}
