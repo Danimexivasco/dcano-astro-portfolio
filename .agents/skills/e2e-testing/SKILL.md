@@ -5,7 +5,7 @@ description: Run and write Playwright e2e tests in this repo. Use when running p
 
 # E2E testing (Playwright)
 
-- Specs live in `e2e/` (button, i18n, theme-switcher).
+- Specs live in `e2e/`, one per component or feature.
 - `pnpm test:e2e` uses `webServer.command: "pnpm run start"` (builds then previews).
 - Port 4321 must be free when running e2e — `reuseExistingServer` is `false`, so a running `pnpm dev` makes the run fail instead of silently testing the wrong build.
 - Browsers: `pnpm exec playwright install --with-deps`.
