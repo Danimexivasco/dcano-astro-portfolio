@@ -28,7 +28,7 @@ test.describe("projects page", () => {
 		await page.goto("/projects");
 
 		await expect(
-			page.getByRole("heading", { level: 1, name: "Every project," }),
+			page.getByRole("heading", { level: 1, name: "Turning ideas" }),
 		).toBeVisible();
 		await expect(
 			page.getByRole("heading", { level: 2, name: "All Projects" }),
