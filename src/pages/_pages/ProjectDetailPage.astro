@@ -354,6 +354,16 @@ const mediaAlt = (alt?: string) =>
 		margin-top: 1.25rem;
 	}
 
+	/* matches the ui/Link default variant; body text is muted so links stay legible */
+	.project-body :global(a) {
+		color: var(--color-muted);
+		text-decoration: underline;
+	}
+
+	.project-body :global(a:hover) {
+		color: var(--color-text-muted);
+	}
+
 	.project-body :global(ul) {
 		list-style: disc;
 		padding-left: 1.25rem;

@@ -114,6 +114,20 @@ test.describe("projects page", () => {
 		).toBeVisible();
 	});
 
+	test("styles markdown links in the project body as links", async ({
+		page,
+	}) => {
+		await page.goto("/projects/vimcar");
+
+		const link = page.getByRole("link", { name: "careers", exact: true });
+		await expect(link).toBeVisible();
+
+		const decoration = await link.evaluate(
+			(el) => getComputedStyle(el).textDecorationLine,
+		);
+		expect(decoration).toContain("underline");
+	});
+
 	test("keeps a single detail nav card to one column instead of full width", async ({
 		page,
 	}) => {
