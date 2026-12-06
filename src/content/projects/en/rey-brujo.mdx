@@ -21,16 +21,20 @@ repoUrl: https://github.com/Danimexivasco/the-witch-king-of-angmar
 order: 10
 ---
 
+import { Callout } from "@components/ui/callout";
+
 ## The project
 
-A small weekend project: a fully responsive **single-page tribute** to the Witch-king of Angmar, built entirely with **HTML and CSS**, without relying on JavaScript frameworks or libraries.
+A small weekend project: a fully responsive single-page tribute to the Witch-king of Angmar, built entirely with **HTML** and **CSS**, without relying on JavaScript frameworks or libraries.
 
 It features a dark, cinematic aesthetic inspired by *The Lord of the Rings*, showcasing the character's weapons, lore and legacy.
 
-One of its main features is the use of CSS Scroll-Linked Animations through the experimental **`animation-timeline`** property. This enables smooth, scroll-driven animations such as rotating cursed wheels, masked wireframe overlays and depth-based perspective transitions.
+One of its main features is the use of CSS Scroll-Linked Animations through the experimental `animation-timeline` property. This enables smooth, scroll-driven animations such as rotating cursed wheels, masked wireframe overlays and depth-based perspective transitions.
 
 The layout makes extensive use of modern CSS Grid and Flexbox, complemented by filters, masking and layered visual effects.
 
-This project was an opportunity to explore **cutting-edge CSS capabilities**, focusing on performance, semantic structure and immersive interactions, all without relying on JavaScript for the animations. The only JavaScript used handles the user's preferred theme.
+This project was an opportunity to explore cutting-edge CSS capabilities, focusing on performance, semantic structure and immersive interactions, all without relying on JavaScript for the animations. The only JavaScript used handles the user's preferred theme.
 
-⚠️ **WARNING:** *The project relies on the experimental CSS [`animation-timeline`](https://caniuse.com/?search=animation-timeline) feature, which is not supported by all browsers. I've also noticed differences in behaviour on mobile devices due to the browser's address bar showing and hiding while scrolling. For the best experience, I recommend viewing it on a desktop device.*
+<Callout title="Warning">
+	The project relies on the experimental CSS [`animation-timeline`](https://caniuse.com/?search=animation-timeline) feature, which is not supported by all browsers. I've also noticed differences in behaviour on mobile devices due to the browser's address bar showing and hiding while scrolling. For the best experience, I recommend viewing it on a desktop device.
+</Callout>

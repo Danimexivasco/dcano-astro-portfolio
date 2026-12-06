@@ -17,3 +17,4 @@ export { default as MapPin } from "./MapPin.astro";
 export { default as Moon } from "./Moon.astro";
 export { default as Search } from "./Search.astro";
 export { default as Sun } from "./Sun.astro";
+export { default as TriangleAlert } from "./TriangleAlert.astro";
