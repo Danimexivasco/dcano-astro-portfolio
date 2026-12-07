@@ -104,11 +104,13 @@ test.describe("projects page", () => {
 		await expect(
 			page.getByRole("heading", {
 				level: 1,
-				name: "Case Management & Legal Workflow",
+				name: "Legal Case Management & Workflow Automation",
 			}),
 		).toBeVisible();
 		await expect(page.getByText("Lawyou", { exact: true })).toBeVisible();
-		await expect(page.getByRole("link", { name: "Website" })).toBeVisible();
+		await expect(
+			page.getByRole("link", { name: "Project website" }),
+		).toBeVisible();
 		await expect(
 			page.getByRole("heading", { name: "About the client" }),
 		).toBeVisible();
@@ -119,7 +121,7 @@ test.describe("projects page", () => {
 	}) => {
 		await page.goto("/projects/vimcar");
 
-		const link = page.getByRole("link", { name: "careers", exact: true });
+		const link = page.getByRole("link", { name: "Careers", exact: true });
 		await expect(link).toBeVisible();
 
 		const decoration = await link.evaluate(
@@ -160,7 +162,10 @@ test.describe("projects page", () => {
 		await page.goto("/es/proyectos");
 
 		await expect(
-			page.getByRole("heading", { level: 1, name: "Cada proyecto," }),
+			page.getByRole("heading", {
+				level: 1,
+				name: "Convertir ideas en software que funciona.",
+			}),
 		).toBeVisible();
 		await expect(
 			page.getByRole("heading", { level: 2, name: "Todos los proyectos" }),
