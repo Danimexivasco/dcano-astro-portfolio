@@ -37,8 +37,11 @@ const slug = project.id.slice(lang.length + 1);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const localizedUrl = (locale: (typeof LOCALES)[number]) =>
 	new URL(getProjectHref(slug, locale), siteUrl).href;
+// media.og: true pins the social-share image; otherwise the first image wins
 const ogImageSrc =
-	data.media?.find((item) => item.type === "image")?.src ?? data.logoLight;
+	data.media?.find((item) => item.type === "image" && item.og)?.src ??
+	data.media?.find((item) => item.type === "image")?.src ??
+	data.logoLight;
 const ogImage = ogImageSrc ? new URL(ogImageSrc, siteUrl).href : undefined;
 const sortedProjects = (
 	await getCollection("projects", (entry) => entry.id.startsWith(`${lang}/`))
@@ -67,8 +70,11 @@ const links = [
 	},
 ].filter(Boolean) as { label: string; href: string; Icon: typeof Globe }[];
 
-const mediaClasses =
-	"aspect-video w-full rounded-2xl squircle border border-border bg-bg-subtle object-cover";
+// natural ratio, capped at 70vh: a 16:9 crop cut portrait phone screenshots;
+// no background fill so images with transparent backgrounds don't sit on a tinted box;
+// media.border: false opts an item out of the frame outline (e.g. floating mockups)
+const mediaClasses = (border: boolean) =>
+	`max-h-[70vh] w-full rounded-2xl squircle object-contain${border ? " border border-border" : ""}`;
 const mediaAlt = (alt?: string) =>
 	alt ?? `${data.clientName} — ${data.headline}`;
 ---
@@ -280,7 +286,7 @@ const mediaAlt = (alt?: string) =>
 										preload="metadata"
 										src={item.src}
 										poster={item.poster}
-										class={mediaClasses}
+										class={mediaClasses(item.border)}
 									/>
 								) : (
 									<img
@@ -288,7 +294,7 @@ const mediaAlt = (alt?: string) =>
 										alt={mediaAlt(item.alt)}
 										loading="lazy"
 										decoding="async"
-										class={mediaClasses}
+										class={mediaClasses(item.border)}
 									/>
 								),
 							)}

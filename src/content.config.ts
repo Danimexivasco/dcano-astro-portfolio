@@ -29,6 +29,8 @@ const projects = defineCollection({
 					src: z.string(),
 					alt: z.string().optional(),
 					poster: z.string().optional(),
+					border: z.boolean().default(true),
+					og: z.boolean().default(false),
 				}),
 			)
 			.optional(),
