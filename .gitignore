@@ -32,3 +32,6 @@ pnpm-debug.log*
 /playwright/.cache/
 /playwright/.auth/
 .playwright-mcp
+
+# Git worktrees
+.worktrees/
