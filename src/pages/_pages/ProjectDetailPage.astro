@@ -70,11 +70,11 @@ const links = [
 	},
 ].filter(Boolean) as { label: string; href: string; Icon: typeof Globe }[];
 
-// natural ratio, capped at 70vh: a 16:9 crop cut portrait phone screenshots;
+// natural ratio, capped at 40vh: a 16:9 crop cut portrait phone screenshots;
 // no background fill so images with transparent backgrounds don't sit on a tinted box;
 // media.border: false opts an item out of the frame outline (e.g. floating mockups)
 const mediaClasses = (border: boolean) =>
-	`max-h-[70vh] w-full rounded-2xl squircle object-contain${border ? " border border-border" : ""}`;
+	`max-h-[40vh] w-full rounded-2xl squircle object-contain${border ? " border border-border" : ""}`;
 const mediaAlt = (alt?: string) =>
 	alt ?? `${data.clientName} — ${data.headline}`;
 ---
