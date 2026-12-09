@@ -89,8 +89,26 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
+      # GH runners ship no Playwright browsers; system deps go through apt.
+      - name: Install Playwright system dependencies
+        run: pnpm exec playwright install-deps
+      # The downloader can hang forever after a download hits 100% (observed on
+      # cdn.playwright.dev: the response never ends while the socket keeps
+      # trickling, so the built-in 30s inactivity timeout never fires). A
+      # wall-clock cap is the only guard against that; DEBUG=pw:install logs
+      # the downloader internals so a hang names its phase.
+      - name: Download Playwright browsers
+        run: |
+          for attempt in 1 2 3; do
+            if PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 DEBUG=pw:install \
+              timeout --kill-after=10 6m \
+              pnpm exec playwright install chromium firefox webkit; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed or timed out, retrying in 30s…" >&2
+            sleep 30
+          done
+          exit 1
       - name: Run Playwright tests
         run: pnpm test:e2e
         env:
