@@ -92,11 +92,11 @@ jobs:
       # GH runners ship no Playwright browsers; system deps go through apt.
       - name: Install Playwright system dependencies
         run: pnpm exec playwright install-deps
-      # The downloader can hang forever after a download hits 100% (observed on
-      # cdn.playwright.dev: the response never ends while the socket keeps
-      # trickling, so the built-in 30s inactivity timeout never fires). A
-      # wall-clock cap is the only guard against that; DEBUG=pw:install logs
-      # the downloader internals so a hang names its phase.
+      # playwright-core 1.58's vendored unzip stalled forever extracting the
+      # Chrome-for-Testing zip (download completed, then extraction hung) —
+      # fixed by the 1.65.2 bump. The wall-clock cap + retries stay as
+      # insurance against CDN flakiness; DEBUG=pw:install logs the downloader
+      # internals so any future hang names its phase.
       - name: Download Playwright browsers
         run: |
           for attempt in 1 2 3; do
