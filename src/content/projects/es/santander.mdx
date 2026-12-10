@@ -33,19 +33,22 @@ order: 1
 
 ## Sobre el cliente
 
-Santander es un **grupo bancario global** con más de **160 millones** de clientes en todo el mundo. Me incorporé al proyecto a través de Indra, el socio tecnológico, trabajando dentro de Gluon, la plataforma interna de desarrollo del Grupo Santander.
+Santander es un **grupo bancario global** que presta servicios a más de **160 millones de clientes** en todo el mundo. Me incorporé al proyecto a través de Indra, su socio tecnológico, trabajando en Gluon, la plataforma interna de desarrollo del Grupo Santander.
 
 ## El proyecto
 
-Me incorporé como **Senior Frontend Engineer**, participando en la migración de un monolito bancario legacy hacia una arquitectura de microfrontends federados construida sobre un shell de **Nx**.
+Me incorporé como **Senior Frontend Engineer**, contribuyendo a la migración de un monolito bancario legacy hacia una arquitectura de microfrontends federados, construida sobre un **shell Nx**.
 
-La arquitectura incluía un **ecosistema de SDKs** interno, contratos estrictos entre equipos y comunicación orientada a eventos. Trabajé en remoto junto a compañeros de Madrid y Brasil.
+La arquitectura incluía un ecosistema interno de **SDKs**, contratos estrictos entre equipos, validación de datos basada en esquemas y comunicación orientada a eventos. Trabajé en remoto junto a compañeros ubicados en Madrid y Brasil.
 
 ### Puntos clave
 
-- Lideré la migración de un monolito legacy a una arquitectura de **microfrontends federados** utilizando **Vite Module Federation**, mejorando la autonomía de los equipos y la escalabilidad.
-- Construí un **ecosistema de SDKs** interno con **más de 15 SDKs**, estandarizando el consumo de APIs en **más de 10 microfrontends** y **8 equipos**. Esto redujo el tiempo de desarrollo aproximadamente un **50%** y mejoró la experiencia de desarrollo (DX).
-- Evolucioné la arquitectura orientada a eventos mediante un servicio **Event Bus** y gestión del estado global con **Zustand**, desacoplando funcionalidades entre aplicaciones.
-- Reforcé la seguridad de la cadena de suministro de software priorizando CVEs reportados por Sonatype que bloqueaban la CI, utilizando **Nexus Lifecycle** (SCA) y **SonarQube** (SAST).
-- Estandaricé la estrategia de **i18n** entre repositorios, permitiendo sincronizar el idioma entre aplicaciones mediante eventos.
-- Mejoré la fiabilidad del CI/CD con **GitHub Actions**, elevando la tasa de éxito de los despliegues al **95%** mediante la corrección de tests inestables.
+- Lideré la migración de un monolito legacy hacia una arquitectura de **microfrontends federados** utilizando **Vite Module Federation**, mejorando la autonomía y escalabilidad de los equipos.
+- Desarrollé un ecosistema interno de **15+ SDKs**, estandarizando el consumo de APIs en **10+ microfrontends** y **8+ equipos**. Esto redujo el tiempo de desarrollo aproximadamente un **50%** y mejoró la experiencia de desarrollo (DX).
+- Implementé **esquemas Zod** para la validación de datos en tiempo de ejecución (*runtime*), garantizando contratos de datos consistentes y mejorando la seguridad de tipos entre los límites de las aplicaciones y las integraciones con APIs.
+- Desarrollé capas de integración con APIs utilizando **TanStack Query**, implementando queries y mutations reutilizables y aprovechando mecanismos centralizados de caché y sincronización del estado del servidor.
+- Evolucioné la arquitectura orientada a eventos mediante un servicio **Event Bus** y la gestión del estado global con **Zustand**, desacoplando funcionalidades entre aplicaciones.
+- Propuse la adopción de **Playwright** y colaboré con el equipo en su integración y adaptación, estableciendo prácticas de pruebas end-to-end que mejoraron la confianza en los flujos críticos de usuario y en la integración entre microfrontends.
+- Reforcé la seguridad de la cadena de suministro de software mediante el análisis y la resolución de vulnerabilidades (CVEs) reportadas por Sonatype que bloqueaban CI, utilizando **Nexus Lifecycle** (SCA) y **SonarQube** (SAST).
+- Estandaricé la estrategia de **i18n** entre repositorios, permitiendo la sincronización del idioma entre aplicaciones mediante eventos.
+- Mejoré la fiabilidad de los procesos de CI/CD con **GitHub Actions**, aumentando la tasa de éxito de los despliegues hasta el **95%** mediante la resolución de pruebas inestables (*flaky tests*).
