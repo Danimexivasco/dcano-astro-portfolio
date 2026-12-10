@@ -6,7 +6,7 @@ projectType:
 clientName: "iF Design"
 workingYears: "2020 — 2023"
 role: "Frontend Engineer"
-headline: "Award Platform with SSR & SSG"
+headline: "Design Award Platform with SSR & SSG"
 stack:
   - React
   - HTML 5
@@ -25,7 +25,9 @@ tags:
   - Jamstack
   - Gatsby
   - Contentful
+  - Relaunch
 websiteUrl: https://ifdesign.com/
+clientUrl: https://ifdesign.com/
 agencyName: "Digital Cuisine"
 agencyLogoLight: /logos/projects/digital-cuisine-light.svg
 agencyLogoDark: /logos/projects/digital-cuisine-dark.svg
@@ -36,14 +38,14 @@ media:
     alt: "iF Design award platform on mobile"
     border: false
   - type: image
+    src: /images/projects/if-design-browser.webp
+    alt: "iF Design award platform on desktop"
+    border: false
+  - type: image
     src: /images/projects/if-design-multi-device.webp
     alt: "iF Design award platform on multiple devices"
     border: false
     og: true
-  - type: image
-    src: /images/projects/if-design-browser.webp
-    alt: "iF Design award platform on desktop"
-    border: false
 order: 3
 ---
 
@@ -53,9 +55,10 @@ Established in 1954, the iF Design Award is one of the world's most prestigious 
 
 ## The project
 
-The project was built using a **Jamstack** architecture with **Gatsby** and **Contentful**. We used **GraphQL** for data queries and **Sass** for styling. We also integrated multiple APIs hosted on Azure, which retrieved information from the client's **Elasticsearch** instance and delivered it to the front end.
+The project was built using a **Jamstack** architecture with **Gatsby** and **Contentful**. We used **GraphQL** for data queries and **Sass** for styling. We also integrated multiple APIs hosted on Azure, which retrieved information from the client's **Elasticsearch** instance and delivered it to the front end. On top of that Elasticsearch index, award-winning projects can be filtered by award, year, country and category, and a press area provides access to news and image packages.
 
 ### Key points
 
-- Built from scratch and continuously evolved through multiple relaunches. I had the opportunity to work on the project from day one.
+- Built from scratch and continuously evolved through multiple releases. I had the opportunity to work on the project from day one.
 - Due to the large volume of data, the platform combines Gatsby v4's **SSR** capabilities with its traditional **SSG** approach.
+- I contributed to the multilingual concept, developing **Contentful** integrations and translation plugins with **Azure Cloud Functions**: automated content translation, language-specific content and previews for editorial contributions.

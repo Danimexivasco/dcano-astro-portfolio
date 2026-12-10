@@ -6,7 +6,7 @@ projectType:
 clientName: "iF Design"
 workingYears: "2020 — 2023"
 role: "Ingeniero Frontend"
-headline: "Plataforma de premios con SSR y SSG"
+headline: "Plataforma de premios de diseño con SSR y SSG"
 stack:
   - React
   - HTML 5
@@ -25,7 +25,9 @@ tags:
   - Jamstack
   - Gatsby
   - Contentful
+  - Relaunch
 websiteUrl: https://ifdesign.com/
+clientUrl: https://ifdesign.com/
 agencyName: "Digital Cuisine"
 agencyLogoLight: /logos/projects/digital-cuisine-light.svg
 agencyLogoDark: /logos/projects/digital-cuisine-dark.svg
@@ -36,14 +38,14 @@ media:
     alt: "Plataforma de premios iF Design en móvil"
     border: false
   - type: image
+    src: /images/projects/if-design-browser.webp
+    alt: "Plataforma de premios iF Design en escritorio"
+    border: false
+  - type: image
     src: /images/projects/if-design-multi-device.webp
     alt: "Plataforma de premios iF Design en varios dispositivos"
     border: false
     og: true
-  - type: image
-    src: /images/projects/if-design-browser.webp
-    alt: "Plataforma de premios iF Design en escritorio"
-    border: false
 order: 3
 ---
 
@@ -53,9 +55,10 @@ Fundado en 1954, el iF Design Award es uno de los **concursos internacionales de
 
 ## El proyecto
 
-El proyecto se desarrolló siguiendo una arquitectura **Jamstack**, con **Gatsby** y **Contentful**. Utilizamos **GraphQL** para las consultas de datos y **Sass** para los estilos. También integramos varias APIs alojadas en Azure, encargadas de obtener información de la instancia de **Elasticsearch** del cliente y servirla al front-end.
+El proyecto se desarrolló siguiendo una arquitectura **Jamstack**, con **Gatsby** y **Contentful**. Utilizamos **GraphQL** para las consultas de datos y **Sass** para los estilos. También integramos varias APIs alojadas en Azure, encargadas de obtener información de la instancia de **Elasticsearch** del cliente y servirla al front-end. Sobre ese índice de Elasticsearch, los proyectos premiados se pueden filtrar por premio, año, país y categoría, y un área de prensa da acceso a noticias y paquetes de imágenes.
 
 ### Puntos clave
 
-- Desarrollado desde cero y evolucionado continuamente a través de varios relanzamientos. Tuve la oportunidad de participar en el proyecto desde sus inicios.
+- Desarrollado desde cero y evolucionado continuamente a través de varios lanzamientos. Tuve la oportunidad de participar en el proyecto desde sus inicios.
 - Debido al gran volumen de datos, la plataforma combina las capacidades de **SSR** de Gatsby v4 con su enfoque habitual de **SSG**.
+- Colaboré en el concepto multilingüe, desarrollando integraciones de **Contentful** y plugins de traducción con **Azure Cloud Functions**: traducción automatizada, contenido por idioma y previsualizaciones para el equipo editorial.
