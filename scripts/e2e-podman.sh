@@ -21,15 +21,15 @@ trap cleanup EXIT INT TERM
 cleanup
 
 # The host's node_modules is linux-x64/glibc just like the container image, so
-# it is reused as-is — no install step needed inside the container. corepack
-# activates the pnpm version pinned by `packageManager`, so the webServer
-# (`pnpm run start`) and tests run with the same tooling as on the host.
-# COREPACK_HOME is a named volume so the pnpm tarball is downloaded once, not
-# on every run (the container itself is ephemeral).
+# it is reused as-is — no install step or package manager needed inside the
+# container: the node_modules/.bin shims are POSIX shell scripts that exec
+# node directly. The image ships Node >= 25, which no longer bundles corepack,
+# so pnpm can't be enabled there anymore. PW_SERVER_COMMAND swaps the default
+# `pnpm run start` webServer command (see playwright.config.ts) for direct
+# shim invocations of the same `astro build && astro preview` steps.
 podman run --rm --init --name "$NAME" \
 	--security-opt label=disable \
-	-e COREPACK_HOME=/corepack-cache \
-	-v dcano-e2e-corepack:/corepack-cache \
+	-e PW_SERVER_COMMAND="node_modules/.bin/astro build && node_modules/.bin/astro preview" \
 	-v "$PWD:/workspace" -w /workspace \
 	"$IMAGE" \
-	bash -c 'corepack enable && exec pnpm exec playwright test "$@"' playwright "$@"
+	bash -c 'exec node_modules/.bin/playwright test "$@"' playwright "$@"
