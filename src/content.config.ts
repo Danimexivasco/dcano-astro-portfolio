@@ -5,9 +5,10 @@ import { PROJECT_TYPES } from "./components/projects/constants";
 const projects = defineCollection({
 	loader: glob({ pattern: "**/*.mdx", base: "./src/content/projects" }),
 	schema: z.object({
-		hasLogo: z.boolean().default(true),
 		logoLight: z.string().optional(),
 		logoDark: z.string().optional(),
+		logoHeight: z.number().int().positive().optional(),
+		agencyLogoHeight: z.number().int().positive().optional(),
 		projectType: z.array(z.enum(PROJECT_TYPES)).min(1),
 		clientName: z.string(),
 		workingYears: z.string(),
@@ -27,6 +28,7 @@ const projects = defineCollection({
 				z.object({
 					type: z.enum(["image", "video"]),
 					src: z.string(),
+					srcDark: z.string().optional(),
 					alt: z.string().optional(),
 					poster: z.string().optional(),
 					border: z.boolean().default(true),

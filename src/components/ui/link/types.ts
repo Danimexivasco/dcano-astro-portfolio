@@ -7,6 +7,7 @@ export interface LinkProps {
 	href: string;
 	external?: boolean;
 	noUnderline?: boolean;
+	hideIcon?: boolean;
 	class?: string;
 	lang?: Lang;
 	[key: string]: unknown;

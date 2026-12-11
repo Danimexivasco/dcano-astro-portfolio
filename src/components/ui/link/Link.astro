@@ -7,6 +7,7 @@ const {
 	href,
 	external = false,
 	noUnderline = false,
+	hideIcon = false,
 	class: className = "",
 	...rest
 } = Astro.props as LinkProps;
@@ -33,7 +34,7 @@ const classes = `${baseStyles} ${variantStyles[variant]} ${className}`;
 <a href={href} class:list={[classes]} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} {...rest}>
 	<slot />
 	{
-		external && (
+		external && !hideIcon && (
 			<External class="w-2.5 h-2.5" />
 		)
 	}

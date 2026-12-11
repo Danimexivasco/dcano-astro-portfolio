@@ -70,6 +70,46 @@ const links = [
 	},
 ].filter(Boolean) as { label: string; href: string; Icon: typeof Globe }[];
 
+type MetaEntry = {
+	label: string;
+	name: string;
+	url?: string;
+	logoLight?: string;
+	logoDark?: string;
+	/** px override for small logos (e.g. DGPE); inline style because Tailwind can't generate runtime arbitrary values */
+	height?: number;
+};
+
+const logoStyle = (height?: number) =>
+	height ? `height: ${height}px` : undefined;
+
+// client row is hidden for side-projects/open-source; agency row only when set
+const metaEntries = (
+	[
+		data.projectType.includes("side-project") ||
+		data.projectType.includes("open-source")
+			? null
+			: {
+					label: t("projects.detail.client"),
+					name: data.clientName,
+					url: data.clientUrl,
+					logoLight: data.logoLight,
+					logoDark: data.logoDark,
+					height: data.logoHeight,
+				},
+		data.agencyName
+			? {
+					label: t("projects.detail.agency"),
+					name: data.agencyName,
+					url: data.agencyUrl,
+					logoLight: data.agencyLogoLight,
+					logoDark: data.agencyLogoDark,
+					height: data.agencyLogoHeight,
+				}
+			: null,
+	] satisfies (MetaEntry | null)[]
+).filter((entry): entry is MetaEntry => entry !== null);
+
 // natural ratio, capped at 40vh: a 16:9 crop cut portrait phone screenshots;
 // no background fill so images with transparent backgrounds don't sit on a tinted box;
 // media.border: false opts an item out of the frame outline (e.g. floating mockups)
@@ -114,50 +154,6 @@ const mediaAlt = (alt?: string) =>
 			{t("projects.detail.back")}
 		</Link>
 
-		{(data.hasLogo || data.agencyLogoLight || data.agencyLogoDark) && (
-			<div class="flex min-h-12 flex-col items-start gap-4 md:flex-row md:flex-wrap md:items-center md:gap-12">
-				{data.hasLogo && (
-					<>
-						<img
-							src={data.logoLight}
-							alt={`${data.clientName} logo`}
-							class="h-12 w-auto max-w-55 object-contain dark:hidden"
-						/>
-						<img
-							src={data.logoDark}
-							alt={`${data.clientName} logo`}
-							class="hidden h-12 w-auto max-w-55 object-contain dark:block"
-						/>
-					</>
-				)}
-			{
-				(data.agencyLogoLight || data.agencyLogoDark) && (
-					<span class="flex items-center gap-2 font-mono text-xl uppercase tracking-widest text-text">
-						{t("projects.detail.from")}
-					</span>
-				)
-			}
-			{
-				data.agencyLogoLight && (
-					<img
-						src={data.agencyLogoLight}
-						alt={`${data.agencyName ?? "Agency"} logo`}
-						class="h-12 w-auto max-w-55 object-contain dark:hidden"
-					/>
-				)
-			}
-			{
-				data.agencyLogoDark && (
-					<img
-						src={data.agencyLogoDark}
-						alt={`${data.agencyName ?? "Agency"} logo`}
-						class="hidden h-12 w-auto max-w-55 object-contain dark:block"
-					/>
-				)
-			}
-    </div>
-		)}
-
 		<div
 			class:list={[
 				"grid items-start gap-10 lg:gap-14",
@@ -189,45 +185,62 @@ const mediaAlt = (alt?: string) =>
 						</dt>
 						<dd class="text-text">{data.workingYears}</dd>
 					</div>
-					{!data.projectType.includes("side-project") &&
-						!data.projectType.includes("open-source") && (
+					{
+					metaEntries.map((entry) => (
 						<div class="flex flex-col gap-1.5">
 							<dt class="font-mono text-small uppercase tracking-widest text-primary">
-								{t("projects.detail.client")}
+								{entry.label}
 							</dt>
 							<dd class="text-text">
-								{
-									data.clientUrl ? (
-										<Link href={data.clientUrl} external>
-											{data.clientName}
+								{entry.logoLight ? (
+									entry.url ? (
+										<Link
+											href={entry.url}
+											external
+											noUnderline
+											hideIcon
+											title={entry.name}
+										>
+											<img
+												src={entry.logoLight}
+												alt={entry.name}
+												style={logoStyle(entry.height)}
+												class="h-[25px] w-auto object-contain dark:hidden"
+											/>
+											<img
+												src={entry.logoDark ?? entry.logoLight}
+												alt={entry.name}
+												style={logoStyle(entry.height)}
+												class="hidden h-[25px] w-auto object-contain dark:block"
+											/>
 										</Link>
 									) : (
-										data.clientName
+										<span class="inline-flex items-center" title={entry.name}>
+											<img
+												src={entry.logoLight}
+												alt={entry.name}
+												style={logoStyle(entry.height)}
+												class="h-[25px] w-auto object-contain dark:hidden"
+											/>
+											<img
+												src={entry.logoDark ?? entry.logoLight}
+												alt={entry.name}
+												style={logoStyle(entry.height)}
+												class="hidden h-[25px] w-auto object-contain dark:block"
+											/>
+										</span>
 									)
-								}
+								) : entry.url ? (
+									<Link href={entry.url} external>
+										{entry.name}
+									</Link>
+								) : (
+									entry.name
+								)}
 							</dd>
 						</div>
-					)}
-					{
-						data.agencyName && (
-							<div class="flex flex-col gap-1.5">
-								<dt class="font-mono text-small uppercase tracking-widest text-primary">
-									{t("projects.detail.agency")}
-								</dt>
-								<dd class="text-text">
-									{
-										data.agencyUrl ? (
-											<Link href={data.agencyUrl} external>
-												{data.agencyName}
-											</Link>
-										) : (
-											data.agencyName
-										)
-									}
-								</dd>
-							</div>
-						)
-					}
+					))
+				}
 					{
 						links.length > 0 && (
 							<div class="flex flex-col gap-2">
@@ -289,13 +302,22 @@ const mediaAlt = (alt?: string) =>
 										class={mediaClasses(item.border)}
 									/>
 								) : (
-									<img
-										src={item.src}
-										alt={mediaAlt(item.alt)}
-										loading="lazy"
-										decoding="async"
-										class={mediaClasses(item.border)}
-									/>
+									<>
+										<img
+											src={item.src}
+											alt={mediaAlt(item.alt)}
+											loading="lazy"
+											decoding="async"
+											class:list={[mediaClasses(item.border), "dark:hidden"]}
+										/>
+										<img
+											src={item.srcDark ?? item.src}
+											alt={mediaAlt(item.alt)}
+											loading="lazy"
+											decoding="async"
+											class:list={[mediaClasses(item.border), "hidden dark:block"]}
+										/>
+									</>
 								),
 							)}
 						</div>

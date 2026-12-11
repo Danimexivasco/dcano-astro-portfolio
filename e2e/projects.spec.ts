@@ -107,10 +107,9 @@ test.describe("projects page", () => {
 				name: "Legal Case Management & Workflow Automation",
 			}),
 		).toBeVisible();
-		await expect(page.getByText("Lawyou", { exact: true })).toBeVisible();
-		await expect(
-			page.getByRole("link", { name: "Project website" }),
-		).toBeVisible();
+		const client = page.getByRole("link", { name: "Lawyou", exact: true });
+		await expect(client).toBeVisible();
+		await expect(client).toHaveAttribute("href", "https://lawyoulegal.com/");
 		await expect(
 			page.getByRole("heading", { name: "About the client" }),
 		).toBeVisible();
@@ -176,5 +175,45 @@ test.describe("projects page", () => {
 		await search.fill("vimcar");
 		await expect(visibleCards(page)).toHaveCount(1);
 		await expect(page.getByText(mostrando(1))).toBeVisible();
+	});
+});
+
+test.describe("project detail logos", () => {
+	test("shows client and agency as linked, titled logos in the metadata", async ({
+		page,
+	}) => {
+		await page.goto("/projects/santander");
+
+		const client = page.getByRole("link", { name: "Santander", exact: true });
+		await expect(client).toBeVisible();
+		await expect(client).toHaveAttribute("title", "Santander");
+		await expect(client).toHaveAttribute("href", "https://www.santander.com");
+		// no external-link arrow inside logo links
+		await expect(client.locator("svg")).toHaveCount(0);
+		const logoBox = await client.getByRole("img").boundingBox();
+		expect(logoBox?.height).toBe(25);
+
+		await expect(
+			page.getByRole("link", { name: "Indra", exact: true }),
+		).toBeVisible();
+	});
+
+	test("shows the logo in the media column for projects without a client row", async ({
+		page,
+	}) => {
+		await page.goto("/projects/cve-depguard-cli");
+
+		await expect(
+			page.getByRole("img", { name: "CVE DepGuard CLI logo" }),
+		).toBeVisible();
+	});
+
+	test("lets frontmatter override the client logo height", async ({ page }) => {
+		await page.goto("/projects/hacienda");
+
+		const box = await page
+			.getByRole("img", { name: "DGPE", exact: true })
+			.boundingBox();
+		expect(box?.height).toBe(40);
 	});
 });
