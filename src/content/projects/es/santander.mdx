@@ -52,3 +52,5 @@ La arquitectura incluía un ecosistema interno de **SDKs**, contratos estrictos 
 - Reforcé la seguridad de la cadena de suministro de software mediante el análisis y la resolución de vulnerabilidades (CVEs) reportadas por Sonatype que bloqueaban CI, utilizando **Nexus Lifecycle** (SCA) y **SonarQube** (SAST).
 - Estandaricé la estrategia de **i18n** entre repositorios, permitiendo la sincronización del idioma entre aplicaciones mediante eventos.
 - Mejoré la fiabilidad de los procesos de CI/CD con **GitHub Actions**, aumentando la tasa de éxito de los despliegues hasta el **95%** mediante la resolución de pruebas inestables (*flaky tests*).
+- Garanticé que componentes compartidos como el **Event Bus**, la gestión del estado global (**Zustand**) y los **SDKs** fueran **retrocompatibles**, funcionando de forma fiable tanto en el monorepo legacy como en la nueva arquitectura federada.
+- Mientras desarrollábamos el shell de **Nx**, mantuve actualizado el monorepo legacy, propiedad y responsabilidad de otro equipo, implementando cambios importantes necesarios para dar soporte a la migración en curso.

@@ -53,3 +53,5 @@ The architecture included an internal **SDK ecosystem**, strict contracts betwee
 - Strengthened software supply chain security by triaging Sonatype-reported CVEs that were blocking CI, using **Nexus Lifecycle** (SCA) and **SonarQube** (SAST).
 - Standardized the **i18n** strategy across repositories, enabling cross-application language synchronization through events.
 - Improved CI/CD reliability with **GitHub Actions**, increasing deployment success rates to **95%** by addressing flaky tests.
+- Ensured shared building blocks such as the **Event Bus**, global state management (**Zustand**) and the **SDKs** were **backward compatible**, working reliably in both the legacy monorepo and the new federated architecture.
+- While developing the **Nx** shell, kept the legacy monorepo, owned and maintained by a separate team, continuously updated, implementing significant changes required to support the ongoing migration.
