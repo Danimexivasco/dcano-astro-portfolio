@@ -371,10 +371,16 @@ const mediaAlt = (alt?: string) =>
 	}
 
 	.project-body :global(ul) {
+		display: flex;
 		list-style: disc;
 		padding-left: 1.25rem;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	/* matches trajectory modal's marker:text-primary */
+	.project-body :global(ul ::marker) {
+		color: var(--color-primary);
 	}
 
 	.project-body :global(code) {

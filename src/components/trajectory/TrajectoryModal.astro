@@ -62,7 +62,7 @@ const titleId = `${modalId}-title`;
 		<ul
 			tabindex="0"
 			aria-label={t("trajectory.viewTasks")}
-			class="flex flex-col gap-3 overflow-y-auto overscroll-contain list-disc pl-5 text-small text-muted marker:text-primary"
+			class="flex flex-col gap-2 overflow-y-auto overscroll-contain list-disc pl-5 text-small text-muted marker:text-primary"
 		>
 			{
 				item.tasks.map((task) => <li>{localize(task, lang)}</li>)
