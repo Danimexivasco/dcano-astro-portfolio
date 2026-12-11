@@ -36,13 +36,18 @@ The Directorate General of State Assets (DGPE) manages **Spain's public procurem
 
 ## The project
 
-A cross-platform desktop application for Spain's public procurement platform (PLACSP), designed to manage official public tenders through an offline-first architecture and security standards tailored to government requirements.
+A cross-platform desktop application for Spain's public procurement platform (PLACSP), designed to manage official public tenders through an architecture that allows working offline and security standards tailored to government requirements.
 
 ### Key points
 
-- Built the desktop procurement application using **Electron** and a shared **React** design system.
-- Engineered an offline-first local **SQLite** cache with secure synchronization through Oracle database bridges.
-- Hardened the cross-platform CI/CD pipeline to meet **ENS** government security standards.
-- Implemented digital signature workflows for legally binding tender submissions.
-- Reduced tender submission times by **35%** through guided, multi-step workflows.
-- Covered critical user journeys with **Playwright** end-to-end test suites running on Windows and Linux.
+- Developed a desktop app with **React (Electron)** for the Spanish Public Administration (Ministry of Finance) for tender workflows within **PLACSP**.
+- **Led a team of 4 developers**, providing technical guidance to junior developers, collaborating with senior team members on technical decisions, and ensuring the quality of the team's contributions.
+- Acted as the final reviewer for pull requests, reviewing every merge to keep the main branch stable.
+- Applied **Domain-Driven Design (DDD)** principles to structure the application around business domains, improving maintainability and scalability.
+- Implemented the **SQLite** schema (DDL) and queries (DML) for business entities.
+- Refactored shared utilities and standardized coding conventions for maintainability and scalability.
+- Investigated and fixed E2E test failures, making the CI pipeline more reliable.
+- Used **Claude Code** and **OpenCode** as development and code review tools, shortening iteration cycles and improving code quality.
+- Adopted spec-driven development with **Claude Code**, drafting specifications before implementation.
+- Built an XML importer that fetched data from government APIs via **SOAP** and stored it in **SQLite** for use within the application, along with an exporter that generated valid XML documents containing all user-entered data.
+- Integrated digital signature modules, making calls to **FNMT** (Fábrica Nacional de Moneda y Timbre) to validate the signatures and enable legally valid electronic tender submissions.

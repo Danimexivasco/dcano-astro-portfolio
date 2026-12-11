@@ -158,8 +158,20 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 				es: "Desarrollé una app de escritorio para la Administración Pública española (Ministerio de Hacienda) para los flujos de licitación de PLACSP.",
 			},
 			{
-				en: "Designed and implemented the SQLite schema (DDL) and queries (DML) for business entities.",
-				es: "Diseñé e implementé el esquema SQLite (DDL) y las consultas (DML) de las entidades de negocio.",
+				en: "Led a team of 4 developers, providing technical guidance to junior developers, collaborating with senior team members on technical decisions, and ensuring the quality of the team's contributions.",
+				es: "Lideré un equipo de 4 desarrolladores. Proporcioné orientación técnica a los desarrolladores junior, colaboré con los perfiles más experimentados en la toma de decisiones técnicas y velé por la calidad de las contribuciones del equipo.",
+			},
+			{
+				en: "Acted as the final reviewer for pull requests, reviewing every merge to keep the main branch stable.",
+				es: "Actué como último responsable de revisión de los pull requests, revisando cada merge para mantener la estabilidad de la rama principal.",
+			},
+			{
+				en: "Applied Domain-Driven Design (DDD) principles to structure the application around business domains, improving maintainability and scalability.",
+				es: "Apliqué los principios de Domain-Driven Design (DDD) para estructurar la aplicación en torno a los distintos dominios de negocio, mejorando su mantenibilidad y escalabilidad.",
+			},
+			{
+				en: "Implemented the SQLite schema (DDL) and queries (DML) for business entities.",
+				es: "Implementé el esquema SQLite (DDL) y las consultas (DML) de las entidades de negocio.",
 			},
 			{
 				en: "Refactored shared utilities and standardized coding conventions for maintainability and scalability.",
@@ -174,24 +186,12 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 				es: "Utilicé Claude Code y OpenCode como herramientas de apoyo en el desarrollo diario y las revisiones de código, reduciendo los ciclos de iteración y mejorando la calidad del código.",
 			},
 			{
-				en: "Led a team of 4 developers, providing technical guidance to junior developers, collaborating with senior team members on technical decisions, and ensuring the quality of the team's contributions.",
-				es: "Proporcioné orientación técnica a los desarrolladores junior, colaboré con los perfiles más experimentados en la toma de decisiones técnicas y velé por la calidad de las contribuciones del equipo.",
-			},
-			{
-				en: "Acted as the final reviewer for pull requests, reviewing every merge to keep the main branch stable.",
-				es: "Actué como último responsable de revisión de los pull requests, revisando cada merge para mantener la estabilidad de la rama principal.",
-			},
-			{
 				en: "Built an XML importer that fetched data from government APIs via SOAP and stored it in SQLite for use within the application, along with an exporter that generated valid XML documents containing all user-entered data.",
 				es: "Desarrollé un importador XML que obtenía datos de APIs gubernamentales mediante SOAP y los almacenaba en SQLite para su uso en la aplicación. También desarrollé un exportador que generaba documentos XML válidos con los datos introducidos por el usuario.",
 			},
 			{
 				en: "Integrated digital signature modules, enabling legally valid electronic tender submissions.",
 				es: "Integré módulos de firma digital que permitían presentar licitaciones electrónicamente con validez legal.",
-			},
-			{
-				en: "Applied Domain-Driven Design (DDD) principles to model tender workflows and improve codebase maintainability and scalability.",
-				es: "Apliqué principios de Domain-Driven Design (DDD) para modelar los flujos de licitación y mejorar la mantenibilidad y escalabilidad del código.",
 			},
 		],
 	},
