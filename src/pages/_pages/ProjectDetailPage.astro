@@ -187,11 +187,11 @@ const mediaAlt = (alt?: string) =>
 					</div>
 					{
 					metaEntries.map((entry) => (
-						<div class="flex flex-col gap-1.5">
+						<div class="flex flex-col gap-2">
 							<dt class="font-mono text-small uppercase tracking-widest text-primary">
 								{entry.label}
 							</dt>
-							<dd class="text-text">
+							<dd class="text-text flex items-center">
 								{entry.logoLight ? (
 									entry.url ? (
 										<Link
@@ -262,7 +262,7 @@ const mediaAlt = (alt?: string) =>
 							</div>
 						)
 					}
-					<div class="flex flex-col gap-2.5">
+					<div class="flex flex-col gap-2">
 						<dt class="font-mono text-small uppercase tracking-widest text-primary">
 							{t("projects.detail.stack")}
 						</dt>
@@ -271,7 +271,7 @@ const mediaAlt = (alt?: string) =>
 								{stackItems.map(({ name, icon }) => (
 									<li>
 										{icon ? (
-											<TechIcon name={name} icon={icon} class="md:size-8" />
+											<TechIcon name={name} icon={icon} size="sm" />
 										) : (
 											<Badge variant="muted" size="sm" casing="normal" class="font-mono">
 												{name}

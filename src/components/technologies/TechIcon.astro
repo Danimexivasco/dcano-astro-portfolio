@@ -7,9 +7,12 @@ export type Props = {
 	name: string;
 	icon: string;
 	class?: string;
+	/** "sm" pins the icon to 32px on every breakpoint; default grows to 44px from md up. */
+	size?: "sm" | "md";
 };
 
-const { name, icon, class: className = "" } = Astro.props;
+const { name, icon, class: className = "", size = "md" } = Astro.props;
+const imgSize = size === "sm" ? "size-8" : "size-8 md:size-11";
 ---
 
 <span class:list={["group relative block", className]} data-tooltip-trigger>
@@ -20,7 +23,10 @@ const { name, icon, class: className = "" } = Astro.props;
 		height="44"
 		loading="lazy"
 		decoding="async"
-		class="size-8 object-contain opacity-[0.85] transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:hidden md:size-11"
+		class:list={[
+			"object-contain opacity-[0.85] transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:hidden",
+			imgSize,
+		]}
 	/>
 	<img
 		src={techIconSrc(icon, "dark")}
@@ -29,7 +35,10 @@ const { name, icon, class: className = "" } = Astro.props;
 		height="44"
 		loading="lazy"
 		decoding="async"
-		class="hidden size-8 object-contain opacity-60 transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:block md:size-11"
+		class:list={[
+			"hidden object-contain opacity-60 transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:block",
+			imgSize,
+		]}
 	/>
 	<Tooltip text={name} />
 </span>
