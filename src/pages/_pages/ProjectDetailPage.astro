@@ -213,12 +213,14 @@ const mediaAlt = (alt?: string) =>
 												src={entry.logoLight}
 												alt={entry.name}
 												style={logoStyle(entry.height)}
+												fetchpriority="high"
 												class="h-[25px] w-auto object-contain dark:hidden"
 											/>
 											<img
 												src={entry.logoDark ?? entry.logoLight}
 												alt={entry.name}
 												style={logoStyle(entry.height)}
+												fetchpriority="high"
 												class="hidden h-[25px] w-auto object-contain dark:block"
 											/>
 										</Link>
@@ -228,12 +230,14 @@ const mediaAlt = (alt?: string) =>
 												src={entry.logoLight}
 												alt={entry.name}
 												style={logoStyle(entry.height)}
+												fetchpriority="high"
 												class="h-[25px] w-auto object-contain dark:hidden"
 											/>
 											<img
 												src={entry.logoDark ?? entry.logoLight}
 												alt={entry.name}
 												style={logoStyle(entry.height)}
+												fetchpriority="high"
 												class="hidden h-[25px] w-auto object-contain dark:block"
 											/>
 										</span>
