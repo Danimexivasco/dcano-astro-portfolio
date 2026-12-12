@@ -118,9 +118,10 @@ const gridSpans = getMetadataGridSpans(
 
 // natural ratio, capped at 40vh: a 16:9 crop cut portrait phone screenshots;
 // no background fill so images with transparent backgrounds don't sit on a tinted box;
-// media.border: false opts an item out of the frame outline (e.g. floating mockups)
+// media.border: false opts an item out of the frame outline (e.g. floating mockups);
+// capped shorter on md+ so tall screenshots don't fill the desktop viewport
 const mediaClasses = (border: boolean) =>
-	`max-h-[40vh] w-full rounded-2xl squircle object-contain${border ? " border border-border" : ""}`;
+	`max-h-[40vh] md:max-h-[30vh] w-full rounded-2xl squircle object-contain${border ? " border border-border" : ""}`;
 const mediaAlt = (alt?: string) =>
 	alt ?? `${data.clientName} — ${data.headline}`;
 ---
