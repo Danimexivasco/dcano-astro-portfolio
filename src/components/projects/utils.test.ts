@@ -5,9 +5,58 @@ import {
 	findTechIcon,
 	formatShowingCount,
 	getAdjacentProjects,
+	getMetadataGridSpans,
 	getProjectHref,
 	normalizeText,
 } from "./utils";
+
+describe("getMetadataGridSpans", () => {
+	it("pairs links with a small stack on a shared row", () => {
+		// side project: role+period fill row 1, links+stack share row 2
+		expect(getMetadataGridSpans(2, 1, 0)).toEqual({
+			links: false,
+			stack: false,
+		});
+		// client+agency fill row 2, links+stack share row 3
+		expect(getMetadataGridSpans(3, 1, 2)).toEqual({
+			links: false,
+			stack: false,
+		});
+	});
+
+	it("spans the stack when it is too large for half a cell", () => {
+		expect(getMetadataGridSpans(5, 1, 0)).toEqual({ links: true, stack: true });
+		expect(getMetadataGridSpans(8, 1, 2)).toEqual({ links: true, stack: true });
+	});
+
+	it("lets the stack fill the leftover cell of an odd meta row", () => {
+		expect(getMetadataGridSpans(2, 0, 1)).toEqual({
+			links: false,
+			stack: false,
+		});
+	});
+
+	it("keeps links out of the leftover cell only when it is single", () => {
+		// odd meta: links fills the leftover cell, stack spans its own row
+		expect(getMetadataGridSpans(2, 1, 1)).toEqual({
+			links: false,
+			stack: true,
+		});
+		// two links need the full row
+		expect(getMetadataGridSpans(2, 2, 0)).toEqual({ links: true, stack: true });
+	});
+
+	it("spans a lone small stack to avoid a trailing hole", () => {
+		expect(getMetadataGridSpans(2, 0, 0)).toEqual({
+			links: false,
+			stack: true,
+		});
+		expect(getMetadataGridSpans(2, 0, 2)).toEqual({
+			links: false,
+			stack: true,
+		});
+	});
+});
 
 describe("normalizeText", () => {
 	it("lowercases and strips diacritics", () => {

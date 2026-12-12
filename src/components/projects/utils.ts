@@ -50,6 +50,27 @@ export function getProjectHref(slug: string, lang: Lang): string {
 	return useTranslatedPath({ lang })(`/projects/${slug}`);
 }
 
+/**
+ * Which metadata cells span both columns of the mobile 2-col grid.
+ * Row flow: role+period fill row 1, client/agency the next 0–2 cells; links and
+ * a small stack (≤4 icons fit a half cell) share the remaining row when possible.
+ */
+export function getMetadataGridSpans(
+	stackCount: number,
+	linkCount: number,
+	metaCount: number,
+): { links: boolean; stack: boolean } {
+	const stackIsSmall = stackCount <= 4;
+	const oddMeta = metaCount % 2 === 1;
+	// a single links cell pairs with a small stack on a fresh even row
+	const pairs = stackIsSmall && linkCount === 1 && !oddMeta;
+	// an odd meta entry leaves one free cell: links fills it, otherwise the stack does
+	return {
+		links: linkCount > 0 && !pairs && !oddMeta,
+		stack: !pairs && !(stackIsSmall && linkCount === 0 && oddMeta),
+	};
+}
+
 /** Returns the neighbors of a project id in an already sorted list. */
 export function getAdjacentProjects<T extends { id: string }>(
 	projects: T[],

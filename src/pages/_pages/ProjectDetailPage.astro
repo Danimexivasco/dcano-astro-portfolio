@@ -6,6 +6,7 @@ import { PROJECT_TYPE_LABEL_KEYS } from "@components/projects/constants";
 import {
 	findTechIcon,
 	getAdjacentProjects,
+	getMetadataGridSpans,
 	getProjectHref,
 } from "@components/projects/utils";
 import TechIcon from "@components/technologies/TechIcon.astro";
@@ -109,6 +110,11 @@ const metaEntries = (
 			: null,
 	] satisfies (MetaEntry | null)[]
 ).filter((entry): entry is MetaEntry => entry !== null);
+const gridSpans = getMetadataGridSpans(
+	stackItems.length,
+	links.length,
+	metaEntries.length,
+);
 
 // natural ratio, capped at 40vh: a 16:9 crop cut portrait phone screenshots;
 // no background fill so images with transparent backgrounds don't sit on a tinted box;
@@ -172,7 +178,8 @@ const mediaAlt = (alt?: string) =>
 
 				<h1 class="text-h2 text-text">{data.headline}</h1>
 
-				<dl class="flex flex-wrap items-start gap-x-8 gap-y-5 md:gap-x-12 md:gap-y-6">
+				<!-- mobile: aligned 2-col grid; md+: single wrapping row (col-span-2 is inert in flex) -->
+				<dl class="grid grid-cols-2 items-start gap-x-8 gap-y-5 md:flex md:flex-wrap md:gap-x-12 md:gap-y-6">
 					<div class="flex flex-col gap-1.5">
 						<dt class="font-mono text-small uppercase tracking-widest text-primary">
 							{t("projects.detail.role")}
@@ -243,7 +250,10 @@ const mediaAlt = (alt?: string) =>
 				}
 					{
 						links.length > 0 && (
-							<div class="flex flex-col gap-2">
+							<div class:list={[
+								"flex flex-col gap-2",
+								gridSpans.links && "col-span-2",
+							]}>
 								<dt class="font-mono text-small uppercase tracking-widest text-primary">
 									{t("projects.detail.links")}
 								</dt>
@@ -262,7 +272,10 @@ const mediaAlt = (alt?: string) =>
 							</div>
 						)
 					}
-					<div class="flex flex-col gap-2">
+					<div class:list={[
+						"flex flex-col gap-2",
+						gridSpans.stack && "col-span-2",
+					]}>
 						<dt class="font-mono text-small uppercase tracking-widest text-primary">
 							{t("projects.detail.stack")}
 						</dt>
