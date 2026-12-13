@@ -37,8 +37,11 @@ const cardClasses =
 	data-search-text={searchText}
 >
 	<div class="flex items-center justify-between gap-4">
-		<p class="font-mono text-primary uppercase">{project.clientName}</p>
-		<Badge size="sm" class="whitespace-nowrap text-text">{typeLabel}</Badge>
+		<p class="font-mono text-primary uppercase min-w-0 flex-1">{project.clientName}</p>
+		<!-- min-width wins over max-w-1/3 at narrow viewports; 7rem = "PERSONALES" + tracking + px-2.5 -->
+		<Badge size="sm" class:list={[lang === "es" && typeLabel === "Proyectos personales" && "max-w-1/3 min-w-28", "text-text text-center"]}>
+			{typeLabel}
+		</Badge>
 	</div>
 	<div class="flex flex-col gap-1">
 		<h3 class="text-lg text-text">
