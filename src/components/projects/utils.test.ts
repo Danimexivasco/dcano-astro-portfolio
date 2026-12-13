@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+	armProjectsScroll,
 	cardMatches,
 	createProjectsFilterHandlers,
 	findTechIcon,
@@ -8,6 +9,10 @@ import {
 	getMetadataGridSpans,
 	getProjectHref,
 	normalizeText,
+	PROJECTS_SCROLL_ARM_KEY,
+	PROJECTS_SCROLL_KEY,
+	restoreProjectsScroll,
+	saveProjectsScroll,
 } from "./utils";
 
 describe("getMetadataGridSpans", () => {
@@ -236,5 +241,63 @@ describe("getAdjacentProjects", () => {
 			prev: undefined,
 			next: undefined,
 		});
+	});
+});
+
+describe("projects scroll preservation", () => {
+	afterEach(() => {
+		sessionStorage.clear();
+		vi.restoreAllMocks();
+	});
+
+	it("saves the current scroll position", () => {
+		vi.stubGlobal("scrollY", 800);
+		saveProjectsScroll();
+		expect(sessionStorage.getItem(PROJECTS_SCROLL_KEY)).toBe("800");
+	});
+
+	it("arms restoration from the back link", () => {
+		armProjectsScroll();
+		expect(sessionStorage.getItem(PROJECTS_SCROLL_ARM_KEY)).toBe("1");
+	});
+
+	it("restores the saved position only when armed, clearing both keys", () => {
+		sessionStorage.setItem(PROJECTS_SCROLL_KEY, "800");
+		armProjectsScroll();
+		const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+		restoreProjectsScroll();
+
+		expect(scrollTo).toHaveBeenCalledWith(0, 800);
+		expect(sessionStorage.getItem(PROJECTS_SCROLL_KEY)).toBeNull();
+		expect(sessionStorage.getItem(PROJECTS_SCROLL_ARM_KEY)).toBeNull();
+	});
+
+	it("discards the pending position when not armed (e.g. header nav)", () => {
+		sessionStorage.setItem(PROJECTS_SCROLL_KEY, "800");
+		const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+		restoreProjectsScroll();
+
+		expect(scrollTo).not.toHaveBeenCalled();
+		expect(sessionStorage.getItem(PROJECTS_SCROLL_KEY)).toBeNull();
+	});
+
+	it("does nothing without a saved position", () => {
+		const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+		restoreProjectsScroll();
+
+		expect(scrollTo).not.toHaveBeenCalled();
+	});
+
+	it("ignores invalid saved values", () => {
+		sessionStorage.setItem(PROJECTS_SCROLL_KEY, "not-a-number");
+		const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+		restoreProjectsScroll();
+
+		expect(scrollTo).not.toHaveBeenCalled();
+		expect(sessionStorage.getItem(PROJECTS_SCROLL_KEY)).toBeNull();
 	});
 });

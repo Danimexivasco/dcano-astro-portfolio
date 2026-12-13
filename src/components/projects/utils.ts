@@ -71,6 +71,30 @@ export function getMetadataGridSpans(
 	};
 }
 
+/** sessionStorage key holding the list scroll position captured when a card link is followed. */
+export const PROJECTS_SCROLL_KEY = "projects:scroll";
+/** sessionStorage key set only when the detail page's "back to projects" link is clicked. */
+export const PROJECTS_SCROLL_ARM_KEY = "projects:scroll:arm";
+
+export function saveProjectsScroll(): void {
+	sessionStorage.setItem(PROJECTS_SCROLL_KEY, String(window.scrollY));
+}
+
+export function armProjectsScroll(): void {
+	sessionStorage.setItem(PROJECTS_SCROLL_ARM_KEY, "1");
+}
+
+/** Scrolls back to the captured position only when the back link armed it; always clears both keys. */
+export function restoreProjectsScroll(): void {
+	const armed = sessionStorage.getItem(PROJECTS_SCROLL_ARM_KEY) !== null;
+	sessionStorage.removeItem(PROJECTS_SCROLL_ARM_KEY);
+	const raw = sessionStorage.getItem(PROJECTS_SCROLL_KEY);
+	sessionStorage.removeItem(PROJECTS_SCROLL_KEY);
+	if (!armed) return;
+	const y = Number(raw);
+	if (raw !== null && Number.isFinite(y) && y > 0) window.scrollTo(0, y);
+}
+
 /** Returns the neighbors of a project id in an already sorted list. */
 export function getAdjacentProjects<T extends { id: string }>(
 	projects: T[],
