@@ -5,5 +5,5 @@ export type ReadingBook = {
 	/** Flagged with the accent color as "currently reading". */
 	reading?: boolean;
 	/** Nested volumes, e.g. the books of a trilogy. */
-	series?: string[];
+	series?: { title: string; reading?: boolean }[];
 };

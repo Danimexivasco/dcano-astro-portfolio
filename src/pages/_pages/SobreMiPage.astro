@@ -174,9 +174,12 @@ type Hobby = {
 
 const lecturas: ReadingBook[] = [
 	{
-		title: "Africanus: El hijo del cónsul",
+		title: "Trilogía Africanus",
 		author: "Santiago Posteguillo",
-		reading: true,
+		series: [
+			{ title: "El hijo del cónsul" },
+			{ title: "Las legiones malditas", reading: true },
+		],
 	},
 	{ title: "Lecturas para minutos", author: "Hermann Hesse", reading: true },
 	{ title: "Manual (Enquiridión)", author: "Epicteto" },
@@ -192,7 +195,11 @@ const lecturas: ReadingBook[] = [
 	{
 		title: "Trilogía de Trajano",
 		author: "Santiago Posteguillo",
-		series: ["Los asesinos del emperador", "Circo Máximo", "La legión perdida"],
+		series: [
+			{ title: "Los asesinos del emperador" },
+			{ title: "Circo Máximo" },
+			{ title: "La legión perdida" },
+		],
 	},
 	{ title: "Código sostenible", author: "Carlos Blé" },
 	{ title: "Un mundo feliz", author: "Aldous Huxley" },
