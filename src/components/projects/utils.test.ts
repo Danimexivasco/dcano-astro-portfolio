@@ -13,7 +13,39 @@ import {
 	PROJECTS_SCROLL_KEY,
 	restoreProjectsScroll,
 	saveProjectsScroll,
+	sortTags,
 } from "./utils";
+
+describe("sortTags", () => {
+	it("orders shared tags identically regardless of input order", () => {
+		expect(sortTags(["TypeScript", "React", "Firebase"])).toEqual(
+			sortTags(["Firebase", "React", "TypeScript"]),
+		);
+	});
+
+	it("puts catalog technologies first, then the rest alphabetically", () => {
+		expect(sortTags(["DDD", "React", "i18n", "TypeScript"])).toEqual([
+			"TypeScript",
+			"React",
+			"DDD",
+			"i18n",
+		]);
+	});
+
+	it("matches catalog names ignoring case, spaces and punctuation", () => {
+		expect(sortTags(["TanStackQuery", "Next.js", "SASS"])).toEqual([
+			"Next.js",
+			"SASS",
+			"TanStackQuery",
+		]);
+	});
+
+	it("does not mutate the input array", () => {
+		const tags = ["TypeScript", "React"];
+		sortTags(tags);
+		expect(tags).toEqual(["TypeScript", "React"]);
+	});
+});
 
 describe("getMetadataGridSpans", () => {
 	it("pairs links with a small stack on a shared row", () => {

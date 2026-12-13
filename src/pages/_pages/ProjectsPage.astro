@@ -4,6 +4,7 @@ import { CtaSection } from "@components/cta";
 import Hero from "@components/Hero.astro";
 import type { ProjectListItem } from "@components/projects";
 import { ProjectsSection } from "@components/projects";
+import { sortTags } from "@components/projects/utils";
 import { getLangFromUrl, useTranslations } from "@features/i18n";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
@@ -24,7 +25,7 @@ const projects: ProjectListItem[] = entries
 		workingYears: entry.data.workingYears,
 		headline: entry.data.headline,
 		stack: entry.data.stack,
-		tags: entry.data.tags,
+		tags: sortTags(entry.data.tags),
 		websiteUrl: entry.data.websiteUrl,
 		repoUrl: entry.data.repoUrl,
 	}));

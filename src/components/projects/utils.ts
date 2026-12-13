@@ -5,6 +5,22 @@ import type { ProjectsFilterHandlers } from "./types";
 /** Stack names whose icon file matches the name exactly, without a catalog entry. */
 const STACK_ONLY_ICONS = new Set(["electron", "jenkins", "rust"]);
 
+/** Catalog position of each technology (name normalized to [a-z0-9]), for tag ordering. */
+const TECH_ORDER = new Map(
+	TECHNOLOGY_SECTIONS.flatMap((section) => section.items).map((tech, index) => [
+		tech.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+		index,
+	]),
+);
+
+/** Sorts tags consistently across cards: technologies in catalog order, then the rest alphabetically. */
+export function sortTags(tags: string[]): string[] {
+	const rank = (tag: string) =>
+		TECH_ORDER.get(tag.toLowerCase().replace(/[^a-z0-9]/g, "")) ??
+		Number.MAX_SAFE_INTEGER;
+	return tags.slice().sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
 /** Finds the tech icon file for a stack name from the content collection (case-insensitive). */
 export function findTechIcon(name: string): string | undefined {
 	const target = name.trim().toLowerCase();
