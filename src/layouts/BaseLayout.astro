@@ -1,27 +1,57 @@
 ---
-
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
+import { buildSiteSchema } from "@components/seo";
 import { Toast } from "@components/ui";
-import "../styles/global.css";
 import { getLangFromUrl, useTranslations } from "@features/i18n";
 import { THEME_KEY, THEME_OPTIONS } from "@features/theme";
+import "../styles/global.css";
 
-const { title, description, frontmatter } = Astro.props;
+interface Props {
+	title?: string;
+	description?: string;
+	/** MDX pages get frontmatter as props instead of title/description */
+	frontmatter?: { title?: string; description?: string };
+	/** Path or absolute URL of the 1200x630 social-share image; raster only (scrapers ignore SVG) */
+	ogImage?: string;
+}
+
+const { title, description, frontmatter, ogImage } = Astro.props;
 const pageTitle = title ?? frontmatter?.title;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations({ lang });
 const pageDescription =
 	description ?? frontmatter?.description ?? t("meta.defaultDescription");
+
+const siteUrl = Astro.site ?? Astro.url;
+const fullTitle = `Dcano | ${pageTitle}`;
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImageUrl = new URL(ogImage ?? "/og/default.png", siteUrl).href;
+const siteSchema = buildSiteSchema({ lang, site: siteUrl.origin });
 ---
 
 <html lang={lang} class="dark">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Dcano | {pageTitle}</title>
+		<title>{fullTitle}</title>
 		<meta name="description" content={pageDescription} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Dcano" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<!-- neutral-50/900 surfaces from src/styles/global.css -->
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfb" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191919" />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
 		<slot name="head" />
 		<script is:inline define:vars={{ THEME_KEY, THEME_OPTIONS }}>
 			const theme = localStorage.getItem(THEME_KEY);
