@@ -38,12 +38,15 @@ const slug = project.id.slice(lang.length + 1);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const localizedUrl = (locale: (typeof LOCALES)[number]) =>
 	new URL(getProjectHref(slug, locale), siteUrl).href;
-// media.og: true pins the social-share image; otherwise the first image wins
-const ogImageSrc =
-	data.media?.find((item) => item.type === "image" && item.og)?.src ??
-	data.media?.find((item) => item.type === "image")?.src ??
-	data.logoLight;
-const ogImage = ogImageSrc ? new URL(ogImageSrc, siteUrl).href : undefined;
+// og:image must be raster (scrapers ignore SVG): media.og: true pins the
+// social-share image, else the first raster; the layout's brand default
+// covers projects without one
+const isRaster = (src: string) => /\.(png|jpe?g|webp|gif)$/i.test(src);
+const ogMedia =
+	data.media?.find(
+		(item) => item.type === "image" && item.og && isRaster(item.src),
+	) ?? data.media?.find((item) => item.type === "image" && isRaster(item.src));
+const ogImage = ogMedia ? new URL(ogMedia.src, siteUrl).href : undefined;
 const sortedProjects = (
 	await getCollection("projects", (entry) => entry.id.startsWith(`${lang}/`))
 )
@@ -126,9 +129,12 @@ const mediaAlt = (alt?: string) =>
 	alt ?? `${data.clientName} — ${data.headline}`;
 ---
 
-<BaseLayout title={data.clientName} description={data.headline}>
+<BaseLayout
+	title={`${data.clientName} — ${data.headline}`}
+	description={data.headline}
+	ogImage={ogImage}
+>
 	<Fragment slot="head">
-		<link rel="canonical" href={localizedUrl(lang)} />
 		{
 			LOCALES.map((l) => (
 				<link rel="alternate" hreflang={l} href={localizedUrl(l)} />
@@ -138,16 +144,6 @@ const mediaAlt = (alt?: string) =>
 			rel="alternate"
 			hreflang="x-default"
 			href={localizedUrl(DEFAULT_LOCALE)}
-		/>
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={localizedUrl(lang)} />
-		<meta property="og:title" content={data.headline} />
-		<meta property="og:description" content={data.clientName} />
-		{ogImage && <meta property="og:image" content={ogImage} />}
-		<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
-		<meta
-			name="twitter:card"
-			content={ogImage ? "summary_large_image" : "summary"}
 		/>
 	</Fragment>
 	<Container class="flex flex-col gap-10 py-12 md:gap-14 md:py-16">
