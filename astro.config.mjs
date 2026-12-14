@@ -41,9 +41,7 @@ export default defineConfig({
 		sitemap({
 			filter: (page) => {
 				const path = new URL(page).pathname.replace(/\/+$/, "");
-				return (
-					path !== "/design-system" && path !== "/es/sistema-de-diseno"
-				);
+				return path !== "/design-system" && path !== "/es/sistema-de-diseno";
 			},
 		}),
 	],
