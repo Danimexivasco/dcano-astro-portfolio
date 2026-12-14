@@ -13,8 +13,9 @@ test.describe("readings modal", () => {
 		await expect(modal).toBeVisible();
 		await expect(modal.getByText("1984, George Orwell")).toBeVisible();
 		await expect(
-			modal.getByText("Africanus: Son of the Consul, Santiago Posteguillo"),
+			modal.getByText("Africanus Trilogy, Santiago Posteguillo"),
 		).toBeVisible();
+		await expect(modal.getByText("The Cursed Legions")).toBeVisible();
 		// exact: the sr-only "Currently reading:" spans per book would also match
 		await expect(
 			modal.getByText("Currently reading", { exact: true }),
