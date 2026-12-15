@@ -113,6 +113,8 @@ export const TECHNOLOGY_SECTIONS: TechnologyGroup[] = [
 			{ name: "ESLint", icon: "eslint" },
 			{ name: "n8n", icon: "n8n" },
 			{ name: "Gulp", icon: "gulp" },
+			{ name: "Biome", icon: "biome" },
+			{ name: "Prettier", icon: "prettier" },
 		],
 	},
 	{
