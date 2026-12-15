@@ -132,8 +132,9 @@ test.describe("Marquee Section", () => {
 			.first()
 			.locator("[data-marquee-set]")
 			.first();
-		const lightLogo = set.locator('img[src*="cwa-light.svg"]');
-		const darkLogo = set.locator('img[src*="cwa-dark.svg"]');
+		// Each item renders a tone logo plus a same-src hover overlay; pick the tone img.
+		const lightLogo = set.locator('img[src*="cwa-light.svg"]').first();
+		const darkLogo = set.locator('img[src*="cwa-dark.svg"]').first();
 
 		// The site defaults to dark mode, so force light first.
 		await page.evaluate(() => {
