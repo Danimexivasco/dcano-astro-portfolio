@@ -8,6 +8,8 @@ export type MarqueeItemData = {
 	alt?: string;
 	label?: string;
 	href?: string;
+	/** Flatten the logo to a single tone via CSS filters. */
+	mono?: boolean;
 };
 
 export type MarqueeRow = {
@@ -28,5 +30,6 @@ export type MarqueeItemProps = {
 	label?: string;
 	as?: "div" | "a";
 	href?: string;
+	mono?: boolean;
 	class?: string;
 } & HTMLAttributes<"div">;

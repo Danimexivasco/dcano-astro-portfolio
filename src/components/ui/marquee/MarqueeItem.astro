@@ -8,6 +8,7 @@ const {
 	alt,
 	label,
 	href,
+	mono = true,
 	as = href ? "a" : "div",
 	class: className = "",
 	...rest
@@ -15,11 +16,16 @@ const {
 
 const classes = getMarqueeItemClasses(className);
 const labelClasses = getMarqueeItemLabelClasses();
-// Muted by default (grayscale + faded), real colors on card hover.
+// Mono items are flattened to a single tone via CSS filters; non-mono items
+// keep the legacy grayscale look. Either way the tone layer never
+// transitions, so hover crossfades the color layer in by opacity only —
+// animating the filter itself flashes inverted colors mid-transition.
 // Shared bounding box: fixed height for wordmarks, width cap so wide or
 // square logos cannot visually dominate the row.
-const logoClasses =
-	"h-10 w-auto max-w-32 object-contain opacity-60 grayscale transition duration-300 ease-standard group-hover:opacity-100 group-hover:grayscale-0 md:h-16 md:max-w-44!";
+const toneClasses = mono ? "grayscale brightness-0 dark:invert" : "grayscale";
+const imgClasses = `h-10 w-auto max-w-32 object-contain opacity-60 ${toneClasses} md:h-16 md:max-w-44!`;
+const colorClasses =
+	"absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 ease-standard group-hover:opacity-100";
 
 const Element = as;
 const logoAlt = alt ?? label ?? "";
@@ -32,22 +38,20 @@ const logoAlt = alt ?? label ?? "";
 >
 	{
 		src ? (
-			<img
-				src={src}
-				alt={logoAlt}
-				class:list={[logoClasses, srcDark && "dark:hidden"]}
-			/>
+			<span class:list={["relative flex items-center justify-center", srcDark && "dark:hidden"]}>
+				<img src={src} alt={logoAlt} class={imgClasses} />
+				<img src={src} alt="" aria-hidden="true" class={colorClasses} />
+			</span>
 		) : (
 			<span class:list={[labelClasses, srcDark && "dark:hidden"]}>{label}</span>
 		)
 	}
 	{
 		srcDark && (
-			<img
-				src={srcDark}
-				alt={logoAlt}
-				class:list={[logoClasses, "hidden dark:block"]}
-			/>
+			<span class="relative hidden items-center justify-center dark:inline-flex">
+				<img src={srcDark} alt={logoAlt} class={imgClasses} />
+				<img src={srcDark} alt="" aria-hidden="true" class={colorClasses} />
+			</span>
 		)
 	}
 </Element>
