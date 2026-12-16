@@ -19,7 +19,8 @@ module.exports = {
 			"@semantic-release/git",
 			{
 				assets: ["CHANGELOG.md", "package.json"],
-				message: `chore(release): ${nextRelease.version}`,
+				// biome-ignore lint/suspicious/noTemplateCurlyInString: placeholder is a lodash template semantic-release evaluates at release time, not JS
+				message: "chore(release): ${nextRelease.version}",
 			},
 		],
 		"@semantic-release/github",
