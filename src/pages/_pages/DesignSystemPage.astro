@@ -1,0 +1,284 @@
+---
+import { Badge, type BadgeSize, type BadgeVariant } from "@components/ui/badge";
+import {
+	Button,
+	type ButtonSize,
+	type ButtonVariant,
+} from "@components/ui/button";
+import { Container } from "@components/ui/container";
+import { Link, type LinkVariant } from "@components/ui/link";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+export type Props = {
+	children?: Record<string, unknown>;
+};
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+
+const variants: ButtonVariant[] = [
+	"primary",
+	"secondary",
+	"inverted",
+	"outlined",
+	"outlined-neutral",
+];
+
+const linkVariants: LinkVariant[] = [
+	"default",
+	"underlined",
+	"muted",
+	"primary",
+];
+const sizes: ButtonSize[] = ["sm", "md", "lg"];
+
+const badgeVariants: BadgeVariant[] = ["primary", "muted"];
+const badgeSizes: BadgeSize[] = ["sm", "md"];
+---
+
+<BaseLayout title={t("design-system.title")} >
+	<meta name="robots" content="noindex" slot="head"/>
+	<Container as="section">
+		<h1 class="text-hero">{t("design-system.title")}</h1>
+		
+		<section>
+			<p class="text-h1 underline">Headlines:</p>
+			<div class="grid">
+				<div class="row"><span class="label">text-h1</span><h1 class="text-h1">This is H1 headline</h1></div>
+				<div class="row"><span class="label">text-h2</span><h2 class="text-h2">This is H2 headline</h2></div>
+				<div class="row"><span class="label">text-h3</span><h3 class="text-h3">This is H3 headline</h3></div>
+			</div>
+		</section>
+
+		<section>
+			<p class="text-h1 underline">Headlines Primary Color:</p>
+			<div class="grid">
+				<div class="row"><span class="label">text-h1 text-primary</span><h1 class="text-h1 text-primary">This is H1 headline</h1></div>
+				<div class="row"><span class="label">text-h2 text-primary</span><h2 class="text-h2 text-primary">This is H2 headline</h2></div>
+				<div class="row"><span class="label">text-h3 text-primary</span><h3 class="text-h3 text-primary">This is H3 headline</h3></div>
+			</div>
+		</section>
+		
+		<section>
+			<p class="text-h1 underline">Accent Color:</p>
+			<div class="grid">
+				<div class="row"><span class="label">text-accent</span><p class="text-accent">This is a text with accent color</p></div>
+				<div class="row"><span class="label">text-accent-green</span><p class="text-accent-green">This is a text with green accent color</p></div>
+			</div>
+		</section>
+		
+		<section>
+			<p class="text-h1 underline">Regular text:</p>
+			<div class="grid">
+				<div class="row"><span class="label">font-mono</span><p class="font-mono">Text using JetBrains Mono</p></div>
+				<div class="row"><span class="label">default (Inter)</span><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p></div>
+				<div class="row"><span class="label">text-small</span><p class="text-small">Text small</p></div>
+				<div class="row"><span class="label">font-mono text-small</span><p class="font-mono text-small">Text small JetBrains Mono</p></div>
+				<div class="row"><span class="label">text-primary</span><p class="text-primary">Regular text with primary color: Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p></div>
+			</div>
+		</section>
+
+		<section>
+			<p class="text-h1 underline">Regular text muted:</p>
+			<div class="grid">
+				<div class="row"><span class="label">font-mono text-muted</span><p class="font-mono text-muted">Text using JetBrains Mono</p></div>
+				<div class="row"><span class="label">text-muted (Inter)</span><p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, numquam! Omnis deserunt et temporibus cum sapiente consequatur? Ipsam obcaecati doloribus commodi, repudiandae, labore doloremque voluptas ea esse, eos ad repellendus?</p></div>
+				<div class="row"><span class="label">text-small text-muted</span><p class="text-small text-muted">Text small</p></div>
+				<div class="row"><span class="label">font-mono text-small text-muted</span><p class="font-mono text-small text-muted">Text small JetBrains Mono</p></div>
+			</div>
+		</section>			
+
+		<p class="text-h1 underline">Button:</p>
+		<div class="buttons component-demo">
+			<section>
+				<h2>Variants</h2>
+				<div class="grid">
+					{variants.map((variant) => (
+						<div class="row">
+							<span class="label">{variant}</span>
+							<Button variant={variant}>{variant}</Button>
+						</div>
+					))}
+				</div>
+			</section>
+			
+			<section>
+				<h2>Sizes</h2>
+				<div class="grid">
+					{sizes.map((size) => (
+						<div class="row">
+							<span class="label">{size}</span>
+							<Button size={size}>Button</Button>
+						</div>
+					))}
+				</div>
+			</section>
+			
+			<section>
+				<h2>States</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">default</span>
+						<Button>Button</Button>
+					</div>
+					<div class="row">
+						<span class="label">hover (hover me)</span>
+						<Button>Button</Button>
+					</div>
+					<div class="row">
+						<span class="label">focus (tab to me)</span>
+						<Button>Button</Button>
+					</div>
+					<div class="row">
+						<span class="label">disabled</span>
+						<Button disabled>Button</Button>
+					</div>
+				</div>
+			</section>
+			
+			<section>
+				<h2>As Link</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">as="a" href="/"</span>
+						<Button as="a" href="/">Go Home</Button>
+					</div>
+				</div>
+			</section>
+			
+			<section>
+				<h2>With Custom Class</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">class="w-full"</span>
+						<Button class="w-full">Full Width Button</Button>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<p class="text-h1 underline">Card:</p>
+		<div class="bg-bg dark:bg-bg-subtle/50 rounded-2xl squircle shadow-card transition duration-300 ease-standard dark:border dark:border-border/50 hover:shadow-card-hover hover:-translate-y-0.5 p-6 flex flex-col gap-4 w-fit">
+			<h3 class="text-h3">This is a card</h3>
+			<p>Card content goes here.</p>	
+		</div>
+
+		<p class="text-h1 underline">Links:</p>
+		<div class="links component-demo">
+			<section>
+				<h2>Variants</h2>
+				<div class="grid">
+					{linkVariants.map((variant) => (
+						<div class="row">
+							<span class="label">{variant}</span>
+							<Link href="#" variant={variant}>
+								This is a {variant} link
+							</Link>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section>
+				<h2>Features</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">external</span>
+						<Link href="https://example.com" variant="default" external>
+							External Link
+						</Link>
+					</div>
+					<div class="row">
+						<span class="label">primary + external</span>
+						<Link href="https://example.com" variant="primary" external>
+							Primary External
+						</Link>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>No Underline (for nav items)</h2>
+				<div class="grid">
+					<div class="row">
+						<span class="label">noUnderline</span>
+						<Link href="#" variant="default" noUnderline>
+							Nav Item
+						</Link>
+					</div>
+					<div class="row">
+						<span class="label">muted + noUnderline</span>
+						<Link href="#" variant="muted" noUnderline>
+							Muted Nav Item
+						</Link>
+					</div>
+				</div>
+			</section>
+		</div>
+		<p class="text-h1 underline">Badge:</p>
+		<div class="badges component-demo">
+			<section>
+				<h2>Variants</h2>
+				<div class="grid">
+					{badgeVariants.map((variant) => (
+						<div class="row">
+							<span class="label">{variant}</span>
+							<Badge variant={variant}>{variant}</Badge>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section>
+				<h2>Sizes</h2>
+				<div class="grid">
+					{badgeSizes.map((size) => (
+						<div class="row">
+							<span class="label">{size}</span>
+							<Badge size={size}>Badge</Badge>
+						</div>
+					))}
+				</div>
+			</section>
+		</div>
+		<slot />
+	</Container>
+</BaseLayout>
+
+<style>
+	.component-demo {
+		section {
+			margin-block-end: 2rem;
+		}
+
+		h2 {
+			font-size: var(--text-h3);
+			margin-block-end: 1rem;
+		}
+	}
+
+	.grid {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.label {
+		min-width: 12rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		color: var(--color-text-muted);
+	}
+
+	.buttons h1 {
+		text-align: center;
+		margin-block-end: 3rem;
+	}
+	</style>

@@ -1,0 +1,73 @@
+---
+import { Download } from "@components/icons";
+import { Button, type ButtonSize, type ButtonVariant } from "@components/ui";
+import { LANGUAGES, type Lang } from "@features/i18n";
+import { RESUMES } from "./utils";
+
+export type Props = {
+	label: string;
+	id?: string;
+	triggerVariant?: ButtonVariant;
+	triggerSize?: ButtonSize;
+	triggerClass?: string;
+};
+
+const {
+	label,
+	id = "resume-menu",
+	triggerVariant = "outlined-neutral",
+	triggerSize = "md",
+	triggerClass = "",
+} = Astro.props;
+
+const listId = `${id}-list`;
+
+const resumeLocales = ["es", "en"] as const satisfies readonly Lang[];
+const resumeOptions = resumeLocales.map((locale) => ({
+	label: LANGUAGES[locale],
+	...RESUMES[locale],
+}));
+---
+
+<div class="relative resume-menu" id={id}>
+	<Button
+		type="button"
+		variant={triggerVariant}
+		size={triggerSize}
+		class={triggerClass}
+		aria-expanded="false"
+		aria-haspopup="menu"
+		aria-controls={listId}
+	>
+		{label}
+		<Download class="size-4" />
+	</Button>
+	<ul
+		id={listId}
+		role="menu"
+		class="absolute left-0 z-50 mt-1 hidden min-w-40 overflow-hidden rounded-lg border border-border bg-bg shadow-lg squircle top-full md:left-auto md:right-0"
+	>
+		{
+			resumeOptions.map((option) => (
+				<li role="none" class="p-1">
+					<a
+						role="menuitem"
+						href={option.href}
+						download={option.filename}
+						class="flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-small hover:bg-subtle-hover"
+					>
+						{option.label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<script>
+	import { createResumeMenuHandlers } from "./utils";
+
+	document.querySelectorAll(".resume-menu").forEach((menu) => {
+		createResumeMenuHandlers(menu).init();
+	});
+</script>

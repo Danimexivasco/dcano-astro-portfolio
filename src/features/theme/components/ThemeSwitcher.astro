@@ -1,0 +1,24 @@
+---
+import Icon from "@components/icons/Icon.astro";
+import { Button } from "@components/ui";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+
+const t = useTranslations({ lang: getLangFromUrl(Astro.url) });
+---
+
+<Button
+  size="sm"
+  variant="bare"
+  class="theme-toggle relative p-2.5! md:p-1.5!"
+  aria-label={t("theme.toggle")}
+>
+  <Icon name="sun" class="hidden dark:block w-5 h-5 md:w-4 md:h-4" />
+  <Icon name="moon" class="block dark:hidden w-5 h-5 md:w-4 md:h-4" />
+</Button>
+
+<script>
+  import { handleToggle } from "../utils";
+  document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((themeToggle) => {
+    themeToggle.addEventListener("click", handleToggle);
+  });
+</script>

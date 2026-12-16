@@ -1,0 +1,34 @@
+---
+import { Icon } from "@components/icons";
+import { Button } from "@components/ui";
+import type { Lang } from "@features/i18n";
+import {
+	getLangFromUrl,
+	getRouteFromUrl,
+	LANGUAGES,
+	useTranslatedPath,
+	useTranslations,
+} from "@features/i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const translatePath = useTranslatedPath({ lang });
+const route = getRouteFromUrl(Astro.url);
+const routePath = route && route !== "/" ? `/${route}` : "/";
+const languageEntries = Object.entries(LANGUAGES) as [Lang, string][];
+
+const [targetLang, targetLabel] =
+	languageEntries.find(([locale]) => locale !== lang) ?? languageEntries[0];
+---
+
+<Button
+	as="a"
+	href={translatePath(routePath, targetLang)}
+	variant="bare"
+	size="xs"
+	class="p-2.5! gap-1.5! text-sm! md:p-1.5! md:gap-1! md:text-xs!"
+	aria-label={t("lang.switch").replace("{lang}", targetLabel)}
+>
+  <Icon name="languages" class="w-4.5 h-4.5 md:w-3.5 md:h-3.5" />
+	<span lang={targetLang}>{targetLang.toUpperCase()}</span>
+</Button>

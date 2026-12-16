@@ -1,0 +1,51 @@
+---
+import { ArrowRight } from "@components/icons";
+import { Button, Container } from "@components/ui";
+import {
+	getLangFromUrl,
+	useTranslatedPath,
+	useTranslations,
+} from "@features/i18n";
+import AvatarPlusSocials from "./intro/AvatarPlusSocials.astro";
+import ResumeDownloadMenu from "./intro/ResumeDownloadMenu.astro";
+
+export type Props = {
+	heading: string;
+};
+
+const { heading } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const translatePath = useTranslatedPath({ lang });
+const aboutHref = translatePath("/about");
+---
+
+<section
+	id="intro"
+	aria-labelledby="intro-heading"
+	class="bg-bg-subtle/70 py-12 md:py-16"
+>
+	<Container class="flex flex-col gap-8">
+		<AvatarPlusSocials class="flex items-center md:hidden" />
+		<div class="flex max-w-prose flex-col gap-4">
+			<h2 id="intro-heading" class="text-h3 text-text">{heading}</h2>
+			{
+				Astro.slots.has("default") && (
+					<div class="text-base text-muted [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_p+p]:mt-4">
+						<slot />
+					</div>
+				)
+			}
+		</div>
+		<div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+			<AvatarPlusSocials class="hidden md:flex" />
+			<div class="flex flex-wrap items-center gap-4">
+				<ResumeDownloadMenu label={t("actions.downloadResume")} />
+				<Button as="a" variant="inverted" href={aboutHref}>
+					{t("intro.aboutCta")}
+					<ArrowRight class="size-4" />
+				</Button>
+			</div>
+		</div>
+	</Container>
+</section>

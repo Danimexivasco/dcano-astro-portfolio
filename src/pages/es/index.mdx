@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: Ingeniería con precisión de píxel.
+description: Ingeniero de Software Senior con más de 7 años creando arquitecturas web escalables, código limpio e interfaces con precisión de píxel. Ver casos de estudio.
+---
+
+import Hero from "@components/Hero.astro";
+import IntroSection from "@components/IntroSection.astro";
+import MarqueeSection from "@components/MarqueeSection.astro";
+import { CtaSection } from "@components/cta";
+import { TechnologiesSection } from "@components/technologies";
+import { TrajectorySection } from "@components/trajectory";
+
+<Hero
+  badge="Ingeniero de Software Senior"
+  titleLine1="Ingeniería"
+  titleLine2="potenciada por IA."
+  primaryCta={{ label: "Ver proyectos", href: "/es/proyectos" }}
+  secondaryCta={{ label: "Trayectoria profesional", href: "#trajectory" }}
+>
+  Construyo arquitecturas web escalables y de alto rendimiento con atención meticulosa al detalle, código limpio y mantenible, e interfaces con precisión de píxel.
+</Hero>
+
+<MarqueeSection align="right">
+  Creo sitios web <strong>atractivos</strong> <br /> y aplicaciones <strong>inteligentes</strong>
+</MarqueeSection>
+
+<TechnologiesSection />
+
+<IntroSection heading="Hola, soy Daniel 👋🏽">
+  <p>Ingeniero de Software Senior con más de 7 años de experiencia en la construcción de arquitecturas escalables, mejora de la experiencia de usuario y optimización de la experiencia del desarrollador.</p>
+  <p>Aprovecho flujos de trabajo impulsados por IA para acelerar el desarrollo, mejorar la calidad del código y crear software más inteligente, eficiente y mejores productos.</p>
+</IntroSection>
+
+<TrajectorySection />
+
+<CtaSection
+  titleLine1="¿Listo para construir tu próximo"
+  titleLine2="proyecto juntos?"
+  scheduleLabel="Agenda una consulta"
+>
+  Actualmente estoy abierto a oportunidades de alto impacto a tiempo completo y proyectos de consultoría selectos.
+</CtaSection>

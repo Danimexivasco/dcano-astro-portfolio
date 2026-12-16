@@ -1,0 +1,83 @@
+---
+import { ArrowRight } from "@components/icons";
+import { Badge } from "@components/ui/badge";
+import { Link } from "@components/ui/link";
+import { type Lang, useTranslations } from "@features/i18n";
+import { PROJECT_TYPE_LABEL_KEYS } from "./constants";
+import type { ProjectListItem } from "./types";
+import { getProjectHref } from "./utils";
+
+export type Props = {
+	project: ProjectListItem;
+	lang: Lang;
+};
+
+const { project, lang } = Astro.props;
+const t = useTranslations({ lang });
+
+const typeLabels = project.projectType.map((type) =>
+	t(PROJECT_TYPE_LABEL_KEYS[type]),
+);
+const typeLabel = typeLabels[0];
+const searchText = [
+	project.headline,
+	project.clientName,
+	...typeLabels,
+	...project.stack,
+	...project.tags,
+].join(" ");
+const cardClasses =
+	"bg-bg dark:bg-bg-subtle/50 rounded-2xl squircle shadow-card transition duration-300 ease-standard dark:border dark:border-border/50 hover:shadow-card-hover hover:-translate-y-0.5 p-6 flex flex-col gap-4";
+---
+
+<article
+	class={cardClasses}
+	data-project-card
+	data-tags={project.projectType.join(",")}
+	data-search-text={searchText}
+>
+	<div class="flex items-center justify-between gap-4">
+		<p class="font-mono text-primary uppercase min-w-0 flex-1">{project.clientName}</p>
+		<!-- min-width wins over max-w-1/3 at narrow viewports; 7rem = "PERSONALES" + tracking + px-2.5 -->
+		<Badge size="sm" class:list={[lang === "es" && typeLabel === "Proyectos personales" && "max-w-1/3 min-w-28", "text-text text-center"]}>
+			{typeLabel}
+		</Badge>
+	</div>
+	<div class="flex flex-col gap-1">
+		<h3 class="text-lg text-text">
+			<Link
+			href={getProjectHref(project.slug, lang)}
+			variant="default"
+			noUnderline
+			class="text-text hover:text-text!"
+		>
+			{project.headline}
+		</Link> 
+		</h3>
+		<p class="font-mono text-small text-muted">{project.workingYears}</p>
+	</div>
+	<div class="mt-auto flex flex-col gap-4">
+		<ul class="flex flex-wrap gap-2" aria-label={t("projects.tagsLabel")}>
+      {
+        project.tags.map((tag) => (
+        <li>
+          <Badge variant="muted" size="sm" casing="normal" class="font-mono">
+            <span class="text-[0.8rem] mr-0.5">#</span>
+            {tag}
+          </Badge>
+        </li>
+        ))
+      }
+		</ul>
+		<hr class="border-border" />
+		<Link
+			href={getProjectHref(project.slug, lang)}
+			variant="primary"
+			noUnderline
+			class="self-end gap-2 text-small"
+		>
+			{t("projects.detailsLink")}
+			<ArrowRight class="size-4" />
+		</Link>
+	</div>
+</article>

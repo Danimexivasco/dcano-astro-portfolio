@@ -1,0 +1,172 @@
+---
+import {
+	getLangFromUrl,
+	LanguagePicker,
+	useTranslatedPath,
+	useTranslations,
+} from "@features/i18n";
+import { NAV_ITEMS } from "@features/navigation";
+import { ThemeSwitcher } from "@features/theme";
+import { Close, Hamburger, Logo } from "./icons";
+import NavItem from "./NavItem.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath({ lang });
+const t = useTranslations({ lang });
+---
+
+<div class="sticky top-0 z-50 px-horizontal py-4 pointer-events-none">
+	<!-- pointer-events-auto: the header box blocks clicks on content behind it; the wrapper around it stays click-through -->
+	<header
+		id="site-header"
+		data-scrolled="false"
+		class="flex items-center justify-between gap-4 px-4 py-4 mx-auto max-w-xl pointer-events-auto"
+	>
+		<a href={translatePath("/")} aria-label="Dcano Portfolio Home">
+			<Logo class="w-18 h-auto" />
+		</a>
+		<nav aria-label={t("nav.main")} class="hidden md:block">
+			<ul class="flex items-center gap-6">
+				{NAV_ITEMS.filter((item) => item.showInNav).map(({ path, labelKey }) => (
+					<NavItem route={path} label={t(labelKey)} />
+				))}
+			</ul>
+		</nav>
+		<div class="flex items-center gap-2">
+			<div class="hidden md:flex items-center gap-2">
+				<LanguagePicker />
+				<ThemeSwitcher />
+			</div>
+			<button
+				type="button"
+				id="menu-toggle"
+				class="md:hidden inline-flex items-center justify-center p-1 rounded-lg transition-colors hover:bg-subtle-hover"
+				aria-label="Toggle menu"
+				aria-expanded="false"
+				aria-controls="mobile-overlay"
+			>
+				<Hamburger class="w-6 h-6" />
+			</button>
+		</div>
+	</header>
+</div>
+
+<div
+	id="mobile-overlay"
+	data-open="false"
+	role="dialog"
+	aria-modal="true"
+	aria-label={t("nav.mobile")}
+	inert
+	class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-bg-subtle/80 backdrop-blur-lg transition-opacity duration-300 data-[open=false]:pointer-events-none data-[open=false]:opacity-0 data-[open=true]:opacity-100"
+>
+	<button
+		type="button"
+		class="absolute top-4 right-horizontal inline-flex items-center justify-center p-1 rounded-lg transition-colors hover:bg-subtle-hover"
+		aria-label="Close menu"
+		id="menu-close"
+	>
+		<Close class="w-6 h-6" />
+	</button>
+	<nav aria-label={t("nav.mobile")}>
+		<ul class="flex flex-col items-center gap-6 text-2xl">
+			{NAV_ITEMS.filter((item) => item.showInNav).map(({ path, labelKey }) => (
+				<NavItem route={path} label={t(labelKey)} />
+			))}
+		</ul>
+	</nav>
+	<div class="flex items-center gap-8 mt-12">
+		<LanguagePicker />
+		<ThemeSwitcher />
+	</div>
+</div>
+
+<script>
+	import { trapFocusTab } from "src/utils/focusTrap";
+	import {
+		isScrollLocked,
+		lockScroll,
+		unlockScroll,
+	} from "src/utils/scrollLock";
+
+	const header = document.getElementById("site-header");
+	const overlay = document.getElementById("mobile-overlay");
+	const menuToggle = document.getElementById("menu-toggle");
+	const menuClose = document.getElementById("menu-close");
+	let ticking = false;
+	let lastY = window.scrollY;
+
+	function onScroll() {
+		if (!ticking) {
+			requestAnimationFrame(() => {
+				// While scroll is locked the page is fixed and scrollY reads 0,
+				// so skip the update to keep the header style stable.
+				if (header && !isScrollLocked()) {
+					const y = window.scrollY;
+					header.dataset.scrolled = y > 50 ? "true" : "false";
+					// Same threshold as data-scrolled so the header never hides near the top.
+					// Visual hide is mobile-only (CSS gates on the attribute).
+					header.dataset.hidden = y > lastY && y > 50 ? "true" : "false";
+					lastY = y;
+				}
+				ticking = false;
+			});
+			ticking = true;
+		}
+	}
+
+	window.addEventListener("scroll", onScroll, { passive: true });
+	onScroll();
+
+	// The toggle is always the opener, so it is the focus return target.
+	// Safari does not focus buttons on mouse click, so document.activeElement
+	// cannot be trusted to hold it.
+	function openMenu() {
+		if (!overlay || !menuClose || isOpen()) return;
+		overlay.dataset.open = "true";
+		overlay.removeAttribute("inert");
+		menuToggle?.setAttribute("aria-expanded", "true");
+		lockScroll();
+		menuClose.focus();
+	}
+
+	function closeMenu() {
+		if (!overlay || !isOpen()) return;
+		overlay.dataset.open = "false";
+		overlay.setAttribute("inert", "");
+		menuToggle?.setAttribute("aria-expanded", "false");
+		unlockScroll();
+		menuToggle?.focus();
+	}
+
+	function isOpen() {
+		return overlay?.dataset.open === "true";
+	}
+
+	menuToggle?.addEventListener("click", () => {
+		isOpen() ? closeMenu() : openMenu();
+	});
+
+	menuClose?.addEventListener("click", closeMenu);
+
+	overlay?.addEventListener("click", (event) => {
+		if (event.target === overlay) {
+			closeMenu();
+		}
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (!isOpen() || !overlay) return;
+		if (event.key === "Escape") {
+			closeMenu();
+			return;
+		}
+		trapFocusTab(event, overlay);
+	});
+
+	window.addEventListener("resize", () => {
+		if (window.matchMedia("(min-width: 768px)").matches && isOpen()) {
+			closeMenu();
+		}
+	});
+</script>

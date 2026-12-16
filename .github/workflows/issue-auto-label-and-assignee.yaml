@@ -9,8 +9,8 @@ permissions:
   issues: write
 
 jobs:
-  label:
-    runs-on: ubuntu-latest
+  add-label-and-assignee:
+    runs-on: ubuntu-24.04
     steps:
       - name: Add labels based on issue title and assign
         uses: actions/github-script@v7 # Provides `github` and `context`

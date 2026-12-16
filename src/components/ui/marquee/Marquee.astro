@@ -1,0 +1,153 @@
+---
+import MarqueeItem from "./MarqueeItem.astro";
+import type { MarqueeProps } from "./types";
+import { getMarqueeSetClasses, resolveRowSpeed } from "./utils";
+
+const { rows, class: className = "" } = Astro.props as MarqueeProps;
+const setClasses = getMarqueeSetClasses();
+---
+
+<section
+	class:list={[
+		"edge-fade -mx-horizontal flex flex-col gap-4 overflow-hidden md:gap-4.5 md:w-full md:mx-auto",
+		className,
+	]}
+	data-marquee
+>
+	{
+		rows.map((row) => (
+			<div
+				class="flex w-max"
+				data-marquee-row
+				data-direction={row.direction}
+				data-speed={resolveRowSpeed(row.speed)}
+			>
+				<div class={setClasses} data-marquee-set>
+					{row.items.map((item) => (
+						<MarqueeItem {...item} />
+					))}
+				</div>
+				<div class={setClasses} data-marquee-set aria-hidden="true">
+					{row.items.map((item) => (
+						<MarqueeItem {...item} />
+					))}
+				</div>
+			</div>
+		))
+	}
+</section>
+
+<script>
+	import gsap from "gsap";
+	import { Observer } from "gsap/Observer";
+	import { resolveRowSpeed } from "./utils";
+
+	gsap.registerPlugin(Observer);
+
+	const BOOST_TIMESCALE = 2.5;
+	const BOOST_DURATION = 0.2;
+	const SETTLE_TIMESCALE = 1;
+	const SETTLE_DURATION = 0.75;
+	const SETTLE_DELAY = 0.3;
+	const RESIZE_DEBOUNCE = 200;
+
+	type RowRuntime = {
+		tween: gsap.core.Tween;
+		track: HTMLElement;
+		set: HTMLElement;
+		speed: number;
+	};
+
+	function initRow(track: HTMLElement): RowRuntime | null {
+		const set = track.querySelector<HTMLElement>("[data-marquee-set]");
+		if (!set) return null;
+
+		const speed = resolveRowSpeed(Number(track.dataset.speed));
+		const movingRight = track.dataset.direction === "right";
+
+		if (movingRight) {
+			gsap.set(track, { xPercent: -50 });
+		}
+
+		const tween = gsap.to(track, {
+			xPercent: movingRight ? 0 : -50,
+			duration: set.getBoundingClientRect().width / speed,
+			ease: "none",
+			repeat: Infinity,
+		});
+
+		return { tween, track, set, speed };
+	}
+
+	function refreshDurations(rows: RowRuntime[]) {
+		for (const { tween, set, speed } of rows) {
+			tween.duration(set.getBoundingClientRect().width / speed);
+		}
+	}
+
+	function initMarquee() {
+		const tracks = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-marquee-row]"),
+		);
+		const rows = tracks
+			.map(initRow)
+			.filter((row): row is RowRuntime => row !== null);
+		if (rows.length === 0) return;
+
+		const timeScaleRows = rows.map(({ tween }) =>
+			gsap.quickTo(tween, "timeScale", {
+				duration: BOOST_DURATION,
+				ease: "none",
+			}),
+		);
+		let factor = SETTLE_TIMESCALE;
+		const settleTimer = gsap
+			.delayedCall(BOOST_DURATION + SETTLE_DELAY, () => {
+				for (const setTimeScale of timeScaleRows) {
+					setTimeScale.tween.duration(SETTLE_DURATION);
+					setTimeScale(factor);
+				}
+			})
+			.pause();
+		const applyTimeScale = (nextFactor: number) => {
+			factor = nextFactor;
+			for (const setTimeScale of timeScaleRows) {
+				setTimeScale.tween.duration(BOOST_DURATION);
+				setTimeScale(factor * BOOST_TIMESCALE);
+			}
+			settleTimer.restart(true);
+		};
+
+		const observer = Observer.create({
+			type: "wheel,touch,scroll",
+			onChangeY(self) {
+				applyTimeScale(self.deltaY < 0 ? -1 : 1);
+			},
+		});
+
+		let resizeTimer: ReturnType<typeof setTimeout>;
+		const onResize = () => {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(() => refreshDurations(rows), RESIZE_DEBOUNCE);
+		};
+		const onLoad = () => refreshDurations(rows);
+
+		window.addEventListener("resize", onResize);
+		window.addEventListener("load", onLoad, { once: true });
+
+		return () => {
+			observer.kill();
+			settleTimer.kill();
+			window.removeEventListener("resize", onResize);
+			window.removeEventListener("load", onLoad);
+			for (const setTimeScale of timeScaleRows) setTimeScale.tween.kill();
+			for (const { tween } of rows) tween.kill();
+		};
+	}
+
+	const media = gsap.matchMedia();
+	media.add("(prefers-reduced-motion: no-preference)", () => {
+		const cleanup = initMarquee();
+		return () => cleanup?.();
+	});
+</script>

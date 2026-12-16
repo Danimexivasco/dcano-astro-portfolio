@@ -1,0 +1,70 @@
+---
+import { Close, Search } from "@components/icons";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import type { SearchInputProps } from "./types";
+import { createSearchInputHandlers, getSearchInputClasses } from "./utils";
+
+const {
+	placeholder,
+	ariaLabel,
+	clearLabel,
+	id,
+	name,
+	value = "",
+	class: className = "",
+	...rest
+} = Astro.props as SearchInputProps;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+
+const resolvedClearLabel = clearLabel ?? t("search.clear");
+const inputClasses = getSearchInputClasses();
+const hasValue = value !== "";
+---
+
+<script>
+	import { createSearchInputHandlers } from "./utils";
+
+	for (const root of document.querySelectorAll("[data-search-input-root]")) {
+		if (root.getAttribute("data-search-input-ready") === "true") continue;
+		root.setAttribute("data-search-input-ready", "true");
+		createSearchInputHandlers(root);
+	}
+</script>
+
+<div class:list={["relative w-full", className]} data-search-input-root>
+	<Search
+		class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2"
+	/>
+	<input
+		type="search"
+		id={id}
+		name={name}
+		value={value}
+		data-search-input
+		autocomplete="off"
+		placeholder={placeholder}
+		aria-label={ariaLabel ?? placeholder}
+		aria-keyshortcuts="Control+K Meta+K"
+		class={inputClasses}
+		{...rest}
+	/>
+	<kbd
+		data-search-shortcut
+		aria-hidden="true"
+		class="pointer-events-none absolute right-3 top-1/2 max-md:hidden -translate-y-1/2 rounded-md bg-bg-subtle p-1.5 font-mono text-[10px] leading-none text-text-muted"
+		hidden={hasValue ? true : undefined}
+	>
+		Ctrl+k
+	</kbd>
+	<button
+		type="button"
+		data-search-clear
+		aria-label={resolvedClearLabel}
+		class="absolute right-1.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-subtle-hover hover:text-text"
+		hidden={hasValue ? undefined : true}
+	>
+		<Close class="size-4" />
+	</button>
+</div>

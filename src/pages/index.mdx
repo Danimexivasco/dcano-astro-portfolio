@@ -1,0 +1,43 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: Engineering Pixel Precision.
+description: Senior Software Engineer with 7+ years building scalable web architectures, clean code, and pixel-perfect interfaces. View case studies and architecture specs.
+---
+
+import Hero from "@components/Hero.astro";
+import IntroSection from "@components/IntroSection.astro";
+import MarqueeSection from "@components/MarqueeSection.astro";
+import { CtaSection } from "@components/cta";
+import { TechnologiesSection } from "@components/technologies";
+import { TrajectorySection } from "@components/trajectory";
+
+<Hero
+  badge="Senior Software Engineer"
+  titleLine1="Engineering"
+  titleLine2="AI Powered."
+  primaryCta={{ label: "View projects", href: "/projects" }}
+  secondaryCta={{ label: "Professional trajectory", href: "#trajectory" }}
+>
+  I build scalable, high-performance web architectures with meticulous attention to detail, clean and maintainable code, and pixel-perfect interfaces.
+</Hero>
+
+<MarqueeSection align="right">
+  I create <strong>attractive</strong> websites <br /> and <strong>smart</strong> applications
+</MarqueeSection>
+
+<TechnologiesSection />
+
+<IntroSection heading="Hi, I'm Daniel 👋🏽">
+  <p>Senior Software Engineer with 7+ years of experience building scalable architectures, improving user experience, and optimizing developer experience.</p>
+  <p>I leverage AI-powered workflows to accelerate development, enhance code quality, and build smarter, more efficient software and better products.</p>
+</IntroSection>
+
+<TrajectorySection />
+
+<CtaSection
+  titleLine1="Ready to build your next"
+  titleLine2="project together?"
+  scheduleLabel="Schedule a Consultation"
+>
+  I am currently open to high-impact full-time opportunities and select consulting projects.
+</CtaSection>

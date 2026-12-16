@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import { CtaSection } from "@components/cta";
+import Hero from "@components/Hero.astro";
+import type { ProjectListItem } from "@components/projects";
+import { ProjectsSection } from "@components/projects";
+import { sortTags } from "@components/projects/utils";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+
+const entries = await getCollection("projects", (entry) =>
+	entry.id.startsWith(`${lang}/`),
+);
+const projects: ProjectListItem[] = entries
+	.slice()
+	.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+	.map((entry) => ({
+		id: entry.id,
+		slug: entry.id.slice(lang.length + 1),
+		projectType: entry.data.projectType,
+		clientName: entry.data.clientName,
+		workingYears: entry.data.workingYears,
+		headline: entry.data.headline,
+		stack: entry.data.stack,
+		tags: sortTags(entry.data.tags),
+		websiteUrl: entry.data.websiteUrl,
+		repoUrl: entry.data.repoUrl,
+	}));
+---
+
+<BaseLayout title={t("nav.projects")} description={t("meta.projectsDescription")}>
+	<Hero
+		badge={t("projects.eyebrow")}
+		titleLine1={t("projects.titleLine1")}
+		titleLine2={t("projects.titleLine2")}
+	>
+		<p>{t("projects.intro")}</p>
+	</Hero>
+
+	<ProjectsSection projects={projects} lang={lang} />
+
+	<CtaSection
+		titleLine1={t("projects.ctaTitleLine1")}
+		titleLine2={t("projects.ctaTitleLine2")}
+		scheduleLabel={t("projects.ctaScheduleLabel")}
+	>
+		<p>{t("projects.ctaBody")}</p>
+	</CtaSection>
+</BaseLayout>

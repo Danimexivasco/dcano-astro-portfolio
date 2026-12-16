@@ -1,0 +1,41 @@
+---
+import { External } from "@components/icons";
+import type { LinkProps } from "./types";
+
+const {
+	variant = "default",
+	href,
+	external = false,
+	noUnderline = false,
+	hideIcon = false,
+	class: className = "",
+	...rest
+} = Astro.props as LinkProps;
+
+const baseStyles =
+	"inline-flex items-center gap-1 transition-colors duration-200";
+
+const variantStyles = {
+	default: noUnderline
+		? "text-text hover:text-text-muted"
+		: "text-text underline hover:text-text-muted hover:underline",
+	underlined: "text-text underline",
+	muted: noUnderline
+		? "text-text-muted hover:text-text"
+		: "text-text-muted underline hover:text-text",
+	primary: noUnderline
+		? "text-primary hover:text-primary-hover"
+		: "text-primary underline hover:text-primary-hover hover:underline",
+};
+
+const classes = `${baseStyles} ${variantStyles[variant]} ${className}`;
+---
+
+<a href={href} class:list={[classes]} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} {...rest}>
+	<slot />
+	{
+		external && !hideIcon && (
+			<External class="w-2.5 h-2.5" />
+		)
+	}
+</a>

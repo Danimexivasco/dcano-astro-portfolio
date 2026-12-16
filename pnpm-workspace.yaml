@@ -1,1 +1,33 @@
-minimumReleaseAge: 2880  # 2 days
+# CVE-2026-93687 (braces, via micromatch): no patched release exists on the
+# registry (vulnerable range covers every published version). dev-only, DoS-only
+# via crafted glob patterns — accepted explicitly rather than silently ignored.
+auditConfig:
+  ignoreCves:
+    - CVE-2026-93687
+
+minimumReleaseAge: 2880 # 2 days in minutes
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+# ignoreScripts: true # skips root lifecycle scripts too (husky `prepare` won't auto-install)
+# node-options: "--permission"
+
+# Security overrides: exact patched versions for transitive deps whose parents
+# cannot resolve a fixed release on their own. Selectors pin the exact vulnerable
+# version being replaced. Keep in sync with `pnpm audit`.
+overrides:
+  "undici@<7.29.1": "7.30.1"
+  ajv: "8.20.0"
+  esbuild: "0.28.2"
+  "fast-uri@<3.1.9": "3.1.9"
+  "minimatch@<11.0.8": "11.0.10"
+  "zod@<4.6.6": "4.6.7"
+  handlebars: "4.7.10"
+  js-yaml: "4.3.2"
+  "cross-spawn@<7.1.1": "7.1.1"
+  "ws@<8.23.0": "8.23.0"
+  lodash-es: "4.18.1"
+  source-map-js: "1.2.2"
+  "picomatch@2.3.1": "2.3.2"
+  "picomatch@4.0.3": "4.0.7"
+  "css-what@<8.1.0": "8.1.0"
+  "semver@<7.8.6": "7.8.6"

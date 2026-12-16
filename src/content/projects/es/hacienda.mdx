@@ -1,0 +1,54 @@
+---
+logoLight: /logos/projects/min-hacienda.svg
+logoDark: /logos/projects/min-hacienda.svg
+logoHeight: 40
+projectType:
+  - gov
+clientName: "DGPE"
+workingYears: "2026 — Actualidad"
+role: "Ingeniero Frontend / Full Stack Senior"
+headline: "Plataforma de escritorio de contratación pública PLACSP"
+stack:
+  - Typescript
+  - Electron
+  - React
+  - SQLite
+  - Git
+  - ESLint
+  - Zod
+tags:
+  - React
+  - DDD
+  - TypeScript
+  - Playwright
+  - Zod
+  - i18n
+clientUrl: https://www.hacienda.gob.es/es-ES/paginas/home.aspx
+agencyName: "Altia"
+agencyLogoLight: /logos/projects/altia.svg
+agencyLogoDark: /logos/projects/altia.svg
+agencyUrl: https://www.altiacompany.com/en
+order: 2
+---
+
+## Sobre el cliente
+
+La Dirección General del Patrimonio del Estado (DGPE) gestiona la **Plataforma de Contratación del Sector Público** española. Altia es el socio tecnológico responsable de desarrollar y mantener las herramientas digitales que utilizan los organismos compradores y los proveedores, en colaboración con Oracle. Me incorporé al proyecto a través de Altia, trabajando en remoto desde Córdoba junto a compañeros ubicados en Madrid, Barcelona, Sevilla y La Coruña.
+
+## El proyecto
+
+Una aplicación de escritorio multiplataforma para la Plataforma de Contratación del Sector Público (PLACSP), diseñada para gestionar licitaciones oficiales mediante una arquitectura que permite trabajar sin conexión y estándares de seguridad adaptados a los requisitos de la Administración Pública.
+
+### Puntos clave
+
+- Desarrollé una app de escritorio con **React (Electron)** para la Administración Pública española (Ministerio de Hacienda) para los flujos de licitación de **PLACSP**.
+- **Lideré un equipo de 4 desarrolladores**. Proporcioné orientación técnica a los desarrolladores junior, colaboré con los perfiles más experimentados en la toma de decisiones técnicas y velé por la calidad de las contribuciones del equipo.
+- Actué como último responsable de revisión de los pull requests, revisando cada merge para mantener la estabilidad de la rama principal.
+- Apliqué los principios de **Domain-Driven Design (DDD)** para estructurar la aplicación en torno a los distintos dominios de negocio, mejorando su mantenibilidad y escalabilidad.
+- Implementé el esquema **SQLite** (DDL) y las consultas (DML) de las entidades de negocio.
+- Refactoricé utilidades compartidas y estandaricé las convenciones de código para mejorar la mantenibilidad y la escalabilidad.
+- Investigué y corregí fallos de tests E2E, haciendo el pipeline de CI más fiable.
+- Utilicé **Claude Code** y **OpenCode** como herramientas de apoyo en el desarrollo diario y las revisiones de código, reduciendo los ciclos de iteración y mejorando la calidad del código.
+- Adopté spec-driven development con **Claude Code**, redactando especificaciones antes de implementar.
+- Desarrollé un importador XML que obtenía datos de APIs gubernamentales mediante **SOAP** y los almacenaba en **SQLite** para su uso en la aplicación. También desarrollé un exportador que generaba documentos XML válidos con los datos introducidos por el usuario.
+- Integré módulos de firma digital, realizando llamadas a la **FNMT** (Fábrica Nacional de Moneda y Timbre) para validar las firmas y permitir presentaciones de licitaciones electrónicas con validez legal.

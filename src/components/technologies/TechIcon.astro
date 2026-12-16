@@ -1,0 +1,52 @@
+---
+import { Tooltip } from "@components/ui/tooltip";
+import { toggleTooltipOnTap } from "../ui/tooltip/utils";
+import { techIconSrc } from "./utils";
+
+export type Props = {
+	name: string;
+	icon: string;
+	class?: string;
+	/** "sm" pins the icon to 32px on every breakpoint; default grows to 44px from md up. */
+	size?: "sm" | "md";
+};
+
+const { name, icon, class: className = "", size = "md" } = Astro.props;
+const imgSize = size === "sm" ? "size-8" : "size-8 md:size-11";
+---
+
+<span class:list={["group relative block", className]} data-tooltip-trigger>
+	<img
+		src={techIconSrc(icon, "light")}
+		alt={name}
+		width="44"
+		height="44"
+		loading="lazy"
+		decoding="async"
+		class:list={[
+			"object-contain opacity-[0.85] transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:hidden",
+			imgSize,
+		]}
+	/>
+	<img
+		src={techIconSrc(icon, "dark")}
+		alt={name}
+		width="44"
+		height="44"
+		loading="lazy"
+		decoding="async"
+		class:list={[
+			"hidden object-contain opacity-60 transition-opacity duration-200 ease-standard group-hover:opacity-100 dark:block",
+			imgSize,
+		]}
+	/>
+	<Tooltip text={name} />
+</span>
+
+<script>
+	import { closeOpenTooltips, toggleTooltipOnTap } from "../ui/tooltip/utils";
+
+	// Tap-to-toggle tooltip for touch devices; desktop keeps hover/focus.
+	document.addEventListener("click", toggleTooltipOnTap);
+	document.addEventListener("scroll", closeOpenTooltips, { passive: true });
+</script>

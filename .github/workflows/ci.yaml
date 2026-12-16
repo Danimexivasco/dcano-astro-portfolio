@@ -1,0 +1,121 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main, development ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+      # Fails on any advisory (any severity) in dependencies + devDependencies.
+      # `pnpm audit` reads pnpm-lock.yaml only, no install needed. The single
+      # unfixable CVE (braces) is listed in auditConfig.ignoreCves in
+      # pnpm-workspace.yaml with the rationale; any new advisory blocks the PR.
+      - name: Audit dependencies
+        run: pnpm audit --ignore-registry-errors
+
+  install:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    needs: audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+  build:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    needs: install
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Build
+        run: pnpm build
+        env:
+          # The e2e job previews this artifact as-is (pnpm preview), so the
+          # test contact address must be baked in here. The copy-email specs
+          # assert against test@example.com.
+          CONTACT_EMAIL: test@example.com
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  unit-tests:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    needs: install
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Run unit tests
+        run: pnpm test:unit
+
+  e2e-tests:
+    timeout-minutes: 30
+    # Pinned runner (as are all jobs): mutable labels like ubuntu-latest break
+    # CI without a commit (ubuntu-latest moved to 26.04, Playwright 1.58 has no
+    # support for it). Bump explicitly when ready.
+    runs-on: ubuntu-24.04
+    needs: [ build, unit-tests ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+      - name: Download site build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      # GH runners ship no Playwright browsers; system deps go through apt.
+      - name: Install Playwright system dependencies
+        run: pnpm exec playwright install-deps
+      # playwright-core 1.58's vendored unzip stalled forever extracting the
+      # Chrome-for-Testing zip (download completed, then extraction hung) —
+      # fixed by the 1.65.2 bump. The wall-clock cap + retries stay as
+      # insurance against CDN flakiness; DEBUG=pw:install logs the downloader
+      # internals so any future hang names its phase.
+      - name: Download Playwright browsers
+        run: |
+          for attempt in 1 2 3; do
+            if PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 DEBUG=pw:install \
+              timeout --kill-after=10 6m \
+              pnpm exec playwright install chromium firefox webkit; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed or timed out, retrying in 30s…" >&2
+            sleep 30
+          done
+          exit 1
+      - name: Run Playwright tests
+        run: pnpm test:e2e
+        env:
+          PW_SERVER_COMMAND: pnpm preview
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 15

@@ -1,0 +1,57 @@
+---
+logoLight: /logos/projects/santander.svg
+logoDark: /logos/projects/santander.svg
+projectType:
+  - bank
+clientName: "Santander"
+workingYears: "2025 — 2026"
+role: "Senior Frontend Engineer"
+headline: "Microfrontends & Nx Shell Architecture"
+stack:
+  - Typescript
+  - React
+  - Nx
+  - Vite
+  - TanStack Query
+  - Jest
+  - Playwright
+tags:
+  - TypeScript
+  - React
+  - Vite
+  - ModuleFederation
+  - TanStackQuery
+  - SCA
+  - SAST
+  - i18n
+clientUrl: https://www.santander.com
+agencyName: "Indra"
+agencyLogoLight: /logos/projects/indra-light.svg
+agencyLogoDark: /logos/projects/indra-dark.svg
+agencyUrl: https://www.indragroup.com/en
+order: 1
+---
+
+## About the client
+
+Santander is a global **banking group** serving more than **160 million** customers worldwide. I joined the project through Indra, the technology partner, working within Gluon, Grupo Santander's internal development platform.
+
+## The project
+
+I joined as a **Senior Frontend Engineer**, contributing to the migration of a legacy banking monolith towards a federated microfrontend architecture built around an **Nx** shell.
+
+The architecture included an internal **SDK ecosystem**, strict contracts between teams, schema-based data validation, and event-driven communication. I worked remotely from Letur and Córdoba alongside colleagues based in Madrid and São Paulo (Brazil).
+
+### Key points
+
+- Led the migration from a legacy monolith to **federated microfrontends** using **Vite Module Federation**, improving team autonomy and scalability.
+- Built an internal **SDK ecosystem** comprising **15+ SDKs**, standardizing API consumption across **10+ microfrontends** and **8+ teams**. This reduced development time by approximately **50%** and improved developer experience (DX).
+- Implemented **Zod schemas** for runtime data validation, enforcing consistent data contracts and improving type safety across application boundaries and API integrations.
+- Developed API integration layers using **TanStack Query**, implementing reusable queries and mutations while leveraging centralized caching and server-state synchronization.
+- Evolved the event-driven architecture with an **Event Bus** service and global state management using **Zustand**, decoupling features across applications.
+- Proposed the adoption of **Playwright** and helped the team integrate it into their development workflow, establishing end-to-end testing practices that improved confidence in critical user journeys and cross-microfrontend integration.
+- Strengthened software supply chain security by triaging Sonatype-reported CVEs that were blocking CI, using **Nexus Lifecycle** (SCA) and **SonarQube** (SAST).
+- Standardized the **i18n** strategy across repositories, enabling cross-application language synchronization through events.
+- Improved CI/CD reliability with **GitHub Actions**, increasing deployment success rates to **95%** by addressing flaky tests.
+- Ensured shared building blocks such as the **Event Bus**, global state management (**Zustand**) and the **SDKs** were **backward compatible**, working reliably in both the legacy monorepo and the new federated architecture.
+- While developing the **Nx** shell, kept the legacy monorepo, owned and maintained by a separate team, continuously updated, implementing significant changes required to support the ongoing migration.

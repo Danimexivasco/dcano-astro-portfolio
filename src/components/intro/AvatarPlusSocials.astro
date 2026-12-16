@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import { SocialLinks } from "@components/social";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+import avatar from "../../assets/avatar.webp";
+
+export type Props = {
+	class?: string;
+};
+
+const { class: className } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+---
+
+<div class:list={["flex flex-col gap-3", className]}>
+	<Image
+		src={avatar}
+		alt={t("intro.avatarAlt")}
+		width={160}
+		height={160}
+		class="size-40 rounded-full object-cover"
+	/>
+	<SocialLinks class="md:justify-center" />
+</div>

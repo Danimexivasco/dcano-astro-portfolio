@@ -1,1 +1,243 @@
+/* biome-ignore-all lint/correctness/noUnknownProperty: it was creating noise because corner-shape which it's not harmful */
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	/* Fonts */
+	--font-sans: "Inter", system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+
+	/* Colors */
+	--color-lochmara-50: oklch(97.32% 0.0131 251.56);
+	--color-lochmara-100: oklch(94.54% 0.0258 248.1);
+	--color-lochmara-200: oklch(88.66% 0.0586 243.03);
+	--color-lochmara-300: oklch(79.92% 0.1078 242);
+	--color-lochmara-400: oklch(71.09% 0.1541 243.92);
+	--color-lochmara-500: oklch(63.52% 0.1693 248.32);
+	--color-lochmara-600: oklch(57.69% 0.173 252.08);
+	--color-lochmara-700: oklch(46.01% 0.1403 252.77);
+	--color-lochmara-800: oklch(41.11% 0.115 250.79);
+	--color-lochmara-900: oklch(36.57% 0.0965 250.68);
+	--color-lochmara-950: oklch(27.45% 0.0732 252.75);
+
+	--color-neutral-50: oklch(98.38% 0 0);
+	--color-neutral-100: oklch(96.82% 0 0);
+	--color-neutral-200: oklch(91.45% 0 0);
+	--color-neutral-300: oklch(84.45% 0 0);
+	--color-neutral-400: oklch(69.52% 0 0);
+	--color-neutral-500: oklch(53.59% 0 0);
+	--color-neutral-600: oklch(42.61% 0 0);
+	--color-neutral-700: oklch(35.13% 0 0);
+	--color-neutral-800: oklch(26.34% 0 0);
+	--color-neutral-900: oklch(21.08% 0 0);
+	--color-neutral-950: oklch(15.69% 0 0);
+
+	--color-bg: var(--color-neutral-50);
+	--color-bg-subtle: var(--color-neutral-200);
+	--color-subtle-hover: var(--color-neutral-300);
+	--color-text: var(--color-neutral-900);
+	--color-text-muted: var(--color-neutral-700);
+	--color-border: var(--color-neutral-300);
+	--color-primary: var(--color-lochmara-700);
+	--color-primary-hover: var(--color-lochmara-800);
+	--color-accent: oklch(51.39% 0.2016 29.08);
+	--color-accent-green: oklch(47.63% 0.0859 174.2);
+	/* --color-accent: oklch(70% 0.12 170); */
+
+	/* Font Sizes */
+	--text-hero: clamp(2.75rem, 14vw, 6rem);
+	--text-h1: clamp(2.5rem, 6vw, 3rem);
+	--text-h2: clamp(1.875rem, 4vw, 2.25rem);
+	--text-h3: clamp(1.5rem, 3vw, 1.75rem);
+	--text-lg: 1.25rem;
+	--text-base: clamp(1rem, 0.95rem + 0.3vw, 1.1rem);
+	--text-small: 0.875rem;
+
+	/* Spacing */
+	--spacing-horizontal: 5vw;
+
+	/* Easing */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+	--shadow-card: 0 2px 2px oklch(0 0 0 / 0.15), 0 8px 24px oklch(0 0 0 / 0.08);
+	--shadow-card-hover:
+		0 2px 4px rgb(0 0 0 / 0.15), 0 12px 30px rgb(0 0 0 / 0.12);
+}
+
+@variant dark {
+	--color-bg: var(--color-neutral-900);
+	--color-bg-subtle: var(--color-neutral-800);
+	--color-subtle-hover: var(--color-neutral-700);
+	--color-text: var(--color-neutral-50);
+	--color-text-muted: var(--color-neutral-400);
+	--color-border: var(--color-neutral-700);
+	--color-primary: var(--color-lochmara-300);
+	--color-primary-hover: var(--color-lochmara-500);
+	--color-accent: oklch(69.91% 0.1802 34.83);
+	--color-accent-green: oklch(75% 0.11 170);
+}
+
+:root {
+	@media (prefers-color-scheme: light) {
+		color-scheme: light;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		color-scheme: dark;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
+	scrollbar-color: var(--color-text-muted) var(--color-bg-subtle);
+	scrollbar-width: thin;
+}
+
+/* Set by scrollLock.ts while an overlay or modal is open. */
+html.scroll-locked {
+	overscroll-behavior: none;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	-webkit-font-smoothing: antialiased;
+	text-underline-offset: 0.15em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	line-height: 1.2;
+}
+
+p {
+	line-height: 1.5;
+}
+
+.text-muted {
+	color: var(--color-text-muted);
+}
+
+.bg-surface {
+	background: var(--color-bg);
+}
+
+img,
+picture {
+	max-width: 100%;
+}
+
+@layer base {
+	ul,
+	ol {
+		list-style: none;
+		padding: 0;
+	}
+}
+
+.edge-fade {
+	mask-image: linear-gradient(
+		90deg,
+		transparent 0,
+		#000 10%,
+		#000 90%,
+		transparent
+	);
+	-webkit-mask-image: linear-gradient(
+		90deg,
+		transparent 0,
+		#000 10%,
+		#000 90%,
+		transparent
+	);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+@supports (corner-shape: squircle) {
+	.squircle {
+		corner-shape: squircle;
+	}
+}
+
+/* Sticky header scroll state */
+#site-header {
+	transition:
+		background-color 300ms var(--ease-standard),
+		border-radius 300ms var(--ease-standard),
+		backdrop-filter 300ms var(--ease-standard),
+		box-shadow 300ms var(--ease-standard),
+		transform 300ms var(--ease-standard);
+}
+
+#site-header[data-scrolled="true"] {
+	background-color: color-mix(
+		in oklch,
+		var(--color-bg-subtle) 80%,
+		transparent
+	);
+	border-radius: 1rem;
+	box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.section-heading h2 p {
+	line-height: 1.2;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+	#site-header[data-scrolled="true"] {
+		backdrop-filter: blur(12px);
+	}
+}
+
+/* Hide on scroll down, mobile only (data-hidden set in Header.astro) */
+@media (max-width: 767px) {
+	#site-header[data-hidden="true"] {
+		transform: translateY(-150%);
+	}
+}
+
+@supports (corner-shape: squircle) {
+	#site-header[data-scrolled="true"] {
+		corner-shape: squircle;
+	}
+}
+
+@keyframes circle-in {
+	from {
+		clip-path: circle(0% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+	to {
+		clip-path: circle(150% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+}
+
+@keyframes circle-out {
+	from {
+		clip-path: circle(150% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+	to {
+		clip-path: circle(0% at var(--circle-x, 50%) var(--circle-y, 50%));
+	}
+}
+
+::view-transition-old(root) {
+	animation-delay: 700ms;
+}
+
+::view-transition-new(root) {
+	animation: circle-in 700ms;
+}

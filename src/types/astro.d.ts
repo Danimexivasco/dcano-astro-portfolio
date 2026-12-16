@@ -1,5 +1,5 @@
-declare module '*.astro' {
-  import { AstroComponentFactory } from 'astro';
-  const Component: AstroComponentFactory;
-  export default Component;
+declare module "*.astro" {
+	import type { AstroComponentFactory } from "astro";
+	const Component: AstroComponentFactory;
+	export default Component;
 }

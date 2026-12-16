@@ -1,0 +1,93 @@
+---
+import { Heart } from "@components/icons";
+import { SocialLinks } from "@components/social";
+import { Container } from "@components/ui";
+import { getLangFromUrl, useTranslations } from "@features/i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations({ lang });
+const year = new Date().getFullYear() ?? 2026;
+---
+
+<footer class="py-8" data-reveal-on-scroll data-reveal-threshold="0.98">
+	<Container
+		class="flex flex-col items-center gap-3 md:flex-row md:justify-between"
+	>
+		<div class="flex items-center gap-1 text-small text-muted">
+			<p>{t("footer.madeWith")}</p>
+			<button
+				type="button"
+				class="like-btn inline-flex cursor-pointer items-center p-0"
+				data-liked="false"
+				aria-pressed="false"
+				aria-label={t("footer.heartLabel")}
+			>
+				<Heart class="inline-block size-4 align-middle text-primary fill-none" />
+			</button>
+			<p>{t("footer.madeBy")}</p>
+		</div>
+		<SocialLinks />
+	</Container>
+</footer>
+
+<style>
+	.like-btn[data-liked="true"] :global(svg) {
+		fill: var(--color-primary);
+	}
+
+	.like-btn :global(.like-animation) {
+		animation: like 0.45s ease-in-out both;
+	}
+
+	@keyframes like {
+		0% {
+			transform: scale(1);
+		}
+		25% {
+			transform: scale(1.2);
+		}
+		50% {
+			transform: scale(0.95);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.like-btn :global(.like-animation) {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>(".like-btn").forEach((likeBtn) => {
+		const icon = likeBtn.querySelector("svg");
+		const footer = likeBtn.closest("footer");
+		const like = () => {
+			likeBtn.dataset.liked = "true";
+			likeBtn.setAttribute("aria-pressed", "true");
+		};
+		const animate = () => {
+			if (!icon) return;
+			icon.classList.remove("like-animation");
+			void icon.getBoundingClientRect().width;
+			icon.classList.add("like-animation");
+		};
+		const onReveal = () => {
+			like();
+			animate();
+		};
+
+		if (footer?.dataset.reveal === "visible") onReveal();
+		else footer?.addEventListener("scrollreveal", onReveal, { once: true });
+
+		likeBtn.addEventListener("click", () => {
+			const liked = likeBtn.dataset.liked === "true";
+			likeBtn.dataset.liked = String(!liked);
+			likeBtn.setAttribute("aria-pressed", String(!liked));
+			animate();
+		});
+	});
+</script>

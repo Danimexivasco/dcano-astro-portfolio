@@ -1,0 +1,24 @@
+---
+import { Check, Close, Languages, Moon, Sun } from "@components/icons";
+
+const icons = {
+	moon: Moon,
+	sun: Sun,
+	check: Check,
+	close: Close,
+	languages: Languages,
+} as const;
+
+type IconName = keyof typeof icons;
+
+interface Props {
+	name: IconName;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const IconComponent = icons[name];
+---
+
+<IconComponent class={className} />

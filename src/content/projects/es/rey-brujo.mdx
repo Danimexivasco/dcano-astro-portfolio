@@ -1,0 +1,45 @@
+---
+projectType:
+  - side-project
+clientName: "El Rey Brujo de Angmar"
+workingYears: "2025"
+role: "Ingeniero Frontend"
+headline: "SPA homenaje con animaciones CSS vinculadas al scroll"
+stack:
+  - Astro
+  - HTML 5
+  - CSS 3
+  - Git
+tags:
+  - Astro
+  - ScrollAnimation
+  - HTML5
+  - CSS3
+websiteUrl: https://the-witch-king-of-angmar.vercel.app/
+repoUrl: https://github.com/Danimexivasco/the-witch-king-of-angmar
+media:
+  - type: image
+    src: /images/projects/witch-king.webp
+    alt: "El Rey Brujo de Angmar"
+    border: false
+    og: true
+order: 12
+---
+
+import { Callout } from "@components/ui/callout";
+
+## El proyecto
+
+Un pequeño proyecto de fin de semana: una SPA responsive que rinde homenaje al Rey Brujo de Angmar, desarrollada íntegramente con **HTML** y **CSS**, sin depender de frameworks ni librerías de JavaScript.
+
+Presenta una estética oscura y cinematográfica inspirada en *El Señor de los Anillos*, destacando las armas, la historia y el legado del personaje.
+
+Una de sus características principales es el uso de animaciones CSS vinculadas al scroll mediante la propiedad experimental `animation-timeline`. Esto permite crear animaciones controladas por la posición del scroll, como ruedas malditas giratorias, superposiciones de estructuras alámbricas mediante máscaras y transiciones con perspectiva y profundidad.
+
+El diseño aprovecha las posibilidades de CSS Grid y Flexbox, junto con filtros, máscaras y efectos de superposición.
+
+Este proyecto me permitió explorar las capacidades más avanzadas de CSS, centrándome en el rendimiento, la estructura semántica y las interacciones inmersivas, sin depender de JavaScript para las animaciones. El único JavaScript utilizado se encarga de gestionar el tema preferido del usuario.
+
+<Callout title="Advertencia">
+	El proyecto depende de la característica experimental de CSS [`animation-timeline`](https://caniuse.com/?search=animation-timeline), que todavía no es compatible con todos los navegadores. También he observado diferencias de comportamiento en dispositivos móviles debido a que la barra de direcciones del navegador aparece y desaparece durante el scroll. Para disfrutar de la mejor experiencia, recomiendo visualizarlo desde un ordenador.
+</Callout>

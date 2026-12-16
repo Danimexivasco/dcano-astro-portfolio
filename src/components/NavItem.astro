@@ -1,0 +1,24 @@
+---
+import {
+	getLangFromUrl,
+	getRouteFromUrl,
+	useTranslatedPath,
+} from "@features/i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath({ lang });
+const currentRoute = getRouteFromUrl(Astro.url);
+
+const { route, label } = Astro.props;
+const isActive =
+	currentRoute === route || currentRoute?.startsWith(`${route}/`);
+---
+<li>
+  <a
+    href={translatePath(route)}
+    class:list={[{"hover:text-text-muted": !isActive,  "underline decoration-2 underline-offset-6": isActive }]}
+    aria-current={isActive ? "page" : undefined}
+  >
+    {label}
+  </a>
+</li>

@@ -1,0 +1,57 @@
+---
+import type { MarqueeItemProps } from "./types";
+import { getMarqueeItemClasses, getMarqueeItemLabelClasses } from "./utils";
+
+const {
+	src,
+	srcDark,
+	alt,
+	label,
+	href,
+	mono = true,
+	as = href ? "a" : "div",
+	class: className = "",
+	...rest
+} = Astro.props as MarqueeItemProps;
+
+const classes = getMarqueeItemClasses(className);
+const labelClasses = getMarqueeItemLabelClasses();
+// Mono items are flattened to a single tone via CSS filters; non-mono items
+// keep the legacy grayscale look. Either way the tone layer never
+// transitions, so hover crossfades the color layer in by opacity only —
+// animating the filter itself flashes inverted colors mid-transition.
+// Shared bounding box: fixed height for wordmarks, width cap so wide or
+// square logos cannot visually dominate the row.
+const toneClasses = mono ? "grayscale brightness-0 dark:invert" : "grayscale";
+const imgClasses = `h-10 w-auto max-w-32 object-contain opacity-60 ${toneClasses} md:h-16 md:max-w-44!`;
+const colorClasses =
+	"absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 ease-standard group-hover:opacity-100";
+
+const Element = as;
+const logoAlt = alt ?? label ?? "";
+---
+
+<Element
+	class:list={[classes]}
+	href={as === "a" ? href : undefined}
+	{...rest}
+>
+	{
+		src ? (
+			<span class:list={["relative flex items-center justify-center", srcDark && "dark:hidden"]}>
+				<img src={src} alt={logoAlt} class={imgClasses} />
+				<img src={src} alt="" aria-hidden="true" class={colorClasses} />
+			</span>
+		) : (
+			<span class:list={[labelClasses, srcDark && "dark:hidden"]}>{label}</span>
+		)
+	}
+	{
+		srcDark && (
+			<span class="relative hidden items-center justify-center dark:inline-flex">
+				<img src={srcDark} alt={logoAlt} class={imgClasses} />
+				<img src={srcDark} alt="" aria-hidden="true" class={colorClasses} />
+			</span>
+		)
+	}
+</Element>

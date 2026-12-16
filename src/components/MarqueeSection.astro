@@ -1,0 +1,94 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import { Container } from "@components/ui/container";
+import type { MarqueeItemData, MarqueeRow } from "@components/ui/marquee";
+import { Marquee } from "@components/ui/marquee";
+
+export type Props = {
+	align?: "left" | "right";
+	class?: string;
+};
+
+const { align = "left", class: className = "" } = Astro.props;
+
+const dual = (
+	label: string,
+	base: string,
+	extra: Partial<MarqueeItemData> = {},
+): MarqueeItemData => ({
+	label,
+	src: `/logos/projects/${base}-light.svg`,
+	srcDark: `/logos/projects/${base}-dark.svg`,
+	...extra,
+});
+const single = (
+	label: string,
+	src: string,
+	extra: Partial<MarqueeItemData> = {},
+): MarqueeItemData => ({
+	label,
+	src,
+	...extra,
+});
+
+// TODO: Add links to the project detail pages when they are ready.
+const rows: MarqueeRow[] = [
+	{
+		items: [
+			dual("Teledata", "teledata"),
+			single("iF Design", "/logos/projects/if.svg", { mono: false }),
+			dual("Corona Warn App", "cwa"),
+			single("Oracle", "/logos/projects/oracle.svg"),
+			dual("Vimcar", "vimcar"),
+			dual("El horno de la abuelita Maruja", "el-horno-de-la-abuelita-maruja", {
+				mono: false,
+			}),
+			single("CVE DepGuard CLI", "/logos/projects/cve-depguard-cli-mono.svg", {
+				srcDark: "/logos/projects/cve-depguard-cli-mono-dark.svg",
+			}),
+		],
+		direction: "left",
+		speed: 20,
+	},
+	{
+		items: [
+			single("Santander", "/logos/projects/santander.svg"),
+			single("Ministerio de Hacienda", "/logos/projects/min-hacienda.svg", {
+				mono: false,
+			}),
+			single("Altia", "/logos/projects/altia.svg"),
+			dual("PBF", "pbf"),
+			single("Vier", "/logos/projects/vier.svg"),
+			single("Secovisa", "/logos/projects/secovisa.svg"),
+			dual("FriEnt", "frient"),
+		],
+		direction: "right",
+		speed: 20,
+	},
+	{
+		items: [
+			dual("Indra", "indra"),
+			dual("Bahlsen", "bahlsen"),
+			single("VetZ", "/logos/projects/vetz.png"),
+			dual("Lawyou", "lawyou"),
+			single("Nuestros Tarritos", "/logos/projects/los-tarritos-light.svg", {
+				mono: false,
+				srcDark: "/logos/projects/los-tarritos.svg",
+			}),
+			dual("Avrios", "avrios"),
+			dual("Digital Cuisine", "digital-cuisine"),
+		],
+		direction: "right",
+		speed: 35,
+	},
+];
+---
+
+<section class:list={["py-8 md:py-12", className]}>
+	<Container class="flex flex-col gap-8 md:gap-12">
+		<SectionHeading align={align}>
+			<slot />
+		</SectionHeading>
+		<Marquee rows={rows} />
+	</Container>
+</section>
