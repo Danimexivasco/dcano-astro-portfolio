@@ -3,7 +3,7 @@
 ## Stack
 
 - Astro 7 + Tailwind CSS v4 + MDX
-- pnpm (locked at 10.28.0), Node >= 24
+- pnpm (locked at 10.28.0), Node 26 (>=26 <27)
 - Biome for linting and formatting (not ESLint/Prettier)
 - Vitest (happy-dom) for unit tests, Playwright for e2e
 - Husky + lint-staged + commitlint (conventional commits)
