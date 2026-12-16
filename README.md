@@ -30,7 +30,7 @@ This project also serves as a sandbox to experiment with some automation stuff, 
 ## 🚀 Getting Started
 
 #### Prerequisites
-- **Node.js** (LTS recommended)
+- **Node.js** 26 (>=26 <27)
 - **pnpm**
 
 #### Installation
