@@ -76,10 +76,10 @@ export default defineConfig({
 		command: process.env.PW_SERVER_COMMAND ?? "pnpm run start",
 		url: "http://localhost:4321",
 		// Never reuse an already-running server: it may be built with a
-		// different PUBLIC_CONTACT_EMAIL (e.g. .env), which breaks the
+		// different CONTACT_EMAIL (e.g. .env), which breaks the
 		// copy-email specs. Fail loudly if port 4321 is already in use.
 		reuseExistingServer: false,
 		// Fixed address so the built site used by e2e is deterministic.
-		env: { PUBLIC_CONTACT_EMAIL: "test@example.com" },
+		env: { CONTACT_EMAIL: "test@example.com" },
 	},
 });

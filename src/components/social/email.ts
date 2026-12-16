@@ -3,5 +3,5 @@
 // inlined into client bundles. astro-mail-obfuscation encrypts the rendered
 // value in HTML, and the copy handler reads the restored text from the DOM.
 export const CONTACT_EMAIL: string = (
-	import.meta.env.PUBLIC_CONTACT_EMAIL ?? ""
+	import.meta.env.CONTACT_EMAIL ?? ""
 ).trim();
