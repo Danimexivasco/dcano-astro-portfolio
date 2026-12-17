@@ -5,12 +5,12 @@ const enHeadingLine1 = "Ready to build your next";
 const enHeadingLine2 = "project together?";
 const enBody =
 	"I am currently open to high-impact full-time opportunities and select consulting projects.";
-const enScheduleLabel = "Schedule a Consultation";
+const enScheduleLabel = "Schedule a call";
 const esHeadingLine1 = "¿Listo para construir tu próximo";
 const esHeadingLine2 = "proyecto juntos?";
 const esBody =
 	"Actualmente estoy abierto a oportunidades de alto impacto a tiempo completo y proyectos de consultoría selectos.";
-const esScheduleLabel = "Agenda una consulta";
+const esScheduleLabel = "Agenda una llamada";
 
 test.describe("cta section", () => {
 	test("renders the English CTA card with the Calendly link and resume menu", async ({
