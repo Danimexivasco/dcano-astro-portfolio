@@ -33,6 +33,7 @@ Task-specific conventions live in `.agents/skills/` and load on demand:
 - `i18n-content` — adding or editing localized pages and translations
 - `e2e-testing` — running or writing Playwright e2e tests
 - `ci-pipeline` — GitHub Actions pipeline and dependency security policy
+- `verification` — running the full verify suite before finishing work
 
 ## Code style
 
