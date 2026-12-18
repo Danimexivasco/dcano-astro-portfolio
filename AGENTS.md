@@ -33,7 +33,6 @@ Task-specific conventions live in `.agents/skills/` and load on demand:
 - `i18n-content` — adding or editing localized pages and translations
 - `e2e-testing` — running or writing Playwright e2e tests
 - `ci-pipeline` — GitHub Actions pipeline and dependency security policy
-- `verification` — running the full verify suite before finishing work
 
 ## Code style
 
@@ -69,6 +68,13 @@ Task-specific conventions live in `.agents/skills/` and load on demand:
 - Unit tests use `happy-dom` with `globals: true` (no imports needed for `describe`/`it`/`expect`)
 - `@testing-library/jest-dom/vitest` is loaded in `src/vitest-setup.ts` for DOM matchers
 - Run e2e with `pnpm test:e2e` (or `pnpm test:e2e:podman` where browsers can't be installed) — see the `e2e-testing` skill for pitfalls
+
+## Verification
+
+When verifying implementations, follow the global `verification` skill.
+
+Additionally, read and comply with [project verification guidelines](docs/project-verification.md).
+These guidelines define project-specific verification requirements.
 
 ## Bug fixes
 
