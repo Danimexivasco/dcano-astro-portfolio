@@ -2,7 +2,7 @@
 import { Close } from "@components/icons";
 import { type Lang, useTranslations } from "@features/i18n";
 import type { TrajectoryItem } from "./types";
-import { localize } from "./utils";
+import { formatPeriod, localize } from "./utils";
 
 export type Props = {
 	item: TrajectoryItem;
@@ -47,7 +47,7 @@ const titleId = `${modalId}-title`;
 				<h3 id={titleId} class="font-mono text-h3 text-text">{localize(item.role, lang)}</h3>
 				<p class="font-mono text-base text-muted">{item.company}</p>
 				<p class="font-mono text-small uppercase tracking-wide text-muted">
-					{item.startYear} — {item.endYear ?? t("trajectory.present")}
+					{formatPeriod(item, t("trajectory.present"))}
 				</p>
 			</div>
 			<button
