@@ -1,3 +1,17 @@
+# [2.1.0](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.0.0...v2.1.0) (2026-12-19)
+
+
+### Bug Fixes
+
+* center toast text when it wraps on narrow screens ([d43d178](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/d43d178de93a0cbbd857eebfd28d0d0101d7021c))
+
+
+### Features
+
+* align home meta titles and descriptions with ai-powered positioning ([#81](https://github.com/Danimexivasco/dcano-astro-portfolio/issues/81)) ([a48dec9](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/a48dec9bb4495624a08c5cb4a92aa72223fff84d))
+* end the DGPE role in 2026 ([3333f6e](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/3333f6e842d85b785e76c3c3af0e88bba38acb70))
+* rewrite mexico and road trip page copy in es and en ([#79](https://github.com/Danimexivasco/dcano-astro-portfolio/issues/79)) ([2a47078](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/2a47078f81695793ec541d78080992624dc4ed2e))
+
 # [2.0.0](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v1.1.0...v2.0.0) (2026-12-16)
 
 
