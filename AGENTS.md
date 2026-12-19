@@ -69,6 +69,13 @@ Task-specific conventions live in `.agents/skills/` and load on demand:
 - `@testing-library/jest-dom/vitest` is loaded in `src/vitest-setup.ts` for DOM matchers
 - Run e2e with `pnpm test:e2e` (or `pnpm test:e2e:podman` where browsers can't be installed) — see the `e2e-testing` skill for pitfalls
 
+## Verification
+
+When verifying implementations, follow the global `verification` skill.
+
+Additionally, read and comply with [project verification guidelines](docs/project-verification.md).
+These guidelines define project-specific verification requirements.
+
 ## Bug fixes
 
 When you find a bug, always check the existing tests for that code first. If no test covers the topic, create one that reproduces the bug (fails before the fix, passes after it).

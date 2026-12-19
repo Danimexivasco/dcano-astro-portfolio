@@ -94,7 +94,7 @@ export const ui = {
 		"projects.ctaTitleLine2": "project together?",
 		"projects.ctaBody":
 			"I am currently open to high-impact full-time opportunities and select consulting projects.",
-		"projects.ctaScheduleLabel": "Schedule a Consultation",
+		"projects.ctaScheduleLabel": "Schedule a call",
 		"meta.defaultDescription":
 			"Senior Software Engineer building scalable web architectures, clean code, and pixel-perfect interfaces.",
 		"meta.aboutDescription":
@@ -197,7 +197,7 @@ export const ui = {
 		"projects.ctaTitleLine2": "proyecto juntos?",
 		"projects.ctaBody":
 			"Actualmente estoy abierto a oportunidades de alto impacto a tiempo completo y proyectos de consultoría selectos.",
-		"projects.ctaScheduleLabel": "Agenda una consulta",
+		"projects.ctaScheduleLabel": "Agenda una llamada",
 		"meta.defaultDescription":
 			"Ingeniero de Software Senior creando arquitecturas web escalables, código limpio e interfaces con precisión de píxel.",
 		"meta.aboutDescription":

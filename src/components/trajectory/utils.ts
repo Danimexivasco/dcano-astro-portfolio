@@ -1,7 +1,7 @@
 import type { Lang } from "@features/i18n";
 import type { TrajectoryItem } from "./types";
 
-/** Chronological order (oldest first); the current role must be last. */
+/** Chronological order (oldest first); the current role, if any, goes last. */
 export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 	{
 		id: "lawyou",
@@ -142,7 +142,7 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 	{
 		id: "dgpe-altia",
 		startYear: "2026",
-		endYear: null,
+		endYear: "2026",
 		role: {
 			en: "Frontend / Fullstack Developer",
 			es: "Desarrollador Frontend / Fullstack",
@@ -197,13 +197,13 @@ export const TRAJECTORY_ITEMS: TrajectoryItem[] = [
 	},
 ];
 
-/** Four-digit year range, e.g. "2019 — 2020". The current role shows `present`. */
+/** Four-digit year range, e.g. "2019 — 2020"; a one-year role shows just "2026". The current role shows `present`. */
 export function formatPeriod(
 	item: Pick<TrajectoryItem, "startYear" | "endYear">,
 	presentLabel: string,
 ): string {
 	const end = item.endYear ?? presentLabel;
-	return `${item.startYear} — ${end}`;
+	return item.startYear === end ? item.startYear : `${item.startYear} — ${end}`;
 }
 
 /** Localized text lookup with an English fallback. */

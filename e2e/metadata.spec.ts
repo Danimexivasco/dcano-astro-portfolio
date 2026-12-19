@@ -31,13 +31,13 @@ test.describe("Page metadata", () => {
 		);
 		await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
 			"content",
-			"Dcano | Engineering Pixel Precision.",
+			"Dcano | AI-Powered Engineering",
 		);
 		await expect(
 			page.locator('meta[property="og:description"]'),
 		).toHaveAttribute(
 			"content",
-			"Senior Software Engineer with 7+ years building scalable web architectures, clean code, and pixel-perfect interfaces. View case studies and architecture specs.",
+			"Senior Software Engineer with 7+ years building scalable architectures and pixel-perfect interfaces.",
 		);
 		await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
 			"content",
@@ -58,7 +58,7 @@ test.describe("Page metadata", () => {
 		);
 		await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
 			"content",
-			"Dcano | Ingeniería con precisión de píxel.",
+			"Dcano | Ingeniería potenciada por IA",
 		);
 	});
 

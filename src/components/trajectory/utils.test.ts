@@ -12,12 +12,6 @@ describe("trajectory data", () => {
 		expect([...starts].sort((a, b) => a - b)).toEqual(starts);
 	});
 
-	it("has exactly one current role, placed last", () => {
-		const current = TRAJECTORY_ITEMS.filter((item) => item.endYear === null);
-		expect(current).toHaveLength(1);
-		expect(TRAJECTORY_ITEMS.at(-1)?.endYear).toBeNull();
-	});
-
 	it("uses four-digit years", () => {
 		for (const item of TRAJECTORY_ITEMS) {
 			expect(item.startYear).toMatch(/^\d{4}$/);
@@ -51,6 +45,12 @@ describe("formatPeriod", () => {
 		expect(formatPeriod({ startYear: "2026", endYear: null }, "Present")).toBe(
 			"2026 — Present",
 		);
+	});
+
+	it("shows a single year when start and end match", () => {
+		expect(
+			formatPeriod({ startYear: "2026", endYear: "2026" }, "Present"),
+		).toBe("2026");
 	});
 });
 

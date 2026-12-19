@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 import { TRAJECTORY_ITEMS } from "../src/components/trajectory/utils";
 
 test.describe("trajectory section", () => {
-	test("renders the four roles in order with the current one marked", async ({
-		page,
-	}) => {
+	test("renders the four roles in order", async ({ page }) => {
 		await page.goto("/");
 		const section = page.locator("#trajectory");
 
@@ -14,7 +12,7 @@ test.describe("trajectory section", () => {
 		const items = section.locator("ol > li");
 		await expect(items).toHaveCount(4);
 		await expect(items.nth(0)).toContainText("2019 — 2020");
-		await expect(items.nth(3)).toContainText("2026 — Present");
+		await expect(items.nth(3)).toContainText("2026");
 	});
 
 	test("staggers items when the section enters the viewport on desktop", async ({
@@ -54,9 +52,7 @@ test.describe("trajectory section", () => {
 		await expect(
 			section.getByRole("heading", { name: "Trayectoria profesional" }),
 		).toBeVisible();
-		await expect(section.locator("ol > li").nth(3)).toContainText(
-			"2026 — Actualidad",
-		);
+		await expect(section.locator("ol > li").nth(3)).toContainText("2026");
 	});
 
 	test("opens a role's main tasks modal and closes it via X, overlay and Escape", async ({
