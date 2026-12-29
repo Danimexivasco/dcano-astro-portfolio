@@ -95,6 +95,10 @@ export const ui = {
 		"projects.ctaBody":
 			"I am currently open to high-impact full-time opportunities and select consulting projects.",
 		"projects.ctaScheduleLabel": "Schedule a call",
+		"notFound.heading": "Page not found",
+		"notFound.description":
+			"The page you are looking for was moved, renamed, or never existed. Check the URL or head back to familiar ground.",
+		"notFound.backHome": "Back home",
 		"meta.defaultDescription":
 			"Senior Software Engineer building scalable web architectures, clean code, and pixel-perfect interfaces.",
 		"meta.aboutDescription":
@@ -198,6 +202,10 @@ export const ui = {
 		"projects.ctaBody":
 			"Actualmente estoy abierto a oportunidades de alto impacto a tiempo completo y proyectos de consultoría selectos.",
 		"projects.ctaScheduleLabel": "Agenda una llamada",
+		"notFound.heading": "Página no encontrada",
+		"notFound.description":
+			"La página que buscas fue movida, renombrada o nunca existió. Revisa la URL o vuelve a terreno conocido.",
+		"notFound.backHome": "Volver al inicio",
 		"meta.defaultDescription":
 			"Ingeniero de Software Senior creando arquitecturas web escalables, código limpio e interfaces con precisión de píxel.",
 		"meta.aboutDescription":
