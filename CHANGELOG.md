@@ -1,3 +1,16 @@
+# [2.2.0](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.1.0...v2.2.0) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** clear pnpm audit findings ([50043c6](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/50043c62853a80725497830b493d203f10f21407))
+* **marquee:** make mobile logo width cap override global img rule ([1948fd4](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/1948fd4cdae8598978f0b633ab2113e68c07903c))
+
+
+### Features
+
+* **404:** add not found page ([abc505d](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/abc505d3d9ee334f7c5a393ac3ff449ef8c58a56))
+
 # [2.1.0](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.0.0...v2.1.0) (2026-12-19)
 
 
