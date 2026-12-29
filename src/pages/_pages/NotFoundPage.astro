@@ -1,0 +1,71 @@
+---
+import { Button, Container } from "@components/ui";
+import {
+	DEFAULT_LOCALE,
+	LANGUAGES,
+	type Lang,
+	useTranslatedPath,
+	useTranslations,
+} from "@features/i18n";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+// A static 404.html serves every unknown URL, so both locales are rendered
+// and the inline script below shows the one matching the request path.
+const sections = (Object.keys(LANGUAGES) as Lang[]).map((lang) => {
+	const t = useTranslations({ lang });
+	const translatePath = useTranslatedPath({ lang });
+	return {
+		lang,
+		heading: t("notFound.heading"),
+		description: t("notFound.description"),
+		backHome: t("notFound.backHome"),
+		home: translatePath("/"),
+	};
+});
+const t = useTranslations({ lang: DEFAULT_LOCALE });
+---
+
+<BaseLayout
+	title={t("notFound.heading")}
+	description={t("notFound.description")}
+>
+	<meta slot="head" name="robots" content="noindex" />
+	{
+		sections.map(({ lang, heading, description, backHome, home }) => (
+			<section
+				data-lang={lang}
+				data-title={`Dcano | ${heading}`}
+				class="py-8 md:py-20"
+				hidden={lang !== DEFAULT_LOCALE}
+			>
+				<Container class="flex flex-col items-center text-center gap-6">
+					<h1 class="font-mono text-[clamp(8rem,16vw,18rem)] leading-none font-bold text-primary">
+						404
+					</h1>
+					<h2 class="text-h2 font-bold">{heading}</h2>
+					<p class="text-lg text-muted max-w-[60ch]">{description}</p>
+					<Button as="a" variant="primary" href={home}>
+						{backHome}
+					</Button>
+				</Container>
+			</section>
+		))
+	}
+	<script is:inline>
+		const current = /^\/es(\/|$)/.test(location.pathname) ? "es" : "en";
+		const localPath = location.pathname.replace(/^\/es(?=\/|$)/, "");
+		// The static header was built for the English URL, so retarget its language links to this same path.
+		const otherPath = current === "es" ? localPath : "/es" + localPath;
+		document.documentElement.lang = current;
+		for (const link of document.querySelectorAll("[data-lang-switch]")) {
+			link.href = otherPath;
+		}
+		for (const section of document.querySelectorAll("[data-lang]")) {
+			const show = section.dataset.lang === current;
+			section.hidden = !show;
+			if (show) {
+				document.title = section.dataset.title;
+			}
+		}
+	</script>
+</BaseLayout>
