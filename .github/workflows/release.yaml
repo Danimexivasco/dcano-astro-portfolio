@@ -6,9 +6,9 @@ on:
       - main
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  # Writes now come from the fine-grained PAT in the RELEASE_TOKEN secret;
+  # GITHUB_TOKEN only needs read for checkout.
+  contents: read
 
 jobs:
   release:
@@ -29,6 +29,8 @@ jobs:
 
       - run: npx semantic-release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Fine-grained PAT: pushes as the owner, who bypasses the main ruleset.
+          # The Actions bot cannot be a bypass actor on personal-account repos.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           HUSKY: 0
           CI: true
