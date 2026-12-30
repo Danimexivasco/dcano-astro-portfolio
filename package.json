@@ -2,7 +2,7 @@
 	"author": "Daniel Cano (https://github.com/Danimexivasco)",
 	"name": "dcano-astro-portfolio",
 	"type": "module",
-	"version": "0.0.1",
+	"version": "2.2.0",
 	"engines": {
 		"node": ">=26 <27",
 		"pnpm": ">=10.26"
