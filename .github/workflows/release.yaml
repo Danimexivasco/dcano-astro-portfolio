@@ -17,6 +17,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Otherwise checkout's GITHUB_TOKEN auth header overrides the PAT on git push.
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
 
