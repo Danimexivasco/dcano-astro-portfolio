@@ -1,3 +1,10 @@
+## [2.2.1](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.2.0...v2.2.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** clear pnpm audit findings ([98f56c1](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/98f56c1bb476ca47d2232b989029ef80abd77e1a))
+
 # [2.2.0](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.1.0...v2.2.0) (2026-12-29)
 
 
