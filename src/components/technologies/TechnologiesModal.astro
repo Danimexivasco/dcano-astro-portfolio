@@ -41,7 +41,7 @@ const t = useTranslations({ lang });
 					<ul class="flex flex-wrap gap-4">
 						{section.items.map((tech) => (
 							<li data-tech-name={tech.name.toLowerCase()}>
-								<Badge size="md" class="gap-2 text-text bg-bg-subtle/70 dark:bg-bg-subtle dark:border dark:border-border/50 shadow-card">
+								<Badge size="sm" class="gap-2 text-text bg-bg-subtle/70 dark:bg-bg-subtle dark:border dark:border-border/50 shadow-card">
 									<img
 										src={techIconSrc(tech.icon, "light")}
 										alt=""
