@@ -98,6 +98,21 @@ test.describe("projects page", () => {
 		).toHaveCount(totalProjects);
 	});
 
+	test("links the client name to its details and keeps its color on hover", async ({
+		page,
+	}) => {
+		await page.goto("/projects");
+
+		const client = page.getByRole("link", { name: "Santander", exact: true });
+		const color = await client.evaluate((el) => getComputedStyle(el).color);
+		await client.hover();
+		await expect(client).toHaveCSS("color", color);
+
+		await client.click();
+
+		await expect(page).toHaveURL(/\/projects\/santander$/);
+	});
+
 	test("renders a project detail page with core info", async ({ page }) => {
 		await page.goto("/projects/lawyou");
 

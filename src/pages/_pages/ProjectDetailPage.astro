@@ -151,7 +151,7 @@ const mediaAlt = (alt?: string) =>
 			href={translatePath("/projects")}
 			variant="muted"
 			noUnderline
-			data-projects-back=""
+			data-scroll-return=""
 			class="self-start gap-2 font-mono text-small uppercase tracking-widest"
 		>
 			<ArrowLeft class="size-4" />
@@ -428,15 +428,3 @@ const mediaAlt = (alt?: string) =>
 		border-radius: 0.25rem;
 	}
 </style>
-
-<script>
-	import { armProjectsScroll } from "@components/projects/utils";
-
-	for (const link of document.querySelectorAll("[data-projects-back]")) {
-		if (link.getAttribute("data-projects-back-ready") === "true") continue;
-		link.setAttribute("data-projects-back-ready", "true");
-		link.addEventListener("click", () => {
-			armProjectsScroll();
-		});
-	}
-</script>

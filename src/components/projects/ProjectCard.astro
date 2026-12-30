@@ -37,7 +37,15 @@ const cardClasses =
 	data-search-text={searchText}
 >
 	<div class="flex items-center justify-between gap-4">
-		<p class="font-mono text-primary uppercase min-w-0 flex-1">{project.clientName}</p>
+		<Link
+			href={getProjectHref(project.slug, lang)}
+			variant="primary"
+			noUnderline
+			class="min-w-0 flex-1 font-mono uppercase hover:text-primary!"
+			data-scroll-save=""
+		>
+			{project.clientName}
+		</Link>
 		<!-- min-width wins over max-w-1/3 at narrow viewports; 7rem = "PERSONALES" + tracking + px-2.5 -->
 		<Badge size="sm" class:list={[lang === "es" && typeLabel === "Proyectos personales" && "max-w-1/3 min-w-28", "text-text text-center"]}>
 			{typeLabel}
@@ -50,6 +58,7 @@ const cardClasses =
 			variant="default"
 			noUnderline
 			class="text-text hover:text-text!"
+			data-scroll-save=""
 		>
 			{project.headline}
 		</Link> 
@@ -75,6 +84,7 @@ const cardClasses =
 			variant="primary"
 			noUnderline
 			class="self-end gap-2 text-small"
+			data-scroll-save=""
 		>
 			{t("projects.detailsLink")}
 			<ArrowRight class="size-4" />

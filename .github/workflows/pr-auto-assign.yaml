@@ -1,7 +1,7 @@
 name: Auto assign PRs
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened]
 
 permissions:
@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   assign:
+    # shortcut: skips fork PRs (read-only token on pull_request), upgrade if outside PRs need assignment
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     steps:
       - name: Assign PR to Danimexivasco

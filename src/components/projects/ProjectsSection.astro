@@ -15,33 +15,13 @@ const t = useTranslations({ lang });
 ---
 
 <script>
-	import {
-		createProjectsFilterHandlers,
-		PROJECTS_SCROLL_KEY,
-		restoreProjectsScroll,
-		saveProjectsScroll,
-	} from "./utils";
+	import { createProjectsFilterHandlers } from "./utils";
 
 	for (const root of document.querySelectorAll("[data-projects-filter-root]")) {
 		if (root.getAttribute("data-projects-filter-ready") === "true") continue;
 		root.setAttribute("data-projects-filter-ready", "true");
 		createProjectsFilterHandlers(root);
-
-		// browser back/forward restores scroll natively; this covers the plain
-		// "back to projects" link, which is a fresh navigation that starts at the top
-		root.addEventListener("click", (event) => {
-			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-				return;
-			const target = event.target as Element;
-			if (target.closest("[data-project-card] a")) saveProjectsScroll();
-		});
 	}
-
-	restoreProjectsScroll();
-	// a bfcache restore already has the right scroll; drop any stale key
-	window.addEventListener("pageshow", (event) => {
-		if (event.persisted) sessionStorage.removeItem(PROJECTS_SCROLL_KEY);
-	});
 </script>
 
 <section class="py-12 md:py-16" data-projects-filter-root>
