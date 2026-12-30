@@ -1,3 +1,16 @@
+# [2.3.0](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.2.1...v2.3.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** trigger PR auto-assign on pull_request ([3cc43e9](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/3cc43e95d18fe13cab1bc769180508cb2a33ff73))
+
+
+### Features
+
+* **projects:** link client name on project cards to details ([9fa7726](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/9fa7726eacb1122710ae5d8b1516d784ce123464))
+* **scroll:** restore scroll position when returning from detail pages ([e9048f7](https://github.com/Danimexivasco/dcano-astro-portfolio/commit/e9048f77b1d51131bef8c0dd1b9c3d4c585d1501))
+
 ## [2.2.1](https://github.com/Danimexivasco/dcano-astro-portfolio/compare/v2.2.0...v2.2.1) (2026-12-30)
 
 
