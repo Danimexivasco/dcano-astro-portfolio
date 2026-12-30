@@ -45,5 +45,5 @@ pnpm install
 pnpm dev
 ```
 
-#### Open in you browser
+#### Open in your browser
 http://localhost:4321
