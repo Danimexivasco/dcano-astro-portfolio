@@ -75,9 +75,11 @@ const siteSchema = buildSiteSchema({ lang, site: siteUrl.origin });
 		<Footer />
 		<Toast />
 		<script>
+			import { initScrollMemory } from "../utils/scrollMemory";
 			import { initScrollReveal } from "../utils/scrollReveal";
 
 			initScrollReveal();
+			initScrollMemory();
 		</script>
 	</body>
 </html>
